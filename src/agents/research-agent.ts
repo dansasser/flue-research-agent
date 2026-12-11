@@ -104,6 +104,12 @@ export function ResearchAgent() {
 			? briefing.maxIterations
 			: config.maxIterations;
 	const workspace = briefing?.workspace?.trim() || config.workspace;
+	// A missing workspace directory is a configuration error, not a silent
+	// default — checked here (not at module load) so the briefing override
+	// counts before the verdict.
+	if (!fs.existsSync(workspace)) {
+		throw new Error(`workspace directory does not exist: ${workspace} (set CODE_AGENT_WORKSPACE, pass workspace in the briefing, or create it)`);
+	}
 
 	useModel('gorombo-connect/qwen4-35b-a3b-512k');
 	// Same confinement posture as the sibling: first-party guard on local() —

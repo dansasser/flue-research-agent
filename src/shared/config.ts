@@ -3,7 +3,6 @@
  * repo rule). Mirrors the sibling coding agent's config shape, trimmed to what
  * the research loop needs: workspace, budgets, model endpoint.
  */
-import fs from 'node:fs';
 import path from 'node:path';
 
 export interface ResearchConfig {
@@ -28,11 +27,10 @@ function intEnv(name: string, fallback: number): number {
 
 export function loadConfig(cwd: string = process.cwd()): ResearchConfig {
 	const wsEnv = process.env.CODE_AGENT_WORKSPACE?.trim();
+	// NOTE: no existence check here — this runs at module load, before the
+	// briefing's workspace override is known. The agent validates the FINAL
+	// resolved workspace (briefing override included) and fails loudly there.
 	const workspace = path.resolve(wsEnv && wsEnv.length > 0 ? wsEnv : path.join(cwd, 'workspaces', 'default'));
-	// A missing workspace directory is a configuration error, not a silent default.
-	if (!fs.existsSync(workspace)) {
-		throw new Error(`workspace directory does not exist: ${workspace} (set CODE_AGENT_WORKSPACE or create it)`);
-	}
 	return {
 		workspace,
 		maxIterations: intEnv('CODE_AGENT_MAX_ITERATIONS', 12),
