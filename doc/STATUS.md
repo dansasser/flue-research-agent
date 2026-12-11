@@ -6,6 +6,17 @@ as work lands; the lifecycle graph (`development-graph.json` +
 
 ## Verified live
 
+- **Live end-to-end CLI run (2026-12-11, Windows, real model, real web)** —
+  Node.js LTS research goal completed: task graph → fetches → verified
+  citations → declared claims → gate pass → report + ledger sidecar →
+  completion accepted. Artifacts committed at `doc/evidence/live-run-1/`.
+  Under a real failure (search-config BOM, defect 3 in
+  `doc/acceptance-evidence.md`) the agent fell back to primary sources and
+  recorded the outage in the report's Limitations — the honesty design
+  working under fire.
+- **HTTP surface live smoke test (2026-12-11)** — fail-closed 401s (no token,
+  wrong token), 202 async acceptance with stream URL, full agent round-trip
+  to `done` + settlement `completed` over HTTP.
 - **Provider config (R1/R5)** — operator config file, primary + fallback
   chain, kinds `tavily` / `duckduckgo` / `http`, credentials by env-var name
   only. Unit-tested (12 cases): invalid config fails loudly, missing config =
@@ -31,14 +42,8 @@ as work lands; the lifecycle graph (`development-graph.json` +
 
 ## In progress
 
-- **Live end-to-end run** (Windows, real model via Gorombo Connect, real web
-  search): goal = current Node.js LTS version + codename from official public
-  sources. Evidence lands in `doc/acceptance-evidence.md` when it completes.
-  Known friction found and fixed during bring-up: workspace existence must be
-  validated after the briefing override resolves (not at module load);
-  `.env` written by PowerShell 5.1 `Set-Content -Encoding utf8` carries a BOM
-  that breaks Node's `util.parseEnv` key lookup (the flue CLI's parser) —
-  write `.env` with LF and no BOM.
+- Lifecycle completion: `implement` node evidence assembly → graph-governed
+  completion → `verify-delivery` → `finish`.
 
 ## Not live / not built (honest list)
 
@@ -46,10 +51,11 @@ as work lands; the lifecycle graph (`development-graph.json` +
 - Multi-agent orchestration — the briefing contract (goal / workspace /
   budget) exists for a future orchestrator; none is wired.
 - Tavily live path — implemented and unit-tested with a fake fetch, but no
-  live key has been used yet; the live run exercises the keyless DDG path
-  with the keyful primary honestly skipped.
-- HTTP surface live smoke test — code + auth unit tests exist; a live
-  `npm run dev` + curl round-trip is still pending.
+  live key has been used yet; the live run's search chain was unavailable
+  (config BOM, fixed) and the agent completed via direct fetches instead.
+- Search-chain live path — the DDG fallback has not yet served a live search
+  through the chain (the live run's config was invalid at run time; fixed
+  after). Next live run should exercise skip-with-reason + fallback for real.
 
 ## Boundaries that do not move
 

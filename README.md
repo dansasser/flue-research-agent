@@ -92,9 +92,11 @@ per-deployment isolation choice — same posture as the sibling agent).
 ## Status
 
 Specification approved (graph-governed; decisions R1–R5 resolved with durable
-records). Implementation in progress; acceptance evidence lands in
-`doc/acceptance-evidence.md` as runs happen. Full history and boundaries:
-[`doc/STATUS.md`](doc/STATUS.md) and the lifecycle graph
+records). Implementation validated live: a real research run completed with
+fetch-verified citations (`doc/evidence/live-run-1/`), and the HTTP surface
+passed a live fail-closed + round-trip smoke test — see
+[`doc/acceptance-evidence.md`](doc/acceptance-evidence.md). Full history and
+boundaries: [`doc/STATUS.md`](doc/STATUS.md) and the lifecycle graph
 (`development-graph.json`).
 
 ## Docs

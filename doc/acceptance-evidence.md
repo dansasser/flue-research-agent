@@ -37,14 +37,42 @@ Both defects are environment/plumbing findings, not design changes; they are
 recorded here and in `doc/STATUS.md` because a public repo's value is partly
 its honest failure history.
 
-## Live end-to-end run (pending completion)
+## Live end-to-end run 2026-12-11 (Windows, real model, real web) — PASSED
 
-The relaunched run (fresh instance id after the failed bring-up attempt left
-one behind) is in flight. When it completes, this section records:
+- **Goal as briefed:** determine the current Node.js LTS version and its
+  codename from official public sources; produce a cited report with the fixed
+  sections, then complete with evidence.
+- **What happened:** the agent planned a task graph, attempted the configured
+  search chain, found `search-config.json` invalid (BOM — see defect 3), and
+  honestly fell back to direct fetches of the authoritative primary sources
+  (nodejs.org releases table + download page). It fetched both pages, cited
+  verbatim passages (verified against retrieved content by the ledger),
+  declared material claims, passed the evidence gate, wrote
+  `report.md` + `evidence-ledger.json`, and `mark_task_complete` accepted its
+  evidence. Final answer: Node.js 26, v26.15.0, codename "Lithium" (Active
+  LTS), corroborated across two official pages.
+- **Artifacts:** committed under `doc/evidence/live-run-1/` (the report and
+  the ledger sidecar, verbatim from the workspace).
+- **Honesty under failure:** the search-provider outage is recorded in the
+  report's Limitations section — the agent reported the caveat instead of
+  papering over it or inventing search results. This is the designed behavior
+  working under real failure.
 
-- the goal as briefed,
-- the tool trace (searches served by which provider, skips with reasons,
-  fetches with digests),
-- the report + evidence-ledger sidecar contents,
-- the evidence-gate result and completion evidence,
-- anything that failed and why.
+3. **Defect: `search-config.json` BOM (same root cause as defect 2).** The
+   setup script wrote it with PowerShell 5.1 `Set-Content -Encoding utf8`;
+   the flue-side JSON read then failed with "invalid JSON". The agent handled
+   it honestly (defect path above). Fixed: config rewritten with node, BOM
+   verified absent. Lesson recorded in AGENTS.md-adjacent docs: never write
+   repo config files from PS 5.1 with `-Encoding utf8`.
+
+## HTTP surface live smoke test 2026-12-11 — PASSED
+
+- `npm run dev` (vite + flue plugin) on :5173.
+- POST without token → **401** (fail closed). POST with wrong bearer →
+  **401**. POST with correct bearer → **202 Accepted** with
+  `{streamUrl, submissionId, uid}` (async contract).
+- Stream GET with correct bearer → event stream; the smoke agent ran to
+  completion: state `done`, settlement `completed`, `mark_task_complete`
+  accepted (trivial goal: plan → report → gate → complete).
+- The stream route is covered by the same fail-closed middleware (a GET with
+  a mis-extracted token also 401s — verified during bring-up).

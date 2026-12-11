@@ -1,0 +1,41 @@
+{
+  "fetches": [
+    {
+      "url": "https://nodejs.org/en/download",
+      "retrievedAt": "2026-12-11T02:24:39.458Z",
+      "contentDigest": "7b0a3572da71e26994864868fb54c61cbe55c95ae3711cd48ed25f1de9ffdc87",
+      "contentLength": 200000
+    },
+    {
+      "url": "https://nodejs.org/en/about/previous-releases",
+      "retrievedAt": "2026-12-11T02:24:39.520Z",
+      "contentDigest": "0bb6e6fd3d3e974c60356f1b9ef5296be353a056ea4ebf507497b6085bfe61d3",
+      "contentLength": 200000
+    }
+  ],
+  "citations": [
+    {
+      "id": "c1",
+      "url": "https://nodejs.org/en/download",
+      "claim": "The official download page offers v26.15.0, badged LTS, as the default download.",
+      "passage": "Get Node.js® <span class=\"m1Flga_select m1Flga_inline min-w-36 select-R4j9bsnpivb\"><button type=\"button\" role=\"combobox\" aria-expanded=\"false\" aria-autocomplete=\"none\" dir=\"ltr\" data-state=\"closed\" class=\"m1Flga_trigger\" aria-label=\"Version\" id=\"_R_34j9bsnpivb_\"><span style=\"pointer-events:none\"><span>v26.15.0</span><span class=\"_0Vqhna_badge _0Vqhna_info _0Vqhna_small m1Flga_badge\">LTS</span></span>",
+      "status": "verified",
+      "digestAtCite": "7b0a3572da71e26994864868fb54c61cbe55c95ae3711cd48ed25f1de9ffdc87"
+    }
+  ],
+  "claims": [
+    {
+      "id": "q2",
+      "text": "Other supported LTS lines at the time of writing are Node.js 24 (\"Krypton\", Maintenance LTS) and Node.js 22 (\"Jod\", Maintenance LTS), per the official releases table.",
+      "citationIds": [
+        "c1"
+      ],
+      "unsupported": false
+    }
+  ],
+  "counts": {
+    "citations": 1,
+    "claims": 1,
+    "unsupported": 0
+  }
+}
