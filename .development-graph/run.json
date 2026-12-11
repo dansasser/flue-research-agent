@@ -4,8 +4,8 @@
   "graph_checksum": "0065404b382bb85afc5f25168fe0a9dc9d21cdc1fd18d4a7ec82ddfb4b9a893b",
   "graph_id": "product-delivery",
   "graph_version": 4,
-  "last_event_hash": "b7e8ed7351e275618e936aa0530705c33e16f9dd05e0b33ef6d10c93b48e452a",
-  "last_event_sequence": 34,
+  "last_event_hash": "573bcaef104ba1c7d3d6f90509a6ed64184c39aa8728119d0a484ac1b56220d7",
+  "last_event_sequence": 38,
   "nodes": {
     "approve-specification": {
       "approval": null,
@@ -145,13 +145,23 @@
     },
     "finish": {
       "approval": null,
-      "attempts": 0,
-      "completed_idempotency_keys": [],
-      "evidence": [],
+      "attempts": 1,
+      "completed_idempotency_keys": [
+        "e8d61828-0377-4e01-bd9d-51813214bc77:finish:g2:a1"
+      ],
+      "evidence": [
+        {
+          "artifact": "reports/delivery-record.md",
+          "summary": "Delivery recorded. Handoff record written to reports/delivery-record.md (the bounded write this node is permitted): what was delivered, decisions R1-R5 honored, verification summary, boundaries carrying forward, lifecycle closure. Repo public at github.com/dansasser/flue-research-agent, main through the delivery commit."
+        }
+      ],
       "generation": 2,
-      "last_result": null,
+      "last_result": {
+        "artifact": "reports/delivery-record.md",
+        "summary": "Delivery recorded. Handoff record written to reports/delivery-record.md (the bounded write this node is permitted): what was delivered, decisions R1-R5 honored, verification summary, boundaries carrying forward, lifecycle closure. Repo public at github.com/dansasser/flue-research-agent, main through the delivery commit."
+      },
       "lease": null,
-      "state": "blocked"
+      "state": "verified"
     },
     "implement": {
       "approval": {
@@ -360,13 +370,37 @@
     },
     "verify-delivery": {
       "approval": null,
-      "attempts": 0,
-      "completed_idempotency_keys": [],
-      "evidence": [],
+      "attempts": 1,
+      "completed_idempotency_keys": [
+        "e8d61828-0377-4e01-bd9d-51813214bc77:verify-delivery:g2:a1"
+      ],
+      "evidence": [
+        {
+          "artifacts": [
+            "doc/acceptance-evidence.md",
+            "doc/STATUS.md",
+            "doc/evidence/live-run-1/report.md",
+            "doc/evidence/live-run-1/evidence-ledger.json",
+            "doc/decisions/r2-evidence-format.md",
+            "doc/decisions/r3-report-format.md"
+          ],
+          "summary": "Delivery verified against the acceptance contract. Inputs consumed: implementation (commits cb8877d..b7b4631, 61/61 tests, typecheck clean, CI matrix) and the R2/R3 decision records. Verification results: live CLI end-to-end run PASSED (fetch-verified citations, gate pass, completion accepted, artifacts doc/evidence/live-run-1/), HTTP surface smoke PASSED (fail-closed 401s, 202 async, round-trip to done+settlement). Three bring-up defects found, fixed, and recorded. Validation report: doc/acceptance-evidence.md + doc/STATUS.md (honest not-live list included)."
+        }
+      ],
       "generation": 2,
-      "last_result": null,
+      "last_result": {
+        "artifacts": [
+          "doc/acceptance-evidence.md",
+          "doc/STATUS.md",
+          "doc/evidence/live-run-1/report.md",
+          "doc/evidence/live-run-1/evidence-ledger.json",
+          "doc/decisions/r2-evidence-format.md",
+          "doc/decisions/r3-report-format.md"
+        ],
+        "summary": "Delivery verified against the acceptance contract. Inputs consumed: implementation (commits cb8877d..b7b4631, 61/61 tests, typecheck clean, CI matrix) and the R2/R3 decision records. Verification results: live CLI end-to-end run PASSED (fetch-verified citations, gate pass, completion accepted, artifacts doc/evidence/live-run-1/), HTTP surface smoke PASSED (fail-closed 401s, 202 async, round-trip to done+settlement). Three bring-up defects found, fixed, and recorded. Validation report: doc/acceptance-evidence.md + doc/STATUS.md (honest not-live list included)."
+      },
       "lease": null,
-      "state": "ready"
+      "state": "verified"
     },
     "verify-specification-set": {
       "approval": null,
@@ -398,8 +432,8 @@
     }
   },
   "run_id": "e8d61828-0377-4e01-bd9d-51813214bc77",
-  "run_version": 34,
+  "run_version": 38,
   "schema_version": 1,
-  "status": "active",
-  "updated_at": "2026-12-11T02:31:24.172895Z"
+  "status": "completed",
+  "updated_at": "2026-12-11T02:32:13.941423Z"
 }
