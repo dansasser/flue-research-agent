@@ -76,8 +76,10 @@ launcher (see `scripts/` or the sibling repo's pattern).
 
 ## Not live / not built (honest list)
 
-- RAG live agent path — retrieval layer verified live (Context7 + GitHub);
-  `rag_search` inside a full live agent run not yet exercised.
+- RAG live agent path — verified 2026-12-11 (`doc/evidence/live-rag-run-1/`):
+  agent used rag_search, disclosed partial coverage (keyless 429) in
+  Limitations, completed via honest fallback. Set `CONTEXT7_API_KEY` for
+  sustained RAG use.
 - Memory store — the slot exists (HTTP adapter, honest skip when
   unconfigured); the store itself arrives via the orchestrator later.
 - Semantic/embedding scoring — pluggable slot only; v0.1 scoring is

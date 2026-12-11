@@ -1,0 +1,49 @@
+{
+  "fetches": [
+    {
+      "url": "https://hono.dev/docs/concepts/middleware",
+      "retrievedAt": "2026-12-11T02:52:50.654Z",
+      "contentDigest": "4714a4acc84b7504b258824d6531c018260f69980dd57531e3cc78a57d81adbf",
+      "contentLength": 78137
+    },
+    {
+      "url": "https://hono.dev/docs/guides/middleware",
+      "retrievedAt": "2026-12-11T02:52:50.672Z",
+      "contentDigest": "26a7036e731dc0067d9e63befbc120a31d7aafbf9c9ec70bdc13899c4aff80e3",
+      "contentLength": 117310
+    }
+  ],
+  "citations": [
+    {
+      "id": "c1",
+      "url": "https://hono.dev/docs/guides/middleware",
+      "claim": "Errors thrown by handlers or middleware are caught by Hono and passed to onError or converted to a 500 response, so next() never throws and does not need try/catch wrapping.",
+      "passage": "if the handler or any middleware throws, hono will catch it and either pass it to <a href=\"/docs/api/hono#error-handling\">your app.onError() callback</a> or automatically convert it to a 500 response before returning it up the chain of middleware. This means that next() will never throw, so there is no need to wrap it in a try/catch/finally.",
+      "status": "verified",
+      "digestAtCite": "26a7036e731dc0067d9e63befbc120a31d7aafbf9c9ec70bdc13899c4aff80e3"
+    },
+    {
+      "id": "c2",
+      "url": "https://hono.dev/docs/concepts/middleware",
+      "claim": "Hono's middleware concept is onion-structured: middleware executes before and after the handler, handling Request and Response.",
+      "passage": "&quot;Middleware&quot; is executed before and after the Handler and handles the <code>Request</code> and <code>Response</code>. It&#39;s like an onion structure.",
+      "status": "verified",
+      "digestAtCite": "4714a4acc84b7504b258824d6531c018260f69980dd57531e3cc78a57d81adbf"
+    }
+  ],
+  "claims": [
+    {
+      "id": "q3",
+      "text": "Hono's middleware model is described as an onion structure: middleware executes before and after the Handler, handling the Request and Response; a common example is adding an X-Response-Time header around await next().",
+      "citationIds": [
+        "c2"
+      ],
+      "unsupported": false
+    }
+  ],
+  "counts": {
+    "citations": 2,
+    "claims": 1,
+    "unsupported": 0
+  }
+}

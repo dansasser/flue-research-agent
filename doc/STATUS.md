@@ -43,11 +43,12 @@ as work lands; the lifecycle graph (`development-graph.json` +
 ## In progress
 
 - RAG workflow (decision R6, `doc/decisions/r6-rag-workflow.md`): implemented,
-  unit-tested (39 new cases; suite 100/100), and **retrieval layer verified
-  live** against real Context7 + GitHub (see `doc/acceptance-evidence.md`;
-  one defect found and fixed by the live check — encoded vs raw library id,
-  plus all-expansions-failed now fails loudly). A live agent run exercising
-  `rag_search` end-to-end is still pending.
+  unit-tested (39 new cases; suite 100/100), retrieval layer verified live
+  against real Context7 + GitHub, AND exercised in a full live agent run
+  (`doc/evidence/live-rag-run-1/`): the agent used rag_search, disclosed a
+  keyless 429 rate-limit and partial coverage in Limitations, and completed
+  via honest fallback. One defect found and fixed by the live check (encoded
+  vs raw Context7 library id; all-expansions-failed now fails loudly).
 - Lifecycle for the R6 feature iteration: the initial-delivery graph is
   closed (16/16 verified); this feature lands as an extension with its own
   decision record + evidence. A governed graph iteration for R6 can be spun
@@ -55,11 +56,11 @@ as work lands; the lifecycle graph (`development-graph.json` +
 
 ## Not live / not built (honest list)
 
-- RAG live path — Context7 keyless access probed live 2026-12-11 (search +
-  docs endpoints verified); the agent's `rag_search` tool has not yet been
-  exercised in a live run.
 - Memory store — the slot exists (HTTP adapter + honest skip); the actual
   store arrives via the orchestrator later.
+- Sustained RAG under keyless limits — Context7 429s under repeated queries
+  without `CONTEXT7_API_KEY` (observed live 2026-12-11); the config slot for
+  the key exists and is documented.
 - Semantic/embedding scoring and cross-encoder reranking — deliberately
   absent in v0.1 (they bake in a provider); pluggable slots documented in R6.
 

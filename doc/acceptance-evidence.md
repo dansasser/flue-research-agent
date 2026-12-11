@@ -90,6 +90,27 @@ all-fail expansion look like an honest empty source. Fixed: raw id, and if
 the search succeeds but EVERY library expansion fails, the source now fails
 loudly with the per-library reasons (new test covers it). Suite 100/100.
 
+## RAG live agent run 2026-12-11 — PASSED
+
+Full live agent execution where the goal forces RAG use ("how does middleware
+work in Hono — use rag_search for library documentation"). The agent:
+
+- Called `rag_search` twice. First query: one Context7 lead (a casbin README)
+  — correctly judged off-topic for core mechanics and NOT cited. Second
+  query: Context7 HTTP 429 (keyless rate limit), 0 GitHub candidates, memory
+  slot disabled — **all disclosed verbatim in the report's Limitations**.
+- Fell back to `web_search`, found the official hono.dev docs, fetched and
+  verified both pages with exact-passage citations, declared 9 material
+  claims, passed the evidence gate, wrote `report.md` + ledger sidecar, and
+  `mark_task_complete` accepted its evidence.
+- Artifacts committed at `doc/evidence/live-rag-run-1/`.
+
+This is the honesty design working under real failure for the third time:
+partial RAG coverage → disclosed, not papered over; the agent adapted its
+research path without inventing anything. Operational note: keyless Context7
+rate-limits under repeated queries — operators should set `CONTEXT7_API_KEY`
+for sustained RAG use (the config slot already exists).
+
 ## HTTP surface live smoke test 2026-12-11 — PASSED
 
 - `npm run dev` (vite + flue plugin) on :5173.
