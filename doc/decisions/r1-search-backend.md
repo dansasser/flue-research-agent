@@ -42,15 +42,16 @@ edit, not a code change.
 
 - **DuckDuckGo becomes one provider** — the proven direct-call logic from the
   sibling agent, wrapped to the same uniform interface (keyless).
-  Packaging options (owner call, at implementation time):
-  1. **Ship the DDG provider as a skill** (owner's packaging, 2026-12-10) — a
-     skill folder may carry code and resources, not just instructions; this
-     keeps the agent core provider-agnostic and lets providers be shipped or
-     swapped independently, enabled via the config file. Leads.
-  2. Bake provider adapters into agent code.
-  3. Run a local search-API service — only worth it if a shared service is
-     ever wanted; it adds a running component to every deployment.
-  Not decided here; the owner chooses at implementation.
+  Packaging is an **open design decision** (owner, 2026-12-10: Flue gives us
+  the option to have tools and skills; we decide which one is better for this):
+  1. Flue **tool** — executable provider code registered with the agent.
+  2. Flue **skill** — a folder that may carry code plus instructions; the unit
+     of shippable/installable capability.
+  3. Local search-API service — only worth it if a shared service is ever
+     wanted; it adds a running component to every deployment.
+  The choice — and whether the DDG provider ships separately from the agent at
+  all — is made at implementation time with a real comparison of how Flue
+  loads and enables each. Nothing is pre-picked here.
 - **Primary provider: owner to choose later.** Selection criteria as stated by
   the owner: good for deep research, at least one free tier usable now, paid
   credits a possible later option. No candidate is pre-picked.
