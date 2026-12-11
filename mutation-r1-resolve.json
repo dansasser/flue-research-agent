@@ -1,0 +1,122 @@
+{
+  "schema_version": 1,
+  "mutation_id": "resolve-r1-search-provider-selection",
+  "rationale": "Decision R1 (search provider selection) was resolved by the accountable owner (Dan Sasser) on 2026-12-10: the agent ships no chosen provider; the operator configures a primary + fallback chain in a config file. The decision record and catalog were updated to resolved from that owner direction. The specification validator requires the verification node to consume every resolved decision, so this mutation adds the R1 decision artifact as an input to verify-specification-set and adds the corresponding consumes edge from resolve-r1-search-backend. The context version is unchanged: the resolution cites the same product-conversation context plus the owner's 2026-12-10 direction; no source-evidence revision occurred. No nodes are invalidated (no run work has executed).",
+  "evidence": [
+    "doc/decisions/r1-search-backend.md (resolved 2026-12-10)",
+    "Dan Sasser chat direction 2026-12-10 (config file with primary + fallback; no provider baked into the repo)"
+  ],
+  "expected_graph_version": 2,
+  "expected_graph_checksum": "97aaf6902ed5623bb5de6955775e5cf6001b942beee24fe7a056b6f9ec3eaf7c",
+  "new_context_version": "local:product-conversation-2026-12-10",
+  "operations": [
+    {
+      "op": "replace-node",
+      "id": "verify-specification-set",
+      "value": {
+        "acceptance": [
+          {
+            "criterion": "The verify specification set result satisfies its declared goal and is independently inspectable.",
+            "evidence": "evidence:verify-specification-set",
+            "id": "evidence-accepted",
+            "kind": "artifact"
+          }
+        ],
+        "execution": {
+          "completion_condition": "Every acceptance criterion has durable evidence.",
+          "max_attempts": 2,
+          "timeout_minutes": 30
+        },
+        "executor": {
+          "instructions": "Perform verify specification set within declared permissions and record acceptance evidence.",
+          "kind": "agent",
+          "name": "agent adapter"
+        },
+        "goal": "Produce accepted, reviewable evidence for verify specification set.",
+        "id": "verify-specification-set",
+        "inputs": [
+          {
+            "artifact": "doc/product-spec.md",
+            "name": "doc/product spec.md",
+            "required": true
+          },
+          {
+            "artifact": "doc/constraints-and-risks.md",
+            "name": "doc/constraints and risks.md",
+            "required": true
+          },
+          {
+            "artifact": "doc/architecture-spec.md",
+            "name": "doc/architecture spec.md",
+            "required": true
+          },
+          {
+            "artifact": "doc/acceptance-spec.md",
+            "name": "doc/acceptance spec.md",
+            "required": true
+          },
+          {
+            "artifact": "doc/open-questions.md",
+            "name": "doc/open questions.md",
+            "required": true
+          },
+          {
+            "name": "r1-search-backend decision",
+            "artifact": "decision:r1-search-backend",
+            "required": true
+          }
+        ],
+        "outputs": [
+          {
+            "artifact": "artifact:specification-verification",
+            "format": "validation-report",
+            "name": "Verify Specification Set"
+          }
+        ],
+        "permissions": {
+          "destructive": false,
+          "external": [],
+          "read": [
+            "project"
+          ],
+          "write": []
+        },
+        "resources": [],
+        "side_effects": {
+          "approval_required": false,
+          "description": "Produces evidence without mutating project state.",
+          "level": "none",
+          "rollback": "none"
+        },
+        "state": "planned",
+        "tags": [
+          "scaffold",
+          "verification"
+        ],
+        "title": "Verify Specification Set",
+        "type": "verification"
+      }
+    },
+    {
+      "op": "add-edge",
+      "id": "resolve-r1-search-backend-to-verify-specification-set",
+      "value": {
+        "id": "resolve-r1-search-backend-to-verify-specification-set",
+        "from": "resolve-r1-search-backend",
+        "to": "verify-specification-set",
+        "type": "consumes",
+        "condition": "Upstream acceptance evidence is current and verified.",
+        "artifacts": [
+          "decision:r1-search-backend"
+        ],
+        "max_traversals": null,
+        "exit_condition": null
+      }
+    }
+  ],
+  "invalidate": {
+    "nodes": [],
+    "artifacts": []
+  },
+  "approval": null
+}

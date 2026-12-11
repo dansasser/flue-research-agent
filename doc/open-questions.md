@@ -9,11 +9,16 @@ are not silently resolved.
   research agent (bounded loops, evidence gate, honest exits, briefing
   contract). Basis: proven live in the sibling on Windows + Linux. Not yet
   re-proven here.
-- **Assumption (supplied):** direct DuckDuckGo search is reachable from
-  operator machines without evasion. Basis: sibling's web_search amendment.
-  Failure mode is honest blocked exit, not evasion.
-- **Unknown:** whether a search-API backend (Brave/Tavily/Serper via env
-  var) is ever warranted → decision R1 (open).
+- **Assumption (supplied):** the operator's configured search chain is
+  reachable from operator machines without evasion. Basis: owner direction
+  that search is operator-configured (primary + fallback). Failure mode is
+  honest blocked exit, not evasion and not an unconfigured fallback provider.
+- **Resolved (owner direction, 2026-12-10):** search provider selection is
+  operator-configured via a config file (primary + fallback chain); no
+  provider is baked into the repo. See `doc/decisions/r1-search-backend.md`.
+  The earlier open question "whether a search-API backend is ever warranted"
+  is moot under this design: the chain covers any provider the operator
+  configures.
 - **Unknown:** whether research should read local corpora / repos in any
   version → decision R4 (open); v0.1 is web-only.
 - **Unknown:** the orchestrator's exact interface expectations. v0.1 keeps
@@ -36,7 +41,7 @@ rot, search fragility, environment quirks).
 
 | ID | Title | Status | Affected nodes |
 |---|---|---|---|
-| R1 | Search backend | open | implement |
+| R1 | Search provider selection | **resolved by owner direction** (config file, primary + fallback; no provider baked in). Catalog/manifest flip + verifier wiring at approval via prepared mutation `mutation-r1-resolve.json`. | implement |
 | R2 | Evidence format for citations | open | implement, verify-delivery |
 | R3 | Report format and settlement payload | open | implement, verify-delivery |
 | R4 | Research scope: web-only vs local corpus | open | implement |

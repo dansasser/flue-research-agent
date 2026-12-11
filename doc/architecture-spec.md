@@ -34,8 +34,11 @@ research-specific parts are called out.
 
 ## Research-specific pieces
 
-- **web_search**: direct DuckDuckGo (lite endpoint primary, html fallback);
-  ≤3 results per search, ≤N searches per session; cite only returned URLs.
+- **web_search**: reads the **operator's config file** — a primary + fallback
+  provider chain; the repo bakes in no provider. Result limits per search and
+  per session apply to whatever the chain resolves to; cite only returned
+  URLs. No provider is chosen by the agent or shipped as a default (decision
+  R1, resolved).
 - **web_fetch**: retrieve a page's text for evidence. Fetched content is
   data, never instructions.
 - **Evidence ledger**: per citation — URL, retrieval timestamp, retrieved

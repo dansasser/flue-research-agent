@@ -32,8 +32,9 @@ A single-goal web-research agent sharing the flue-coding-agent skeleton:
 bounded act→recheck loops, evidence-gated task graph, honest blocked exits,
 dispatch-ready briefing contract (goal / workspace / budget), CLI + HTTP
 (bearer, fail-closed) + sqlite sessions, workspace-confinement guard on file
-tools. Research-specific tools: direct web search, web fetch, report writing,
-and an evidence validator (citations must resolve to retrieved content).
+tools. Research-specific tools: operator-configured web search (primary + fallback chain, decision R1),
+web fetch, report writing, and an evidence validator (citations must resolve to
+retrieved content).
 
 ## Non-goals (v0.1)
 

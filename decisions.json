@@ -3,8 +3,8 @@
   "decisions": [
     {
       "id": "r1-search-backend",
-      "title": "R1 Search backend",
-      "question": "Which search backend does the research agent use in v0.1, and is an optional search-API backend in scope now or later?",
+      "title": "R1 Search provider selection",
+      "question": "How does the research agent choose which search provider(s) to use?",
       "status": "open",
       "source_path": "doc/decisions/r1-search-backend.md",
       "affected_nodes": ["implement"]
