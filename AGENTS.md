@@ -76,8 +76,8 @@ launcher (see `scripts/` or the sibling repo's pattern).
 
 ## Not live / not built (honest list)
 
-- RAG live path — implemented + unit-tested (R6); `rag_search` not yet
-  exercised in a live agent run. Context7 endpoints probed live 2026-12-11.
+- RAG live agent path — retrieval layer verified live (Context7 + GitHub);
+  `rag_search` inside a full live agent run not yet exercised.
 - Memory store — the slot exists (HTTP adapter, honest skip when
   unconfigured); the store itself arrives via the orchestrator later.
 - Semantic/embedding scoring — pluggable slot only; v0.1 scoring is

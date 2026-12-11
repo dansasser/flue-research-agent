@@ -40,13 +40,27 @@ test('context7 two-step flow produces scored candidates with trust metadata', as
 	assert.ok(Math.abs((candidates[0].sourceTrust ?? 0) - 0.91) < 1e-9, 'trustScore normalized /10');
 	assert.equal(candidates[0].sourceVerified, true);
 	assert.equal(candidates[0].updatedAt, '2026-12-06T00:00:00Z');
-	assert.ok(calls.some((u) => u.includes('/api/v1//honojs/hono') || u.includes('/api/v1/%2Fhonojs%2Fhono')));
+	assert.ok(calls.some((u) => u.includes('/api/v1//honojs/hono')), 'library id keeps its leading slash raw (encoded %2F 404s — probed live)');
 });
 
 test('context7 search failure is a loud source error', async () => {
 	const fetchImpl = async () => new Response('', { status: 500 });
 	const retriever = createContext7Retriever(spec());
 	await assert.rejects(() => retriever.retrieve('q', { ...RETRIEVE_OPTS, fetchImpl }), /HTTP 500/);
+});
+
+test('context7 search OK but ALL doc expansions failed is a loud source error, not a silent 0', async () => {
+	const fetchImpl = async (url: string) => {
+		if (url.includes('/api/v1/search?')) {
+			return new Response(JSON.stringify({ results: [{ id: '/a/b', title: 'AB', trustScore: 8 }] }), { status: 200 });
+		}
+		return new Response('', { status: 404 });
+	};
+	const retriever = createContext7Retriever(spec({ libraries: 1 }));
+	await assert.rejects(
+		() => retriever.retrieve('q', { ...RETRIEVE_OPTS, fetchImpl }),
+		/docs expansion failed/,
+	);
 });
 
 /* ---------------- GitHub ---------------- */

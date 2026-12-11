@@ -42,11 +42,12 @@ as work lands; the lifecycle graph (`development-graph.json` +
 
 ## In progress
 
-- RAG workflow (decision R6, `doc/decisions/r6-rag-workflow.md`): implemented
-  and unit-tested (38 new cases; suite now 99/99) — scored retrieval across
-  Context7 docs, GitHub repos, and the memory slot (orchestrator supplies the
-  store later; unconfigured = honestly skipped). Live retrieval-layer
-  verification and a live agent run exercising `rag_search` are pending.
+- RAG workflow (decision R6, `doc/decisions/r6-rag-workflow.md`): implemented,
+  unit-tested (39 new cases; suite 100/100), and **retrieval layer verified
+  live** against real Context7 + GitHub (see `doc/acceptance-evidence.md`;
+  one defect found and fixed by the live check — encoded vs raw library id,
+  plus all-expansions-failed now fails loudly). A live agent run exercising
+  `rag_search` end-to-end is still pending.
 - Lifecycle for the R6 feature iteration: the initial-delivery graph is
   closed (16/16 verified); this feature lands as an extension with its own
   decision record + evidence. A governed graph iteration for R6 can be spun

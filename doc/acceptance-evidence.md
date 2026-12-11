@@ -65,6 +65,31 @@ its honest failure history.
    verified absent. Lesson recorded in AGENTS.md-adjacent docs: never write
    repo config files from PS 5.1 with `-Encoding utf8`.
 
+## RAG retrieval-layer live verification 2026-12-11 — PASSED
+
+Direct `runRagQuery` against live Context7 + GitHub (no model), query
+`hono routing middleware`, config from `rag-config.example.json` with the
+memory slot disabled:
+
+- **context7: 3 candidates** from live docs; **github: 5 candidates** from
+  live search; **memory: skipped honestly** (`source disabled in config`).
+- Selection ranked the curated Context7 docs above every GitHub repo
+  (composite 0.867 for the official Hono Middleware — authority 0.862 from
+  its trustScore, recency 0.958) over repo search hits (0.348–0.574). The
+  scoring model demonstrably does work a sequential lookup cannot.
+- Stale results sink on recency (a two-year-old repo scored recency 0.002
+  and ranked last).
+
+### Defect found and fixed by this live check (fourth bring-up defect)
+
+The first live run returned **0 context7 candidates with no error**: the
+library id was percent-encoded (`%2Fhonojs%2Fhono`) but the API resolves the
+id with its leading slash verbatim (`/api/v1//honojs/hono`); encoded 404s,
+raw 200s — probed both shapes live. Worse, the per-library skip made an
+all-fail expansion look like an honest empty source. Fixed: raw id, and if
+the search succeeds but EVERY library expansion fails, the source now fails
+loudly with the per-library reasons (new test covers it). Suite 100/100.
+
 ## HTTP surface live smoke test 2026-12-11 — PASSED
 
 - `npm run dev` (vite + flue plugin) on :5173.

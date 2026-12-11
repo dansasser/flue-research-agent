@@ -87,6 +87,7 @@ export function createContext7Retriever(spec: RagSourceSpec): RagRetriever {
 
 			const libCount = Math.max(1, opts.libraries ?? spec.libraries ?? 3);
 			const candidates: RagCandidate[] = [];
+			const docFailures: string[] = [];
 			let n = 0;
 			for (const hit of hits) {
 				if (candidates.length >= opts.maxCandidates) break;
@@ -94,11 +95,20 @@ export function createContext7Retriever(spec: RagSourceSpec): RagRetriever {
 				n++;
 				try {
 					const topic = query.split(/\s+/).slice(0, 6).join(' ');
-					const docsUrl = `https://context7.com/api/v1/${encodeURIComponent(hit.id as string)}?topic=${encodeURIComponent(topic)}&tokens=2000`;
+					// The library id keeps its leading slash verbatim: the API
+					// resolves /api/v1//owner/repo; percent-encoding the slashes
+					// 404s (probed live 2026-12-11).
+					const docsUrl = `https://context7.com/api/v1/${hit.id}?topic=${encodeURIComponent(topic)}&tokens=2000`;
 					const docsRes = await fetchImpl(docsUrl, { headers, signal: combinedSignal(opts) });
-					if (!docsRes.ok) continue; // one library's docs failing is not a source failure
+					if (!docsRes.ok) {
+						docFailures.push(`${hit.id}: HTTP ${docsRes.status}`);
+						continue; // one library's docs failing is not a source failure
+					}
 					const docText = await docsRes.text();
-					if (!docText || docText.length < 20) continue;
+					if (!docText || docText.length < 20) {
+						docFailures.push(`${hit.id}: empty/short docs`);
+						continue;
+					}
 					candidates.push({
 						id: `ctx7-${n}`,
 						source: spec.name,
@@ -114,9 +124,14 @@ export function createContext7Retriever(spec: RagSourceSpec): RagRetriever {
 							stars: hit.stars !== undefined ? String(hit.stars) : '',
 						},
 					});
-				} catch {
-					// per-library failure: skip, keep going
+				} catch (error) {
+					docFailures.push(`${hit.id}: ${(error as Error).message}`);
 				}
+			}
+			// Honesty: if the search worked but EVERY library expansion failed,
+			// that is a source failure and gets reported as one — not a silent 0.
+			if (candidates.length === 0 && docFailures.length > 0) {
+				throw new Error(`context7 docs expansion failed for all ${n} librar${n === 1 ? 'y' : 'ies'} (${docFailures.join('; ')})`);
 			}
 			return candidates;
 		},
