@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+data/
+workspaces/
+__pycache__/
+*.pyc
+runtime.lock
+search-config.json
+!search-config.example.json

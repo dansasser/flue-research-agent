@@ -1,0 +1,15 @@
+{
+  "providers": {
+    "primary": {
+      "kind": "tavily",
+      "api_key_env": "TAVILY_API_KEY",
+      "name": "tavily-primary"
+    },
+    "fallbacks": [
+      {
+        "kind": "duckduckgo",
+        "name": "duckduckgo-fallback"
+      }
+    ]
+  }
+}

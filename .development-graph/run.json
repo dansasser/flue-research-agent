@@ -4,8 +4,8 @@
   "graph_checksum": "0065404b382bb85afc5f25168fe0a9dc9d21cdc1fd18d4a7ec82ddfb4b9a893b",
   "graph_id": "product-delivery",
   "graph_version": 4,
-  "last_event_hash": "2745515d15d0bcadea01a1e15d36927a9c6899400906884b863b967ac1edbe42",
-  "last_event_sequence": 32,
+  "last_event_hash": "74924479f2bb294e7a3c1e37217ece31d4ca57746886b9e1396e525020a0f7a4",
+  "last_event_sequence": 33,
   "nodes": {
     "approve-specification": {
       "approval": null,
@@ -164,13 +164,18 @@
         "node_id": "implement",
         "run_id": "e8d61828-0377-4e01-bd9d-51813214bc77"
       },
-      "attempts": 0,
+      "attempts": 1,
       "completed_idempotency_keys": [],
       "evidence": [],
       "generation": 2,
       "last_result": null,
-      "lease": null,
-      "state": "ready"
+      "lease": {
+        "expires_at": "2026-12-11T01:49:18.839980Z",
+        "idempotency_key": "e8d61828-0377-4e01-bd9d-51813214bc77:implement:g2:a1",
+        "issued_at": "2026-12-11T01:44:18.840011Z",
+        "owner": "opencode-agent"
+      },
+      "state": "running"
     },
     "inventory-open-decisions": {
       "approval": null,
@@ -346,8 +351,8 @@
     }
   },
   "run_id": "e8d61828-0377-4e01-bd9d-51813214bc77",
-  "run_version": 32,
+  "run_version": 33,
   "schema_version": 1,
-  "status": "active",
-  "updated_at": "2026-12-11T01:43:10.768650Z"
+  "status": "running",
+  "updated_at": "2026-12-11T01:44:18.841980Z"
 }
