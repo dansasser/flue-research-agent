@@ -1,0 +1,176 @@
+{
+  "created_at": "2026-12-11T01:32:43.491713Z",
+  "feedback_traversals": {},
+  "graph_checksum": "98e3855bee8f4297e3ae657da4ed76b9a9c8ee1a814926e1feb4988855b7747b",
+  "graph_id": "product-delivery",
+  "graph_version": 3,
+  "last_event_hash": "f1649188906aacba7868647051f8ef3719ca2e3e84ddb3326cf1dc8e1c4fb85a",
+  "last_event_sequence": 1,
+  "nodes": {
+    "approve-specification": {
+      "approval": null,
+      "attempts": 0,
+      "completed_idempotency_keys": [],
+      "evidence": [],
+      "generation": 1,
+      "last_result": null,
+      "lease": null,
+      "state": "blocked"
+    },
+    "capture-project-context": {
+      "approval": null,
+      "attempts": 0,
+      "completed_idempotency_keys": [],
+      "evidence": [],
+      "generation": 1,
+      "last_result": null,
+      "lease": null,
+      "state": "ready"
+    },
+    "define-acceptance-contract": {
+      "approval": null,
+      "attempts": 0,
+      "completed_idempotency_keys": [],
+      "evidence": [],
+      "generation": 1,
+      "last_result": null,
+      "lease": null,
+      "state": "blocked"
+    },
+    "define-architecture-and-interfaces": {
+      "approval": null,
+      "attempts": 0,
+      "completed_idempotency_keys": [],
+      "evidence": [],
+      "generation": 1,
+      "last_result": null,
+      "lease": null,
+      "state": "blocked"
+    },
+    "define-constraints-and-risks": {
+      "approval": null,
+      "attempts": 0,
+      "completed_idempotency_keys": [],
+      "evidence": [],
+      "generation": 1,
+      "last_result": null,
+      "lease": null,
+      "state": "blocked"
+    },
+    "define-product-and-scope": {
+      "approval": null,
+      "attempts": 0,
+      "completed_idempotency_keys": [],
+      "evidence": [],
+      "generation": 1,
+      "last_result": null,
+      "lease": null,
+      "state": "blocked"
+    },
+    "finish": {
+      "approval": null,
+      "attempts": 0,
+      "completed_idempotency_keys": [],
+      "evidence": [],
+      "generation": 1,
+      "last_result": null,
+      "lease": null,
+      "state": "blocked"
+    },
+    "implement": {
+      "approval": null,
+      "attempts": 0,
+      "completed_idempotency_keys": [],
+      "evidence": [],
+      "generation": 1,
+      "last_result": null,
+      "lease": null,
+      "state": "blocked"
+    },
+    "inventory-open-decisions": {
+      "approval": null,
+      "attempts": 0,
+      "completed_idempotency_keys": [],
+      "evidence": [],
+      "generation": 1,
+      "last_result": null,
+      "lease": null,
+      "state": "blocked"
+    },
+    "resolve-r1-search-backend": {
+      "approval": null,
+      "attempts": 0,
+      "completed_idempotency_keys": [],
+      "evidence": [],
+      "generation": 1,
+      "last_result": null,
+      "lease": null,
+      "state": "blocked"
+    },
+    "resolve-r2-evidence-format": {
+      "approval": null,
+      "attempts": 0,
+      "completed_idempotency_keys": [],
+      "evidence": [],
+      "generation": 1,
+      "last_result": null,
+      "lease": null,
+      "state": "blocked"
+    },
+    "resolve-r3-report-format": {
+      "approval": null,
+      "attempts": 0,
+      "completed_idempotency_keys": [],
+      "evidence": [],
+      "generation": 1,
+      "last_result": null,
+      "lease": null,
+      "state": "blocked"
+    },
+    "resolve-r4-research-scope": {
+      "approval": null,
+      "attempts": 0,
+      "completed_idempotency_keys": [],
+      "evidence": [],
+      "generation": 1,
+      "last_result": null,
+      "lease": null,
+      "state": "blocked"
+    },
+    "resolve-r5-primary-provider": {
+      "approval": null,
+      "attempts": 0,
+      "completed_idempotency_keys": [],
+      "evidence": [],
+      "generation": 1,
+      "last_result": null,
+      "lease": null,
+      "state": "blocked"
+    },
+    "verify-delivery": {
+      "approval": null,
+      "attempts": 0,
+      "completed_idempotency_keys": [],
+      "evidence": [],
+      "generation": 1,
+      "last_result": null,
+      "lease": null,
+      "state": "blocked"
+    },
+    "verify-specification-set": {
+      "approval": null,
+      "attempts": 0,
+      "completed_idempotency_keys": [],
+      "evidence": [],
+      "generation": 1,
+      "last_result": null,
+      "lease": null,
+      "state": "blocked"
+    }
+  },
+  "run_id": "e8d61828-0377-4e01-bd9d-51813214bc77",
+  "run_version": 1,
+  "schema_version": 1,
+  "status": "active",
+  "updated_at": "2026-12-11T01:32:43.492301Z"
+}

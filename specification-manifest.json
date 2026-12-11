@@ -16,7 +16,7 @@
       "decision_node": "resolve-r1-search-backend",
       "id": "r1-search-backend",
       "source_path": "doc/decisions/r1-search-backend.md",
-      "status": "open"
+      "status": "resolved"
     },
     {
       "affected_nodes": [
@@ -27,7 +27,7 @@
       "decision_node": "resolve-r2-evidence-format",
       "id": "r2-evidence-format",
       "source_path": "doc/decisions/r2-evidence-format.md",
-      "status": "open"
+      "status": "resolved"
     },
     {
       "affected_nodes": [
@@ -38,7 +38,7 @@
       "decision_node": "resolve-r3-report-format",
       "id": "r3-report-format",
       "source_path": "doc/decisions/r3-report-format.md",
-      "status": "open"
+      "status": "resolved"
     },
     {
       "affected_nodes": [
@@ -48,7 +48,17 @@
       "decision_node": "resolve-r4-research-scope",
       "id": "r4-research-scope",
       "source_path": "doc/decisions/r4-research-scope.md",
-      "status": "open"
+      "status": "resolved"
+    },
+    {
+      "affected_nodes": [
+        "implement"
+      ],
+      "artifact": "decision:r5-primary-provider",
+      "decision_node": "resolve-r5-primary-provider",
+      "id": "r5-primary-provider",
+      "source_path": "doc/decisions/r5-primary-provider.md",
+      "status": "resolved"
     }
   ],
   "documents": [
@@ -114,7 +124,8 @@
         "resolve-r1-search-backend",
         "resolve-r2-evidence-format",
         "resolve-r3-report-format",
-        "resolve-r4-research-scope"
+        "resolve-r4-research-scope",
+        "resolve-r5-primary-provider"
       ],
       "id": "open-decisions",
       "kind": "open-questions",
@@ -124,7 +135,7 @@
     }
   ],
   "graph_id": "product-delivery",
-  "graph_version": 2,
+  "graph_version": 4,
   "implementation_nodes": [
     "implement"
   ],

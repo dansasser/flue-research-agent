@@ -1,7 +1,7 @@
 # R4 — Research scope: web-only vs local corpus
 
-Status: **open** (owner decision required; blocks `define-product-and-scope`,
-`implement`).
+Status: **resolved 2026-12-10** (owner delegated: "make the best decisions on
+all of these"). Decision: **web-only for v0.1.**
 
 ## Question
 
@@ -28,6 +28,14 @@ coding agent's job and enlarge the evidence gate.
 Option 1 for v0.1 (web-only), with the workspace already available so a
 local-source backend can be added later behind the same search/fetch
 interface without changing the gate's shape.
+
+## Decision (2026-12-10)
+
+Web-only for v0.1. The workspace stays available so a local-source backend
+(operator-supplied files/repos) can be added later behind the same
+search/fetch interface without changing the evidence gate's shape. Corpus
+goals belong to the coding agent or a later version; blurring them here would
+enlarge the gate and duplicate the sibling's job.
 
 ## Consumers
 

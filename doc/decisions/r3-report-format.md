@@ -1,7 +1,8 @@
 # R3 — Report format and settlement payload
 
-Status: **open** (owner decision required; blocks `implement`,
-`verify-delivery`).
+Status: **resolved 2026-12-10** (owner delegated: "make the best decisions on
+all of these"). Decision: **fixed-section markdown report + JSON ledger
+sidecar; stable settlement fields.**
 
 ## Question
 
@@ -31,6 +32,14 @@ findings, citations, limitations) plus a JSON evidence ledger sidecar in the
 workspace; settlement carries status, report path, ledger path, citation
 count, iteration usage. This keeps the human-readable artifact honest and the
 orchestrator-facing payload stable.
+
+## Decision (2026-12-10)
+
+Markdown report with fixed sections — **question, findings, citations,
+limitations** — plus a JSON evidence-ledger sidecar next to it in the
+workspace. Settlement carries: status (complete/blocked), report path, ledger
+path, citation count, iteration usage. The human-readable artifact stays
+honest; the orchestrator-facing payload stays stable across versions.
 
 ## Consumers
 

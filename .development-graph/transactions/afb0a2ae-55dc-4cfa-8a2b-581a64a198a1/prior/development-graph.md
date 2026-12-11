@@ -1,4 +1,4 @@
-<!-- development-graph-sha256: 57f3ab83fa6572f1c3636413ffd8c021578a9b78b5b55c3a36d6d599cea8062f -->
+<!-- development-graph-sha256: 98e3855bee8f4297e3ae657da4ed76b9a9c8ee1a814926e1feb4988855b7747b -->
 <!-- Generated from canonical JSON. Do not edit by hand. -->
 # Research agent: product delivery
 
@@ -9,7 +9,7 @@ Coordinate and verify research agent: product delivery for the flue-research-age
 | Field | Value |
 |---|---|
 | Graph ID | `product-delivery` |
-| Graph version | `1` |
+| Graph version | `3` |
 | Schema version | `1` |
 | Status | `draft` |
 | Project | flue-research-agent |
@@ -18,7 +18,7 @@ Coordinate and verify research agent: product delivery for the flue-research-age
 | Templates | specification-to-delivery |
 | Entry nodes | capture-project-context |
 | Terminal nodes | finish |
-| Canonical checksum | `57f3ab83fa6572f1c3636413ffd8c021578a9b78b5b55c3a36d6d599cea8062f` |
+| Canonical checksum | `98e3855bee8f4297e3ae657da4ed76b9a9c8ee1a814926e1feb4988855b7747b` |
 
 ## Flow
 
@@ -35,6 +35,11 @@ flowchart TD
     n_implement["Implement\\n(work / planned)"]
     n_verify_delivery(["Verify Delivery\\n(verification / planned)"])
     n_finish["Finish\\n(work / planned)"]
+    n_resolve_r1_search_backend{"R1 Search backend\\n(decision / needs_human)"}
+    n_resolve_r2_evidence_format{"R2 Evidence format for citations\\n(decision / needs_human)"}
+    n_resolve_r3_report_format{"R3 Report format and settlement payload\\n(decision / needs_human)"}
+    n_resolve_r4_research_scope{"R4 Research scope: web-only vs local corpus\\n(decision / needs_human)"}
+    n_resolve_r5_primary_provider{"R5 Primary search provider (recommended default)\\n(decision / needs_human)"}
     n_capture_project_context -- "consumes" --> n_define_product_and_scope
     n_capture_project_context -- "consumes" --> n_define_constraints_and_risks
     n_define_product_and_scope -- "consumes" --> n_define_architecture_and_interfaces
@@ -60,6 +65,18 @@ flowchart TD
     n_approve_specification -- "approves" --> n_implement
     n_verify_specification_set -. "feedback <= 2" .-> n_inventory_open_decisions
     n_verify_delivery -. "feedback <= 2" .-> n_implement
+    n_inventory_open_decisions -- "consumes" --> n_resolve_r1_search_backend
+    n_resolve_r1_search_backend -- "consumes" --> n_implement
+    n_inventory_open_decisions -- "consumes" --> n_resolve_r2_evidence_format
+    n_resolve_r2_evidence_format -- "consumes" --> n_implement
+    n_resolve_r2_evidence_format -- "consumes" --> n_verify_delivery
+    n_inventory_open_decisions -- "consumes" --> n_resolve_r3_report_format
+    n_resolve_r3_report_format -- "consumes" --> n_implement
+    n_resolve_r3_report_format -- "consumes" --> n_verify_delivery
+    n_inventory_open_decisions -- "consumes" --> n_resolve_r4_research_scope
+    n_resolve_r4_research_scope -- "consumes" --> n_implement
+    n_inventory_open_decisions -- "consumes" --> n_resolve_r5_primary_provider
+    n_resolve_r5_primary_provider -- "consumes" --> n_implement
 ```
 
 ## Nodes
@@ -77,6 +94,11 @@ flowchart TD
 | `implement` | `work` | `planned` | agent: agent adapter | Produce accepted, reviewable evidence for implement. | artifact:implementation |
 | `verify-delivery` | `verification` | `planned` | agent: agent adapter | Produce accepted, reviewable evidence for verify delivery. | artifact:delivery-verification |
 | `finish` | `work` | `planned` | agent: agent adapter | Produce accepted, reviewable evidence for finish. | artifact:delivery-record |
+| `resolve-r1-search-backend` | `decision` | `needs_human` | human: accountable decision owner | Resolve Which search backend does the research agent use in v0.1, and is an optional search-API backend in scope now or later? from project evidence and accountable human judgment without inventing an answer. | decision:r1-search-backend |
+| `resolve-r2-evidence-format` | `decision` | `needs_human` | human: accountable decision owner | Resolve What makes a citation evidence: snippet, fetched page, or fetch-and-verified content, and what does the ledger record? from project evidence and accountable human judgment without inventing an answer. | decision:r2-evidence-format |
+| `resolve-r3-report-format` | `decision` | `needs_human` | human: accountable decision owner | Resolve What shape does the delivered report take and what is in the machine-readable settlement? from project evidence and accountable human judgment without inventing an answer. | decision:r3-report-format |
+| `resolve-r4-research-scope` | `decision` | `needs_human` | human: accountable decision owner | Resolve Is v0.1 web-only, or may it read operator-supplied local corpora? from project evidence and accountable human judgment without inventing an answer. | decision:r4-research-scope |
+| `resolve-r5-primary-provider` | `decision` | `needs_human` | human: accountable decision owner | Resolve Which provider is the recommended default primary, with which fallback? from project evidence and accountable human judgment without inventing an answer. | decision:r5-primary-provider |
 
 ## Edges
 
@@ -107,6 +129,18 @@ flowchart TD
 | `approve-specification-approves-implement` | `approve-specification` | `approves` | `implement` | Upstream acceptance evidence is current and verified. | artifact:specification-approval | — |
 | `verify-specification-set-feedback-to-inventory-open-decisions` | `verify-specification-set` | `feedback` | `inventory-open-decisions` | Acceptance evidence identifies a correctable failure. | artifact:specification-verification | max 2; Verification passes or two repair traversals exhaust and escalate to human review. |
 | `verify-delivery-feedback-to-implement` | `verify-delivery` | `feedback` | `implement` | Acceptance evidence identifies a correctable failure. | artifact:delivery-verification | max 2; Verification passes or two repair traversals exhaust and escalate to human review. |
+| `inventory-open-decisions-to-resolve-r1-search-backend` | `inventory-open-decisions` | `consumes` | `resolve-r1-search-backend` | Upstream acceptance evidence is current and verified. | doc/open-questions.md | — |
+| `resolve-r1-search-backend-to-implement` | `resolve-r1-search-backend` | `consumes` | `implement` | Upstream acceptance evidence is current and verified. | decision:r1-search-backend | — |
+| `inventory-open-decisions-to-resolve-r2-evidence-format` | `inventory-open-decisions` | `consumes` | `resolve-r2-evidence-format` | Upstream acceptance evidence is current and verified. | doc/open-questions.md | — |
+| `resolve-r2-evidence-format-to-implement` | `resolve-r2-evidence-format` | `consumes` | `implement` | Upstream acceptance evidence is current and verified. | decision:r2-evidence-format | — |
+| `resolve-r2-evidence-format-to-verify-delivery` | `resolve-r2-evidence-format` | `consumes` | `verify-delivery` | Upstream acceptance evidence is current and verified. | decision:r2-evidence-format | — |
+| `inventory-open-decisions-to-resolve-r3-report-format` | `inventory-open-decisions` | `consumes` | `resolve-r3-report-format` | Upstream acceptance evidence is current and verified. | doc/open-questions.md | — |
+| `resolve-r3-report-format-to-implement` | `resolve-r3-report-format` | `consumes` | `implement` | Upstream acceptance evidence is current and verified. | decision:r3-report-format | — |
+| `resolve-r3-report-format-to-verify-delivery` | `resolve-r3-report-format` | `consumes` | `verify-delivery` | Upstream acceptance evidence is current and verified. | decision:r3-report-format | — |
+| `inventory-open-decisions-to-resolve-r4-research-scope` | `inventory-open-decisions` | `consumes` | `resolve-r4-research-scope` | Upstream acceptance evidence is current and verified. | doc/open-questions.md | — |
+| `resolve-r4-research-scope-to-implement` | `resolve-r4-research-scope` | `consumes` | `implement` | Upstream acceptance evidence is current and verified. | decision:r4-research-scope | — |
+| `inventory-open-decisions-to-resolve-r5-primary-provider` | `inventory-open-decisions` | `consumes` | `resolve-r5-primary-provider` | Upstream acceptance evidence is current and verified. | doc/open-questions.md | — |
+| `resolve-r5-primary-provider-to-implement` | `resolve-r5-primary-provider` | `consumes` | `implement` | Upstream acceptance evidence is current and verified. | decision:r5-primary-provider | — |
 
 ## Node contracts
 
@@ -226,7 +260,7 @@ flowchart TD
 
 - Goal: Produce accepted, reviewable evidence for implement.
 - Executor instructions: Perform implement within declared permissions and record acceptance evidence.
-- Inputs: artifact:specification-approval, doc/product-spec.md, doc/constraints-and-risks.md, doc/architecture-spec.md, doc/acceptance-spec.md, doc/open-questions.md
+- Inputs: artifact:specification-approval, doc/product-spec.md, doc/constraints-and-risks.md, doc/architecture-spec.md, doc/acceptance-spec.md, doc/open-questions.md, decision:r1-search-backend, decision:r2-evidence-format, decision:r3-report-format, decision:r4-research-scope, decision:r5-primary-provider
 - Resources: project implementation
 - Permissions: read [project]; write [project implementation]; external [—]; destructive `false`
 - Execution: max `2` attempt(s), `30` minute(s); Every acceptance criterion has durable evidence.
@@ -240,7 +274,7 @@ flowchart TD
 
 - Goal: Produce accepted, reviewable evidence for verify delivery.
 - Executor instructions: Perform verify delivery within declared permissions and record acceptance evidence.
-- Inputs: artifact:implementation
+- Inputs: artifact:implementation, decision:r2-evidence-format, decision:r3-report-format
 - Resources: —
 - Permissions: read [project]; write [—]; external [—]; destructive `false`
 - Execution: max `2` attempt(s), `30` minute(s); Every acceptance criterion has durable evidence.
@@ -263,6 +297,76 @@ flowchart TD
 - Approval required: `false`
 - Acceptance:
   - `evidence-accepted` (artifact): The finish result satisfies its declared goal and is independently inspectable. Evidence: `evidence:finish`
+
+### `resolve-r1-search-backend` — R1 Search backend
+
+- Goal: Resolve Which search backend does the research agent use in v0.1, and is an optional search-API backend in scope now or later? from project evidence and accountable human judgment without inventing an answer.
+- Executor instructions: Resolve r1-search-backend, record alternatives, criteria, evidence, choice, consequences, and revisit trigger.
+- Inputs: doc/open-questions.md
+- Resources: doc/decisions/r1-search-backend.md
+- Permissions: read [project, doc/open-questions.md]; write [doc/decisions/r1-search-backend.md]; external [—]; destructive `false`
+- Execution: max `1` attempt(s), `30` minute(s); The decision record is complete and every acceptance criterion has durable evidence.
+- Side effects: `reversible` — Records the r1-search-backend decision.
+- Rollback: Restore doc/decisions/r1-search-backend.md from version control.
+- Approval required: `false`
+- Acceptance:
+  - `decision-record-accepted` (review): The accountable owner recorded an evidence-backed choice, consequences, and revisit trigger. Evidence: `doc/decisions/r1-search-backend.md`
+
+### `resolve-r2-evidence-format` — R2 Evidence format for citations
+
+- Goal: Resolve What makes a citation evidence: snippet, fetched page, or fetch-and-verified content, and what does the ledger record? from project evidence and accountable human judgment without inventing an answer.
+- Executor instructions: Resolve r2-evidence-format, record alternatives, criteria, evidence, choice, consequences, and revisit trigger.
+- Inputs: doc/open-questions.md
+- Resources: doc/decisions/r2-evidence-format.md
+- Permissions: read [project, doc/open-questions.md]; write [doc/decisions/r2-evidence-format.md]; external [—]; destructive `false`
+- Execution: max `1` attempt(s), `30` minute(s); The decision record is complete and every acceptance criterion has durable evidence.
+- Side effects: `reversible` — Records the r2-evidence-format decision.
+- Rollback: Restore doc/decisions/r2-evidence-format.md from version control.
+- Approval required: `false`
+- Acceptance:
+  - `decision-record-accepted` (review): The accountable owner recorded an evidence-backed choice, consequences, and revisit trigger. Evidence: `doc/decisions/r2-evidence-format.md`
+
+### `resolve-r3-report-format` — R3 Report format and settlement payload
+
+- Goal: Resolve What shape does the delivered report take and what is in the machine-readable settlement? from project evidence and accountable human judgment without inventing an answer.
+- Executor instructions: Resolve r3-report-format, record alternatives, criteria, evidence, choice, consequences, and revisit trigger.
+- Inputs: doc/open-questions.md
+- Resources: doc/decisions/r3-report-format.md
+- Permissions: read [project, doc/open-questions.md]; write [doc/decisions/r3-report-format.md]; external [—]; destructive `false`
+- Execution: max `1` attempt(s), `30` minute(s); The decision record is complete and every acceptance criterion has durable evidence.
+- Side effects: `reversible` — Records the r3-report-format decision.
+- Rollback: Restore doc/decisions/r3-report-format.md from version control.
+- Approval required: `false`
+- Acceptance:
+  - `decision-record-accepted` (review): The accountable owner recorded an evidence-backed choice, consequences, and revisit trigger. Evidence: `doc/decisions/r3-report-format.md`
+
+### `resolve-r4-research-scope` — R4 Research scope: web-only vs local corpus
+
+- Goal: Resolve Is v0.1 web-only, or may it read operator-supplied local corpora? from project evidence and accountable human judgment without inventing an answer.
+- Executor instructions: Resolve r4-research-scope, record alternatives, criteria, evidence, choice, consequences, and revisit trigger.
+- Inputs: doc/open-questions.md
+- Resources: doc/decisions/r4-research-scope.md
+- Permissions: read [project, doc/open-questions.md]; write [doc/decisions/r4-research-scope.md]; external [—]; destructive `false`
+- Execution: max `1` attempt(s), `30` minute(s); The decision record is complete and every acceptance criterion has durable evidence.
+- Side effects: `reversible` — Records the r4-research-scope decision.
+- Rollback: Restore doc/decisions/r4-research-scope.md from version control.
+- Approval required: `false`
+- Acceptance:
+  - `decision-record-accepted` (review): The accountable owner recorded an evidence-backed choice, consequences, and revisit trigger. Evidence: `doc/decisions/r4-research-scope.md`
+
+### `resolve-r5-primary-provider` — R5 Primary search provider (recommended default)
+
+- Goal: Resolve Which provider is the recommended default primary, with which fallback? from project evidence and accountable human judgment without inventing an answer.
+- Executor instructions: Resolve r5-primary-provider, record alternatives, criteria, evidence, choice, consequences, and revisit trigger.
+- Inputs: doc/open-questions.md
+- Resources: doc/decisions/r5-primary-provider.md
+- Permissions: read [project, doc/open-questions.md]; write [doc/decisions/r5-primary-provider.md]; external [—]; destructive `false`
+- Execution: max `1` attempt(s), `30` minute(s); The decision record is complete and every acceptance criterion has durable evidence.
+- Side effects: `reversible` — Records the r5-primary-provider decision.
+- Rollback: Restore doc/decisions/r5-primary-provider.md from version control.
+- Approval required: `false`
+- Acceptance:
+  - `decision-record-accepted` (review): The accountable owner recorded an evidence-backed choice, consequences, and revisit trigger. Evidence: `doc/decisions/r5-primary-provider.md`
 
 ## Assumptions
 

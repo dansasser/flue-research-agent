@@ -5,33 +5,53 @@
       "id": "r1-search-backend",
       "title": "R1 Search provider selection",
       "question": "How does the research agent choose which search provider(s) to use?",
-      "status": "open",
+      "status": "resolved",
       "source_path": "doc/decisions/r1-search-backend.md",
-      "affected_nodes": ["implement"]
+      "affected_nodes": [
+        "implement"
+      ]
     },
     {
       "id": "r2-evidence-format",
       "title": "R2 Evidence format for citations",
       "question": "What makes a citation evidence: snippet, fetched page, or fetch-and-verified content, and what does the ledger record?",
-      "status": "open",
+      "status": "resolved",
       "source_path": "doc/decisions/r2-evidence-format.md",
-      "affected_nodes": ["implement", "verify-delivery"]
+      "affected_nodes": [
+        "implement",
+        "verify-delivery"
+      ]
     },
     {
       "id": "r3-report-format",
       "title": "R3 Report format and settlement payload",
       "question": "What shape does the delivered report take and what is in the machine-readable settlement?",
-      "status": "open",
+      "status": "resolved",
       "source_path": "doc/decisions/r3-report-format.md",
-      "affected_nodes": ["implement", "verify-delivery"]
+      "affected_nodes": [
+        "implement",
+        "verify-delivery"
+      ]
     },
     {
       "id": "r4-research-scope",
       "title": "R4 Research scope: web-only vs local corpus",
       "question": "Is v0.1 web-only, or may it read operator-supplied local corpora?",
-      "status": "open",
+      "status": "resolved",
       "source_path": "doc/decisions/r4-research-scope.md",
-      "affected_nodes": ["implement"]
+      "affected_nodes": [
+        "implement"
+      ]
+    },
+    {
+      "id": "r5-primary-provider",
+      "title": "R5 Primary search provider (recommended default)",
+      "question": "Which provider is the recommended default primary, with which fallback?",
+      "status": "resolved",
+      "source_path": "doc/decisions/r5-primary-provider.md",
+      "affected_nodes": [
+        "implement"
+      ]
     }
   ]
 }

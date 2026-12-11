@@ -1,0 +1,1552 @@
+{
+  "assumptions": [
+    "Project-specific commands and adapter bindings are added only after inspecting the project."
+  ],
+  "edges": [
+    {
+      "artifacts": [
+        "artifact:project-context"
+      ],
+      "condition": "Upstream acceptance evidence is current and verified.",
+      "exit_condition": null,
+      "from": "capture-project-context",
+      "id": "capture-project-context-to-define-product-and-scope",
+      "max_traversals": null,
+      "to": "define-product-and-scope",
+      "type": "consumes"
+    },
+    {
+      "artifacts": [
+        "artifact:project-context"
+      ],
+      "condition": "Upstream acceptance evidence is current and verified.",
+      "exit_condition": null,
+      "from": "capture-project-context",
+      "id": "capture-project-context-to-define-constraints-and-risks",
+      "max_traversals": null,
+      "to": "define-constraints-and-risks",
+      "type": "consumes"
+    },
+    {
+      "artifacts": [
+        "doc/product-spec.md"
+      ],
+      "condition": "Upstream acceptance evidence is current and verified.",
+      "exit_condition": null,
+      "from": "define-product-and-scope",
+      "id": "define-product-and-scope-to-define-architecture-and-interfaces",
+      "max_traversals": null,
+      "to": "define-architecture-and-interfaces",
+      "type": "consumes"
+    },
+    {
+      "artifacts": [
+        "doc/constraints-and-risks.md"
+      ],
+      "condition": "Upstream acceptance evidence is current and verified.",
+      "exit_condition": null,
+      "from": "define-constraints-and-risks",
+      "id": "define-constraints-and-risks-to-define-architecture-and-interfaces",
+      "max_traversals": null,
+      "to": "define-architecture-and-interfaces",
+      "type": "consumes"
+    },
+    {
+      "artifacts": [
+        "doc/product-spec.md"
+      ],
+      "condition": "Upstream acceptance evidence is current and verified.",
+      "exit_condition": null,
+      "from": "define-product-and-scope",
+      "id": "define-product-and-scope-to-define-acceptance-contract",
+      "max_traversals": null,
+      "to": "define-acceptance-contract",
+      "type": "consumes"
+    },
+    {
+      "artifacts": [
+        "doc/constraints-and-risks.md"
+      ],
+      "condition": "Upstream acceptance evidence is current and verified.",
+      "exit_condition": null,
+      "from": "define-constraints-and-risks",
+      "id": "define-constraints-and-risks-to-define-acceptance-contract",
+      "max_traversals": null,
+      "to": "define-acceptance-contract",
+      "type": "consumes"
+    },
+    {
+      "artifacts": [
+        "doc/architecture-spec.md"
+      ],
+      "condition": "Upstream acceptance evidence is current and verified.",
+      "exit_condition": null,
+      "from": "define-architecture-and-interfaces",
+      "id": "define-architecture-and-interfaces-to-inventory-open-decisions",
+      "max_traversals": null,
+      "to": "inventory-open-decisions",
+      "type": "consumes"
+    },
+    {
+      "artifacts": [
+        "doc/acceptance-spec.md"
+      ],
+      "condition": "Upstream acceptance evidence is current and verified.",
+      "exit_condition": null,
+      "from": "define-acceptance-contract",
+      "id": "define-acceptance-contract-to-inventory-open-decisions",
+      "max_traversals": null,
+      "to": "inventory-open-decisions",
+      "type": "consumes"
+    },
+    {
+      "artifacts": [
+        "doc/product-spec.md"
+      ],
+      "condition": "Upstream acceptance evidence is current and verified.",
+      "exit_condition": null,
+      "from": "define-product-and-scope",
+      "id": "define-product-and-scope-to-verify-specification-set",
+      "max_traversals": null,
+      "to": "verify-specification-set",
+      "type": "consumes"
+    },
+    {
+      "artifacts": [
+        "doc/constraints-and-risks.md"
+      ],
+      "condition": "Upstream acceptance evidence is current and verified.",
+      "exit_condition": null,
+      "from": "define-constraints-and-risks",
+      "id": "define-constraints-and-risks-to-verify-specification-set",
+      "max_traversals": null,
+      "to": "verify-specification-set",
+      "type": "consumes"
+    },
+    {
+      "artifacts": [
+        "doc/architecture-spec.md"
+      ],
+      "condition": "Upstream acceptance evidence is current and verified.",
+      "exit_condition": null,
+      "from": "define-architecture-and-interfaces",
+      "id": "define-architecture-and-interfaces-to-verify-specification-set",
+      "max_traversals": null,
+      "to": "verify-specification-set",
+      "type": "consumes"
+    },
+    {
+      "artifacts": [
+        "doc/acceptance-spec.md"
+      ],
+      "condition": "Upstream acceptance evidence is current and verified.",
+      "exit_condition": null,
+      "from": "define-acceptance-contract",
+      "id": "define-acceptance-contract-to-verify-specification-set",
+      "max_traversals": null,
+      "to": "verify-specification-set",
+      "type": "consumes"
+    },
+    {
+      "artifacts": [
+        "doc/open-questions.md"
+      ],
+      "condition": "Upstream acceptance evidence is current and verified.",
+      "exit_condition": null,
+      "from": "inventory-open-decisions",
+      "id": "inventory-open-decisions-to-verify-specification-set",
+      "max_traversals": null,
+      "to": "verify-specification-set",
+      "type": "consumes"
+    },
+    {
+      "artifacts": [
+        "artifact:specification-verification"
+      ],
+      "condition": "Upstream acceptance evidence is current and verified.",
+      "exit_condition": null,
+      "from": "verify-specification-set",
+      "id": "verify-specification-set-to-approve-specification",
+      "max_traversals": null,
+      "to": "approve-specification",
+      "type": "consumes"
+    },
+    {
+      "artifacts": [
+        "artifact:specification-approval"
+      ],
+      "condition": "Upstream acceptance evidence is current and verified.",
+      "exit_condition": null,
+      "from": "approve-specification",
+      "id": "approve-specification-to-implement",
+      "max_traversals": null,
+      "to": "implement",
+      "type": "consumes"
+    },
+    {
+      "artifacts": [
+        "doc/product-spec.md"
+      ],
+      "condition": "Upstream acceptance evidence is current and verified.",
+      "exit_condition": null,
+      "from": "define-product-and-scope",
+      "id": "define-product-and-scope-to-implement",
+      "max_traversals": null,
+      "to": "implement",
+      "type": "consumes"
+    },
+    {
+      "artifacts": [
+        "doc/constraints-and-risks.md"
+      ],
+      "condition": "Upstream acceptance evidence is current and verified.",
+      "exit_condition": null,
+      "from": "define-constraints-and-risks",
+      "id": "define-constraints-and-risks-to-implement",
+      "max_traversals": null,
+      "to": "implement",
+      "type": "consumes"
+    },
+    {
+      "artifacts": [
+        "doc/architecture-spec.md"
+      ],
+      "condition": "Upstream acceptance evidence is current and verified.",
+      "exit_condition": null,
+      "from": "define-architecture-and-interfaces",
+      "id": "define-architecture-and-interfaces-to-implement",
+      "max_traversals": null,
+      "to": "implement",
+      "type": "consumes"
+    },
+    {
+      "artifacts": [
+        "doc/acceptance-spec.md"
+      ],
+      "condition": "Upstream acceptance evidence is current and verified.",
+      "exit_condition": null,
+      "from": "define-acceptance-contract",
+      "id": "define-acceptance-contract-to-implement",
+      "max_traversals": null,
+      "to": "implement",
+      "type": "consumes"
+    },
+    {
+      "artifacts": [
+        "doc/open-questions.md"
+      ],
+      "condition": "Upstream acceptance evidence is current and verified.",
+      "exit_condition": null,
+      "from": "inventory-open-decisions",
+      "id": "inventory-open-decisions-to-implement",
+      "max_traversals": null,
+      "to": "implement",
+      "type": "consumes"
+    },
+    {
+      "artifacts": [
+        "artifact:implementation"
+      ],
+      "condition": "Upstream acceptance evidence is current and verified.",
+      "exit_condition": null,
+      "from": "implement",
+      "id": "implement-to-verify-delivery",
+      "max_traversals": null,
+      "to": "verify-delivery",
+      "type": "consumes"
+    },
+    {
+      "artifacts": [
+        "artifact:delivery-verification"
+      ],
+      "condition": "Upstream acceptance evidence is current and verified.",
+      "exit_condition": null,
+      "from": "verify-delivery",
+      "id": "verify-delivery-to-finish",
+      "max_traversals": null,
+      "to": "finish",
+      "type": "consumes"
+    },
+    {
+      "artifacts": [
+        "artifact:specification-approval"
+      ],
+      "condition": "Upstream acceptance evidence is current and verified.",
+      "exit_condition": null,
+      "from": "approve-specification",
+      "id": "approve-specification-approves-implement",
+      "max_traversals": null,
+      "to": "implement",
+      "type": "approves"
+    },
+    {
+      "artifacts": [
+        "artifact:specification-verification"
+      ],
+      "condition": "Acceptance evidence identifies a correctable failure.",
+      "exit_condition": "Verification passes or two repair traversals exhaust and escalate to human review.",
+      "from": "verify-specification-set",
+      "id": "verify-specification-set-feedback-to-inventory-open-decisions",
+      "max_traversals": 2,
+      "to": "inventory-open-decisions",
+      "type": "feedback"
+    },
+    {
+      "artifacts": [
+        "artifact:delivery-verification"
+      ],
+      "condition": "Acceptance evidence identifies a correctable failure.",
+      "exit_condition": "Verification passes or two repair traversals exhaust and escalate to human review.",
+      "from": "verify-delivery",
+      "id": "verify-delivery-feedback-to-implement",
+      "max_traversals": 2,
+      "to": "implement",
+      "type": "feedback"
+    },
+    {
+      "artifacts": [
+        "doc/open-questions.md"
+      ],
+      "condition": "Upstream acceptance evidence is current and verified.",
+      "exit_condition": null,
+      "from": "inventory-open-decisions",
+      "id": "inventory-open-decisions-to-resolve-r1-search-backend",
+      "max_traversals": null,
+      "to": "resolve-r1-search-backend",
+      "type": "consumes"
+    },
+    {
+      "artifacts": [
+        "decision:r1-search-backend"
+      ],
+      "condition": "Upstream acceptance evidence is current and verified.",
+      "exit_condition": null,
+      "from": "resolve-r1-search-backend",
+      "id": "resolve-r1-search-backend-to-implement",
+      "max_traversals": null,
+      "to": "implement",
+      "type": "consumes"
+    },
+    {
+      "artifacts": [
+        "doc/open-questions.md"
+      ],
+      "condition": "Upstream acceptance evidence is current and verified.",
+      "exit_condition": null,
+      "from": "inventory-open-decisions",
+      "id": "inventory-open-decisions-to-resolve-r2-evidence-format",
+      "max_traversals": null,
+      "to": "resolve-r2-evidence-format",
+      "type": "consumes"
+    },
+    {
+      "artifacts": [
+        "decision:r2-evidence-format"
+      ],
+      "condition": "Upstream acceptance evidence is current and verified.",
+      "exit_condition": null,
+      "from": "resolve-r2-evidence-format",
+      "id": "resolve-r2-evidence-format-to-implement",
+      "max_traversals": null,
+      "to": "implement",
+      "type": "consumes"
+    },
+    {
+      "artifacts": [
+        "decision:r2-evidence-format"
+      ],
+      "condition": "Upstream acceptance evidence is current and verified.",
+      "exit_condition": null,
+      "from": "resolve-r2-evidence-format",
+      "id": "resolve-r2-evidence-format-to-verify-delivery",
+      "max_traversals": null,
+      "to": "verify-delivery",
+      "type": "consumes"
+    },
+    {
+      "artifacts": [
+        "doc/open-questions.md"
+      ],
+      "condition": "Upstream acceptance evidence is current and verified.",
+      "exit_condition": null,
+      "from": "inventory-open-decisions",
+      "id": "inventory-open-decisions-to-resolve-r3-report-format",
+      "max_traversals": null,
+      "to": "resolve-r3-report-format",
+      "type": "consumes"
+    },
+    {
+      "artifacts": [
+        "decision:r3-report-format"
+      ],
+      "condition": "Upstream acceptance evidence is current and verified.",
+      "exit_condition": null,
+      "from": "resolve-r3-report-format",
+      "id": "resolve-r3-report-format-to-implement",
+      "max_traversals": null,
+      "to": "implement",
+      "type": "consumes"
+    },
+    {
+      "artifacts": [
+        "decision:r3-report-format"
+      ],
+      "condition": "Upstream acceptance evidence is current and verified.",
+      "exit_condition": null,
+      "from": "resolve-r3-report-format",
+      "id": "resolve-r3-report-format-to-verify-delivery",
+      "max_traversals": null,
+      "to": "verify-delivery",
+      "type": "consumes"
+    },
+    {
+      "artifacts": [
+        "doc/open-questions.md"
+      ],
+      "condition": "Upstream acceptance evidence is current and verified.",
+      "exit_condition": null,
+      "from": "inventory-open-decisions",
+      "id": "inventory-open-decisions-to-resolve-r4-research-scope",
+      "max_traversals": null,
+      "to": "resolve-r4-research-scope",
+      "type": "consumes"
+    },
+    {
+      "artifacts": [
+        "decision:r4-research-scope"
+      ],
+      "condition": "Upstream acceptance evidence is current and verified.",
+      "exit_condition": null,
+      "from": "resolve-r4-research-scope",
+      "id": "resolve-r4-research-scope-to-implement",
+      "max_traversals": null,
+      "to": "implement",
+      "type": "consumes"
+    },
+    {
+      "artifacts": [
+        "doc/open-questions.md"
+      ],
+      "condition": "Upstream acceptance evidence is current and verified.",
+      "exit_condition": null,
+      "from": "inventory-open-decisions",
+      "id": "inventory-open-decisions-to-resolve-r5-primary-provider",
+      "max_traversals": null,
+      "to": "resolve-r5-primary-provider",
+      "type": "consumes"
+    },
+    {
+      "artifacts": [
+        "decision:r5-primary-provider"
+      ],
+      "condition": "Upstream acceptance evidence is current and verified.",
+      "exit_condition": null,
+      "from": "resolve-r5-primary-provider",
+      "id": "resolve-r5-primary-provider-to-implement",
+      "max_traversals": null,
+      "to": "implement",
+      "type": "consumes"
+    }
+  ],
+  "entry_nodes": [
+    "capture-project-context"
+  ],
+  "graph_id": "product-delivery",
+  "graph_version": 3,
+  "nodes": [
+    {
+      "acceptance": [
+        {
+          "criterion": "The capture project context result satisfies its declared goal and is independently inspectable.",
+          "evidence": "evidence:capture-project-context",
+          "id": "evidence-accepted",
+          "kind": "artifact"
+        }
+      ],
+      "execution": {
+        "completion_condition": "Every acceptance criterion has durable evidence.",
+        "max_attempts": 2,
+        "timeout_minutes": 30
+      },
+      "executor": {
+        "instructions": "Perform capture project context within declared permissions and record acceptance evidence.",
+        "kind": "agent",
+        "name": "agent adapter"
+      },
+      "goal": "Produce accepted, reviewable evidence for capture project context.",
+      "id": "capture-project-context",
+      "inputs": [],
+      "outputs": [
+        {
+          "artifact": "artifact:project-context",
+          "format": "evidence-record",
+          "name": "Capture Project Context"
+        }
+      ],
+      "permissions": {
+        "destructive": false,
+        "external": [],
+        "read": [
+          "project"
+        ],
+        "write": []
+      },
+      "resources": [],
+      "side_effects": {
+        "approval_required": false,
+        "description": "Produces evidence without mutating project state.",
+        "level": "none",
+        "rollback": "none"
+      },
+      "state": "planned",
+      "tags": [
+        "scaffold",
+        "operation"
+      ],
+      "title": "Capture Project Context",
+      "type": "operation"
+    },
+    {
+      "acceptance": [
+        {
+          "criterion": "The define product and scope result satisfies its declared goal and is independently inspectable.",
+          "evidence": "evidence:define-product-and-scope",
+          "id": "evidence-accepted",
+          "kind": "artifact"
+        }
+      ],
+      "execution": {
+        "completion_condition": "Every acceptance criterion has durable evidence.",
+        "max_attempts": 2,
+        "timeout_minutes": 30
+      },
+      "executor": {
+        "instructions": "Perform define product and scope within declared permissions and record acceptance evidence.",
+        "kind": "agent",
+        "name": "agent adapter"
+      },
+      "goal": "Produce accepted, reviewable evidence for define product and scope.",
+      "id": "define-product-and-scope",
+      "inputs": [
+        {
+          "artifact": "artifact:project-context",
+          "name": "project context",
+          "required": true
+        }
+      ],
+      "outputs": [
+        {
+          "artifact": "doc/product-spec.md",
+          "format": "text/markdown",
+          "name": "Define Product And Scope"
+        }
+      ],
+      "permissions": {
+        "destructive": false,
+        "external": [],
+        "read": [
+          "project"
+        ],
+        "write": [
+          "doc/product-spec.md"
+        ]
+      },
+      "resources": [
+        "doc/product-spec.md"
+      ],
+      "side_effects": {
+        "approval_required": false,
+        "description": "Define Product And Scope writes bounded project artifacts.",
+        "level": "reversible",
+        "rollback": "Restore files changed by define-product-and-scope from version control."
+      },
+      "state": "planned",
+      "tags": [
+        "scaffold",
+        "work"
+      ],
+      "title": "Define Product And Scope",
+      "type": "work"
+    },
+    {
+      "acceptance": [
+        {
+          "criterion": "The define constraints and risks result satisfies its declared goal and is independently inspectable.",
+          "evidence": "evidence:define-constraints-and-risks",
+          "id": "evidence-accepted",
+          "kind": "artifact"
+        }
+      ],
+      "execution": {
+        "completion_condition": "Every acceptance criterion has durable evidence.",
+        "max_attempts": 2,
+        "timeout_minutes": 30
+      },
+      "executor": {
+        "instructions": "Perform define constraints and risks within declared permissions and record acceptance evidence.",
+        "kind": "agent",
+        "name": "agent adapter"
+      },
+      "goal": "Produce accepted, reviewable evidence for define constraints and risks.",
+      "id": "define-constraints-and-risks",
+      "inputs": [
+        {
+          "artifact": "artifact:project-context",
+          "name": "project context",
+          "required": true
+        }
+      ],
+      "outputs": [
+        {
+          "artifact": "doc/constraints-and-risks.md",
+          "format": "text/markdown",
+          "name": "Define Constraints And Risks"
+        }
+      ],
+      "permissions": {
+        "destructive": false,
+        "external": [],
+        "read": [
+          "project"
+        ],
+        "write": [
+          "doc/constraints-and-risks.md"
+        ]
+      },
+      "resources": [
+        "doc/constraints-and-risks.md"
+      ],
+      "side_effects": {
+        "approval_required": false,
+        "description": "Define Constraints And Risks writes bounded project artifacts.",
+        "level": "reversible",
+        "rollback": "Restore files changed by define-constraints-and-risks from version control."
+      },
+      "state": "planned",
+      "tags": [
+        "scaffold",
+        "work"
+      ],
+      "title": "Define Constraints And Risks",
+      "type": "work"
+    },
+    {
+      "acceptance": [
+        {
+          "criterion": "The define architecture and interfaces result satisfies its declared goal and is independently inspectable.",
+          "evidence": "evidence:define-architecture-and-interfaces",
+          "id": "evidence-accepted",
+          "kind": "artifact"
+        }
+      ],
+      "execution": {
+        "completion_condition": "Every acceptance criterion has durable evidence.",
+        "max_attempts": 2,
+        "timeout_minutes": 30
+      },
+      "executor": {
+        "instructions": "Perform define architecture and interfaces within declared permissions and record acceptance evidence.",
+        "kind": "agent",
+        "name": "agent adapter"
+      },
+      "goal": "Produce accepted, reviewable evidence for define architecture and interfaces.",
+      "id": "define-architecture-and-interfaces",
+      "inputs": [
+        {
+          "artifact": "doc/product-spec.md",
+          "name": "doc/product spec.md",
+          "required": true
+        },
+        {
+          "artifact": "doc/constraints-and-risks.md",
+          "name": "doc/constraints and risks.md",
+          "required": true
+        }
+      ],
+      "outputs": [
+        {
+          "artifact": "doc/architecture-spec.md",
+          "format": "text/markdown",
+          "name": "Define Architecture And Interfaces"
+        }
+      ],
+      "permissions": {
+        "destructive": false,
+        "external": [],
+        "read": [
+          "project"
+        ],
+        "write": [
+          "doc/architecture-spec.md"
+        ]
+      },
+      "resources": [
+        "doc/architecture-spec.md"
+      ],
+      "side_effects": {
+        "approval_required": false,
+        "description": "Define Architecture And Interfaces writes bounded project artifacts.",
+        "level": "reversible",
+        "rollback": "Restore files changed by define-architecture-and-interfaces from version control."
+      },
+      "state": "planned",
+      "tags": [
+        "scaffold",
+        "work"
+      ],
+      "title": "Define Architecture And Interfaces",
+      "type": "work"
+    },
+    {
+      "acceptance": [
+        {
+          "criterion": "The define acceptance contract result satisfies its declared goal and is independently inspectable.",
+          "evidence": "evidence:define-acceptance-contract",
+          "id": "evidence-accepted",
+          "kind": "artifact"
+        }
+      ],
+      "execution": {
+        "completion_condition": "Every acceptance criterion has durable evidence.",
+        "max_attempts": 2,
+        "timeout_minutes": 30
+      },
+      "executor": {
+        "instructions": "Perform define acceptance contract within declared permissions and record acceptance evidence.",
+        "kind": "agent",
+        "name": "agent adapter"
+      },
+      "goal": "Produce accepted, reviewable evidence for define acceptance contract.",
+      "id": "define-acceptance-contract",
+      "inputs": [
+        {
+          "artifact": "doc/product-spec.md",
+          "name": "doc/product spec.md",
+          "required": true
+        },
+        {
+          "artifact": "doc/constraints-and-risks.md",
+          "name": "doc/constraints and risks.md",
+          "required": true
+        }
+      ],
+      "outputs": [
+        {
+          "artifact": "doc/acceptance-spec.md",
+          "format": "text/markdown",
+          "name": "Define Acceptance Contract"
+        }
+      ],
+      "permissions": {
+        "destructive": false,
+        "external": [],
+        "read": [
+          "project"
+        ],
+        "write": [
+          "doc/acceptance-spec.md"
+        ]
+      },
+      "resources": [
+        "doc/acceptance-spec.md"
+      ],
+      "side_effects": {
+        "approval_required": false,
+        "description": "Define Acceptance Contract writes bounded project artifacts.",
+        "level": "reversible",
+        "rollback": "Restore files changed by define-acceptance-contract from version control."
+      },
+      "state": "planned",
+      "tags": [
+        "scaffold",
+        "work"
+      ],
+      "title": "Define Acceptance Contract",
+      "type": "work"
+    },
+    {
+      "acceptance": [
+        {
+          "criterion": "The inventory open decisions result satisfies its declared goal and is independently inspectable.",
+          "evidence": "evidence:inventory-open-decisions",
+          "id": "evidence-accepted",
+          "kind": "artifact"
+        }
+      ],
+      "execution": {
+        "completion_condition": "Every acceptance criterion has durable evidence.",
+        "max_attempts": 2,
+        "timeout_minutes": 30
+      },
+      "executor": {
+        "instructions": "Perform inventory open decisions within declared permissions and record acceptance evidence.",
+        "kind": "agent",
+        "name": "agent adapter"
+      },
+      "goal": "Produce accepted, reviewable evidence for inventory open decisions.",
+      "id": "inventory-open-decisions",
+      "inputs": [
+        {
+          "artifact": "doc/architecture-spec.md",
+          "name": "doc/architecture spec.md",
+          "required": true
+        },
+        {
+          "artifact": "doc/acceptance-spec.md",
+          "name": "doc/acceptance spec.md",
+          "required": true
+        }
+      ],
+      "outputs": [
+        {
+          "artifact": "doc/open-questions.md",
+          "format": "text/markdown",
+          "name": "Inventory Open Decisions"
+        }
+      ],
+      "permissions": {
+        "destructive": false,
+        "external": [],
+        "read": [
+          "project"
+        ],
+        "write": [
+          "doc/open-questions.md"
+        ]
+      },
+      "resources": [
+        "doc/open-questions.md"
+      ],
+      "side_effects": {
+        "approval_required": false,
+        "description": "Inventory Open Decisions writes bounded project artifacts.",
+        "level": "reversible",
+        "rollback": "Restore files changed by inventory-open-decisions from version control."
+      },
+      "state": "planned",
+      "tags": [
+        "scaffold",
+        "work"
+      ],
+      "title": "Inventory Open Decisions",
+      "type": "work"
+    },
+    {
+      "acceptance": [
+        {
+          "criterion": "The verify specification set result satisfies its declared goal and is independently inspectable.",
+          "evidence": "evidence:verify-specification-set",
+          "id": "evidence-accepted",
+          "kind": "artifact"
+        }
+      ],
+      "execution": {
+        "completion_condition": "Every acceptance criterion has durable evidence.",
+        "max_attempts": 2,
+        "timeout_minutes": 30
+      },
+      "executor": {
+        "instructions": "Perform verify specification set within declared permissions and record acceptance evidence.",
+        "kind": "agent",
+        "name": "agent adapter"
+      },
+      "goal": "Produce accepted, reviewable evidence for verify specification set.",
+      "id": "verify-specification-set",
+      "inputs": [
+        {
+          "artifact": "doc/product-spec.md",
+          "name": "doc/product spec.md",
+          "required": true
+        },
+        {
+          "artifact": "doc/constraints-and-risks.md",
+          "name": "doc/constraints and risks.md",
+          "required": true
+        },
+        {
+          "artifact": "doc/architecture-spec.md",
+          "name": "doc/architecture spec.md",
+          "required": true
+        },
+        {
+          "artifact": "doc/acceptance-spec.md",
+          "name": "doc/acceptance spec.md",
+          "required": true
+        },
+        {
+          "artifact": "doc/open-questions.md",
+          "name": "doc/open questions.md",
+          "required": true
+        }
+      ],
+      "outputs": [
+        {
+          "artifact": "artifact:specification-verification",
+          "format": "validation-report",
+          "name": "Verify Specification Set"
+        }
+      ],
+      "permissions": {
+        "destructive": false,
+        "external": [],
+        "read": [
+          "project"
+        ],
+        "write": []
+      },
+      "resources": [],
+      "side_effects": {
+        "approval_required": false,
+        "description": "Produces evidence without mutating project state.",
+        "level": "none",
+        "rollback": "none"
+      },
+      "state": "planned",
+      "tags": [
+        "scaffold",
+        "verification"
+      ],
+      "title": "Verify Specification Set",
+      "type": "verification"
+    },
+    {
+      "acceptance": [
+        {
+          "criterion": "The approve specification result satisfies its declared goal and is independently inspectable.",
+          "evidence": "evidence:approve-specification",
+          "id": "evidence-accepted",
+          "kind": "review"
+        }
+      ],
+      "execution": {
+        "completion_condition": "Every acceptance criterion has durable evidence.",
+        "max_attempts": 2,
+        "timeout_minutes": 30
+      },
+      "executor": {
+        "instructions": "Perform approve specification within declared permissions and record acceptance evidence.",
+        "kind": "human",
+        "name": "human adapter"
+      },
+      "goal": "Produce accepted, reviewable evidence for approve specification.",
+      "id": "approve-specification",
+      "inputs": [
+        {
+          "artifact": "artifact:specification-verification",
+          "name": "specification verification",
+          "required": true
+        }
+      ],
+      "outputs": [
+        {
+          "artifact": "artifact:specification-approval",
+          "format": "approval-record",
+          "name": "Approve Specification"
+        }
+      ],
+      "permissions": {
+        "destructive": false,
+        "external": [],
+        "read": [
+          "project"
+        ],
+        "write": []
+      },
+      "resources": [],
+      "side_effects": {
+        "approval_required": false,
+        "description": "Produces evidence without mutating project state.",
+        "level": "none",
+        "rollback": "none"
+      },
+      "state": "planned",
+      "tags": [
+        "scaffold",
+        "human-gate"
+      ],
+      "title": "Approve Specification",
+      "type": "human_gate"
+    },
+    {
+      "acceptance": [
+        {
+          "criterion": "The implement result satisfies its declared goal and is independently inspectable.",
+          "evidence": "evidence:implement",
+          "id": "evidence-accepted",
+          "kind": "artifact"
+        }
+      ],
+      "execution": {
+        "completion_condition": "Every acceptance criterion has durable evidence.",
+        "max_attempts": 2,
+        "timeout_minutes": 30
+      },
+      "executor": {
+        "instructions": "Perform implement within declared permissions and record acceptance evidence.",
+        "kind": "agent",
+        "name": "agent adapter"
+      },
+      "goal": "Produce accepted, reviewable evidence for implement.",
+      "id": "implement",
+      "inputs": [
+        {
+          "artifact": "artifact:specification-approval",
+          "name": "specification approval",
+          "required": true
+        },
+        {
+          "artifact": "doc/product-spec.md",
+          "name": "doc/product spec.md",
+          "required": true
+        },
+        {
+          "artifact": "doc/constraints-and-risks.md",
+          "name": "doc/constraints and risks.md",
+          "required": true
+        },
+        {
+          "artifact": "doc/architecture-spec.md",
+          "name": "doc/architecture spec.md",
+          "required": true
+        },
+        {
+          "artifact": "doc/acceptance-spec.md",
+          "name": "doc/acceptance spec.md",
+          "required": true
+        },
+        {
+          "artifact": "doc/open-questions.md",
+          "name": "doc/open questions.md",
+          "required": true
+        },
+        {
+          "artifact": "decision:r1-search-backend",
+          "name": "r1-search-backend decision",
+          "required": true
+        },
+        {
+          "artifact": "decision:r2-evidence-format",
+          "name": "r2-evidence-format decision",
+          "required": true
+        },
+        {
+          "artifact": "decision:r3-report-format",
+          "name": "r3-report-format decision",
+          "required": true
+        },
+        {
+          "artifact": "decision:r4-research-scope",
+          "name": "r4-research-scope decision",
+          "required": true
+        },
+        {
+          "artifact": "decision:r5-primary-provider",
+          "name": "r5-primary-provider decision",
+          "required": true
+        }
+      ],
+      "outputs": [
+        {
+          "artifact": "artifact:implementation",
+          "format": "project-change",
+          "name": "Implement"
+        }
+      ],
+      "permissions": {
+        "destructive": false,
+        "external": [],
+        "read": [
+          "project"
+        ],
+        "write": [
+          "project implementation"
+        ]
+      },
+      "resources": [
+        "project implementation"
+      ],
+      "side_effects": {
+        "approval_required": false,
+        "description": "Implement writes bounded project artifacts.",
+        "level": "reversible",
+        "rollback": "Restore files changed by implement from version control."
+      },
+      "state": "planned",
+      "tags": [
+        "scaffold",
+        "work"
+      ],
+      "title": "Implement",
+      "type": "work"
+    },
+    {
+      "acceptance": [
+        {
+          "criterion": "The verify delivery result satisfies its declared goal and is independently inspectable.",
+          "evidence": "evidence:verify-delivery",
+          "id": "evidence-accepted",
+          "kind": "artifact"
+        }
+      ],
+      "execution": {
+        "completion_condition": "Every acceptance criterion has durable evidence.",
+        "max_attempts": 2,
+        "timeout_minutes": 30
+      },
+      "executor": {
+        "instructions": "Perform verify delivery within declared permissions and record acceptance evidence.",
+        "kind": "agent",
+        "name": "agent adapter"
+      },
+      "goal": "Produce accepted, reviewable evidence for verify delivery.",
+      "id": "verify-delivery",
+      "inputs": [
+        {
+          "artifact": "artifact:implementation",
+          "name": "implementation",
+          "required": true
+        },
+        {
+          "artifact": "decision:r2-evidence-format",
+          "name": "r2-evidence-format decision",
+          "required": true
+        },
+        {
+          "artifact": "decision:r3-report-format",
+          "name": "r3-report-format decision",
+          "required": true
+        }
+      ],
+      "outputs": [
+        {
+          "artifact": "artifact:delivery-verification",
+          "format": "validation-report",
+          "name": "Verify Delivery"
+        }
+      ],
+      "permissions": {
+        "destructive": false,
+        "external": [],
+        "read": [
+          "project"
+        ],
+        "write": []
+      },
+      "resources": [],
+      "side_effects": {
+        "approval_required": false,
+        "description": "Produces evidence without mutating project state.",
+        "level": "none",
+        "rollback": "none"
+      },
+      "state": "planned",
+      "tags": [
+        "scaffold",
+        "verification"
+      ],
+      "title": "Verify Delivery",
+      "type": "verification"
+    },
+    {
+      "acceptance": [
+        {
+          "criterion": "The finish result satisfies its declared goal and is independently inspectable.",
+          "evidence": "evidence:finish",
+          "id": "evidence-accepted",
+          "kind": "artifact"
+        }
+      ],
+      "execution": {
+        "completion_condition": "Every acceptance criterion has durable evidence.",
+        "max_attempts": 2,
+        "timeout_minutes": 30
+      },
+      "executor": {
+        "instructions": "Perform finish within declared permissions and record acceptance evidence.",
+        "kind": "agent",
+        "name": "agent adapter"
+      },
+      "goal": "Produce accepted, reviewable evidence for finish.",
+      "id": "finish",
+      "inputs": [
+        {
+          "artifact": "artifact:delivery-verification",
+          "name": "delivery verification",
+          "required": true
+        }
+      ],
+      "outputs": [
+        {
+          "artifact": "artifact:delivery-record",
+          "format": "handoff-record",
+          "name": "Finish"
+        }
+      ],
+      "permissions": {
+        "destructive": false,
+        "external": [],
+        "read": [
+          "project"
+        ],
+        "write": [
+          "reports/delivery-record.md"
+        ]
+      },
+      "resources": [
+        "reports/delivery-record.md"
+      ],
+      "side_effects": {
+        "approval_required": false,
+        "description": "Finish writes bounded project artifacts.",
+        "level": "reversible",
+        "rollback": "Restore files changed by finish from version control."
+      },
+      "state": "planned",
+      "tags": [
+        "scaffold",
+        "work"
+      ],
+      "title": "Finish",
+      "type": "work"
+    },
+    {
+      "acceptance": [
+        {
+          "criterion": "The accountable owner recorded an evidence-backed choice, consequences, and revisit trigger.",
+          "evidence": "doc/decisions/r1-search-backend.md",
+          "id": "decision-record-accepted",
+          "kind": "review"
+        }
+      ],
+      "execution": {
+        "completion_condition": "The decision record is complete and every acceptance criterion has durable evidence.",
+        "max_attempts": 1,
+        "timeout_minutes": 30
+      },
+      "executor": {
+        "instructions": "Resolve r1-search-backend, record alternatives, criteria, evidence, choice, consequences, and revisit trigger.",
+        "kind": "human",
+        "name": "accountable decision owner"
+      },
+      "goal": "Resolve Which search backend does the research agent use in v0.1, and is an optional search-API backend in scope now or later? from project evidence and accountable human judgment without inventing an answer.",
+      "id": "resolve-r1-search-backend",
+      "inputs": [
+        {
+          "artifact": "doc/open-questions.md",
+          "name": "open decision inventory",
+          "required": true
+        }
+      ],
+      "outputs": [
+        {
+          "artifact": "decision:r1-search-backend",
+          "format": "decision-record",
+          "name": "R1 Search backend"
+        }
+      ],
+      "permissions": {
+        "destructive": false,
+        "external": [],
+        "read": [
+          "project",
+          "doc/open-questions.md"
+        ],
+        "write": [
+          "doc/decisions/r1-search-backend.md"
+        ]
+      },
+      "resources": [
+        "doc/decisions/r1-search-backend.md"
+      ],
+      "side_effects": {
+        "approval_required": false,
+        "description": "Records the r1-search-backend decision.",
+        "level": "reversible",
+        "rollback": "Restore doc/decisions/r1-search-backend.md from version control."
+      },
+      "state": "needs_human",
+      "tags": [
+        "specification",
+        "decision",
+        "open"
+      ],
+      "title": "R1 Search backend",
+      "type": "decision"
+    },
+    {
+      "acceptance": [
+        {
+          "criterion": "The accountable owner recorded an evidence-backed choice, consequences, and revisit trigger.",
+          "evidence": "doc/decisions/r2-evidence-format.md",
+          "id": "decision-record-accepted",
+          "kind": "review"
+        }
+      ],
+      "execution": {
+        "completion_condition": "The decision record is complete and every acceptance criterion has durable evidence.",
+        "max_attempts": 1,
+        "timeout_minutes": 30
+      },
+      "executor": {
+        "instructions": "Resolve r2-evidence-format, record alternatives, criteria, evidence, choice, consequences, and revisit trigger.",
+        "kind": "human",
+        "name": "accountable decision owner"
+      },
+      "goal": "Resolve What makes a citation evidence: snippet, fetched page, or fetch-and-verified content, and what does the ledger record? from project evidence and accountable human judgment without inventing an answer.",
+      "id": "resolve-r2-evidence-format",
+      "inputs": [
+        {
+          "artifact": "doc/open-questions.md",
+          "name": "open decision inventory",
+          "required": true
+        }
+      ],
+      "outputs": [
+        {
+          "artifact": "decision:r2-evidence-format",
+          "format": "decision-record",
+          "name": "R2 Evidence format for citations"
+        }
+      ],
+      "permissions": {
+        "destructive": false,
+        "external": [],
+        "read": [
+          "project",
+          "doc/open-questions.md"
+        ],
+        "write": [
+          "doc/decisions/r2-evidence-format.md"
+        ]
+      },
+      "resources": [
+        "doc/decisions/r2-evidence-format.md"
+      ],
+      "side_effects": {
+        "approval_required": false,
+        "description": "Records the r2-evidence-format decision.",
+        "level": "reversible",
+        "rollback": "Restore doc/decisions/r2-evidence-format.md from version control."
+      },
+      "state": "needs_human",
+      "tags": [
+        "specification",
+        "decision",
+        "open"
+      ],
+      "title": "R2 Evidence format for citations",
+      "type": "decision"
+    },
+    {
+      "acceptance": [
+        {
+          "criterion": "The accountable owner recorded an evidence-backed choice, consequences, and revisit trigger.",
+          "evidence": "doc/decisions/r3-report-format.md",
+          "id": "decision-record-accepted",
+          "kind": "review"
+        }
+      ],
+      "execution": {
+        "completion_condition": "The decision record is complete and every acceptance criterion has durable evidence.",
+        "max_attempts": 1,
+        "timeout_minutes": 30
+      },
+      "executor": {
+        "instructions": "Resolve r3-report-format, record alternatives, criteria, evidence, choice, consequences, and revisit trigger.",
+        "kind": "human",
+        "name": "accountable decision owner"
+      },
+      "goal": "Resolve What shape does the delivered report take and what is in the machine-readable settlement? from project evidence and accountable human judgment without inventing an answer.",
+      "id": "resolve-r3-report-format",
+      "inputs": [
+        {
+          "artifact": "doc/open-questions.md",
+          "name": "open decision inventory",
+          "required": true
+        }
+      ],
+      "outputs": [
+        {
+          "artifact": "decision:r3-report-format",
+          "format": "decision-record",
+          "name": "R3 Report format and settlement payload"
+        }
+      ],
+      "permissions": {
+        "destructive": false,
+        "external": [],
+        "read": [
+          "project",
+          "doc/open-questions.md"
+        ],
+        "write": [
+          "doc/decisions/r3-report-format.md"
+        ]
+      },
+      "resources": [
+        "doc/decisions/r3-report-format.md"
+      ],
+      "side_effects": {
+        "approval_required": false,
+        "description": "Records the r3-report-format decision.",
+        "level": "reversible",
+        "rollback": "Restore doc/decisions/r3-report-format.md from version control."
+      },
+      "state": "needs_human",
+      "tags": [
+        "specification",
+        "decision",
+        "open"
+      ],
+      "title": "R3 Report format and settlement payload",
+      "type": "decision"
+    },
+    {
+      "acceptance": [
+        {
+          "criterion": "The accountable owner recorded an evidence-backed choice, consequences, and revisit trigger.",
+          "evidence": "doc/decisions/r4-research-scope.md",
+          "id": "decision-record-accepted",
+          "kind": "review"
+        }
+      ],
+      "execution": {
+        "completion_condition": "The decision record is complete and every acceptance criterion has durable evidence.",
+        "max_attempts": 1,
+        "timeout_minutes": 30
+      },
+      "executor": {
+        "instructions": "Resolve r4-research-scope, record alternatives, criteria, evidence, choice, consequences, and revisit trigger.",
+        "kind": "human",
+        "name": "accountable decision owner"
+      },
+      "goal": "Resolve Is v0.1 web-only, or may it read operator-supplied local corpora? from project evidence and accountable human judgment without inventing an answer.",
+      "id": "resolve-r4-research-scope",
+      "inputs": [
+        {
+          "artifact": "doc/open-questions.md",
+          "name": "open decision inventory",
+          "required": true
+        }
+      ],
+      "outputs": [
+        {
+          "artifact": "decision:r4-research-scope",
+          "format": "decision-record",
+          "name": "R4 Research scope: web-only vs local corpus"
+        }
+      ],
+      "permissions": {
+        "destructive": false,
+        "external": [],
+        "read": [
+          "project",
+          "doc/open-questions.md"
+        ],
+        "write": [
+          "doc/decisions/r4-research-scope.md"
+        ]
+      },
+      "resources": [
+        "doc/decisions/r4-research-scope.md"
+      ],
+      "side_effects": {
+        "approval_required": false,
+        "description": "Records the r4-research-scope decision.",
+        "level": "reversible",
+        "rollback": "Restore doc/decisions/r4-research-scope.md from version control."
+      },
+      "state": "needs_human",
+      "tags": [
+        "specification",
+        "decision",
+        "open"
+      ],
+      "title": "R4 Research scope: web-only vs local corpus",
+      "type": "decision"
+    },
+    {
+      "acceptance": [
+        {
+          "criterion": "The accountable owner recorded an evidence-backed choice, consequences, and revisit trigger.",
+          "evidence": "doc/decisions/r5-primary-provider.md",
+          "id": "decision-record-accepted",
+          "kind": "review"
+        }
+      ],
+      "execution": {
+        "completion_condition": "The decision record is complete and every acceptance criterion has durable evidence.",
+        "max_attempts": 1,
+        "timeout_minutes": 30
+      },
+      "executor": {
+        "instructions": "Resolve r5-primary-provider, record alternatives, criteria, evidence, choice, consequences, and revisit trigger.",
+        "kind": "human",
+        "name": "accountable decision owner"
+      },
+      "goal": "Resolve Which provider is the recommended default primary, with which fallback? from project evidence and accountable human judgment without inventing an answer.",
+      "id": "resolve-r5-primary-provider",
+      "inputs": [
+        {
+          "artifact": "doc/open-questions.md",
+          "name": "open decision inventory",
+          "required": true
+        }
+      ],
+      "outputs": [
+        {
+          "artifact": "decision:r5-primary-provider",
+          "format": "decision-record",
+          "name": "R5 Primary search provider (recommended default)"
+        }
+      ],
+      "permissions": {
+        "destructive": false,
+        "external": [],
+        "read": [
+          "project",
+          "doc/open-questions.md"
+        ],
+        "write": [
+          "doc/decisions/r5-primary-provider.md"
+        ]
+      },
+      "resources": [
+        "doc/decisions/r5-primary-provider.md"
+      ],
+      "side_effects": {
+        "approval_required": false,
+        "description": "Records the r5-primary-provider decision.",
+        "level": "reversible",
+        "rollback": "Restore doc/decisions/r5-primary-provider.md from version control."
+      },
+      "state": "needs_human",
+      "tags": [
+        "specification",
+        "decision",
+        "open"
+      ],
+      "title": "R5 Primary search provider (recommended default)",
+      "type": "decision"
+    }
+  ],
+  "project": {
+    "context_version": "local:product-conversation-2026-12-10",
+    "instructions": [],
+    "name": "flue-research-agent",
+    "root": "."
+  },
+  "purpose": "Coordinate and verify research agent: product delivery for the flue-research-agent project.",
+  "risks": [
+    "A scaffold is not execution proof; each node still requires project-specific evidence."
+  ],
+  "schema_version": 1,
+  "status": "draft",
+  "templates": [
+    "specification-to-delivery"
+  ],
+  "terminal_nodes": [
+    "finish"
+  ],
+  "title": "Research agent: product delivery"
+}

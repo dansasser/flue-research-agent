@@ -1,0 +1,210 @@
+{
+  "schema_version": 1,
+  "mutation_id": "resolve-r1-r5-wire-verifier-consumption",
+  "rationale": "Decisions R1-R5 were resolved on 2026-12-10/11 under owner delegation (Dan Sasser: 'make the best decisions on all of these'): R1 provider selection is operator config (primary+fallback) with packaging decided as Flue tools; R2 fetch-and-verified citations per material claim; R3 fixed-section markdown report + JSON ledger sidecar with stable settlement; R4 web-only v0.1; R5 recommended default primary Tavily with keyless DuckDuckGo fallback. The specification validator requires the verification node to consume every resolved decision, so this mutation adds each decision artifact as an input to verify-specification-set and the corresponding consumes edge from each resolve-* node. Context version unchanged: resolutions cite the same product-conversation context plus owner chat decisions; no source-evidence revision. No nodes invalidated (no run work has executed).",
+  "evidence": [
+    "doc/decisions/r1-search-backend.md",
+    "doc/decisions/r2-evidence-format.md",
+    "doc/decisions/r3-report-format.md",
+    "doc/decisions/r4-research-scope.md",
+    "doc/decisions/r5-primary-provider.md",
+    "Dan Sasser chat delegation 2026-12-11 ('make the best decisions on all of these')"
+  ],
+  "expected_graph_version": 3,
+  "expected_graph_checksum": "98e3855bee8f4297e3ae657da4ed76b9a9c8ee1a814926e1feb4988855b7747b",
+  "new_context_version": "local:product-conversation-2026-12-10",
+  "operations": [
+    {
+      "op": "replace-node",
+      "id": "verify-specification-set",
+      "value": {
+        "acceptance": [
+          {
+            "criterion": "The verify specification set result satisfies its declared goal and is independently inspectable.",
+            "evidence": "evidence:verify-specification-set",
+            "id": "evidence-accepted",
+            "kind": "artifact"
+          }
+        ],
+        "execution": {
+          "completion_condition": "Every acceptance criterion has durable evidence.",
+          "max_attempts": 2,
+          "timeout_minutes": 30
+        },
+        "executor": {
+          "instructions": "Perform verify specification set within declared permissions and record acceptance evidence.",
+          "kind": "agent",
+          "name": "agent adapter"
+        },
+        "goal": "Produce accepted, reviewable evidence for verify specification set.",
+        "id": "verify-specification-set",
+        "inputs": [
+          {
+            "artifact": "doc/product-spec.md",
+            "name": "doc/product spec.md",
+            "required": true
+          },
+          {
+            "artifact": "doc/constraints-and-risks.md",
+            "name": "doc/constraints and risks.md",
+            "required": true
+          },
+          {
+            "artifact": "doc/architecture-spec.md",
+            "name": "doc/architecture spec.md",
+            "required": true
+          },
+          {
+            "artifact": "doc/acceptance-spec.md",
+            "name": "doc/acceptance spec.md",
+            "required": true
+          },
+          {
+            "artifact": "doc/open-questions.md",
+            "name": "doc/open questions.md",
+            "required": true
+          },
+          {
+            "name": "r1-search-backend decision",
+            "artifact": "decision:r1-search-backend",
+            "required": true
+          },
+          {
+            "name": "r2-evidence-format decision",
+            "artifact": "decision:r2-evidence-format",
+            "required": true
+          },
+          {
+            "name": "r3-report-format decision",
+            "artifact": "decision:r3-report-format",
+            "required": true
+          },
+          {
+            "name": "r4-research-scope decision",
+            "artifact": "decision:r4-research-scope",
+            "required": true
+          },
+          {
+            "name": "r5-primary-provider decision",
+            "artifact": "decision:r5-primary-provider",
+            "required": true
+          }
+        ],
+        "outputs": [
+          {
+            "artifact": "artifact:specification-verification",
+            "format": "validation-report",
+            "name": "Verify Specification Set"
+          }
+        ],
+        "permissions": {
+          "destructive": false,
+          "external": [],
+          "read": [
+            "project"
+          ],
+          "write": []
+        },
+        "resources": [],
+        "side_effects": {
+          "approval_required": false,
+          "description": "Produces evidence without mutating project state.",
+          "level": "none",
+          "rollback": "none"
+        },
+        "state": "planned",
+        "tags": [
+          "scaffold",
+          "verification"
+        ],
+        "title": "Verify Specification Set",
+        "type": "verification"
+      }
+    },
+    {
+      "op": "add-edge",
+      "id": "resolve-r1-search-backend-to-verify-specification-set",
+      "value": {
+        "id": "resolve-r1-search-backend-to-verify-specification-set",
+        "from": "resolve-r1-search-backend",
+        "to": "verify-specification-set",
+        "type": "consumes",
+        "condition": "Upstream acceptance evidence is current and verified.",
+        "artifacts": [
+          "decision:r1-search-backend"
+        ],
+        "max_traversals": null,
+        "exit_condition": null
+      }
+    },
+    {
+      "op": "add-edge",
+      "id": "resolve-r2-evidence-format-to-verify-specification-set",
+      "value": {
+        "id": "resolve-r2-evidence-format-to-verify-specification-set",
+        "from": "resolve-r2-evidence-format",
+        "to": "verify-specification-set",
+        "type": "consumes",
+        "condition": "Upstream acceptance evidence is current and verified.",
+        "artifacts": [
+          "decision:r2-evidence-format"
+        ],
+        "max_traversals": null,
+        "exit_condition": null
+      }
+    },
+    {
+      "op": "add-edge",
+      "id": "resolve-r3-report-format-to-verify-specification-set",
+      "value": {
+        "id": "resolve-r3-report-format-to-verify-specification-set",
+        "from": "resolve-r3-report-format",
+        "to": "verify-specification-set",
+        "type": "consumes",
+        "condition": "Upstream acceptance evidence is current and verified.",
+        "artifacts": [
+          "decision:r3-report-format"
+        ],
+        "max_traversals": null,
+        "exit_condition": null
+      }
+    },
+    {
+      "op": "add-edge",
+      "id": "resolve-r4-research-scope-to-verify-specification-set",
+      "value": {
+        "id": "resolve-r4-research-scope-to-verify-specification-set",
+        "from": "resolve-r4-research-scope",
+        "to": "verify-specification-set",
+        "type": "consumes",
+        "condition": "Upstream acceptance evidence is current and verified.",
+        "artifacts": [
+          "decision:r4-research-scope"
+        ],
+        "max_traversals": null,
+        "exit_condition": null
+      }
+    },
+    {
+      "op": "add-edge",
+      "id": "resolve-r5-primary-provider-to-verify-specification-set",
+      "value": {
+        "id": "resolve-r5-primary-provider-to-verify-specification-set",
+        "from": "resolve-r5-primary-provider",
+        "to": "verify-specification-set",
+        "type": "consumes",
+        "condition": "Upstream acceptance evidence is current and verified.",
+        "artifacts": [
+          "decision:r5-primary-provider"
+        ],
+        "max_traversals": null,
+        "exit_condition": null
+      }
+    }
+  ],
+  "invalidate": {
+    "nodes": [],
+    "artifacts": []
+  },
+  "approval": null
+}

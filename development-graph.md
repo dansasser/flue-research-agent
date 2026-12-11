@@ -1,4 +1,4 @@
-<!-- development-graph-sha256: 97aaf6902ed5623bb5de6955775e5cf6001b942beee24fe7a056b6f9ec3eaf7c -->
+<!-- development-graph-sha256: 0065404b382bb85afc5f25168fe0a9dc9d21cdc1fd18d4a7ec82ddfb4b9a893b -->
 <!-- Generated from canonical JSON. Do not edit by hand. -->
 # Research agent: product delivery
 
@@ -9,7 +9,7 @@ Coordinate and verify research agent: product delivery for the flue-research-age
 | Field | Value |
 |---|---|
 | Graph ID | `product-delivery` |
-| Graph version | `2` |
+| Graph version | `4` |
 | Schema version | `1` |
 | Status | `draft` |
 | Project | flue-research-agent |
@@ -18,7 +18,7 @@ Coordinate and verify research agent: product delivery for the flue-research-age
 | Templates | specification-to-delivery |
 | Entry nodes | capture-project-context |
 | Terminal nodes | finish |
-| Canonical checksum | `97aaf6902ed5623bb5de6955775e5cf6001b942beee24fe7a056b6f9ec3eaf7c` |
+| Canonical checksum | `0065404b382bb85afc5f25168fe0a9dc9d21cdc1fd18d4a7ec82ddfb4b9a893b` |
 
 ## Flow
 
@@ -39,6 +39,7 @@ flowchart TD
     n_resolve_r2_evidence_format{"R2 Evidence format for citations\\n(decision / needs_human)"}
     n_resolve_r3_report_format{"R3 Report format and settlement payload\\n(decision / needs_human)"}
     n_resolve_r4_research_scope{"R4 Research scope: web-only vs local corpus\\n(decision / needs_human)"}
+    n_resolve_r5_primary_provider{"R5 Primary search provider (recommended default)\\n(decision / needs_human)"}
     n_capture_project_context -- "consumes" --> n_define_product_and_scope
     n_capture_project_context -- "consumes" --> n_define_constraints_and_risks
     n_define_product_and_scope -- "consumes" --> n_define_architecture_and_interfaces
@@ -74,6 +75,13 @@ flowchart TD
     n_resolve_r3_report_format -- "consumes" --> n_verify_delivery
     n_inventory_open_decisions -- "consumes" --> n_resolve_r4_research_scope
     n_resolve_r4_research_scope -- "consumes" --> n_implement
+    n_inventory_open_decisions -- "consumes" --> n_resolve_r5_primary_provider
+    n_resolve_r5_primary_provider -- "consumes" --> n_implement
+    n_resolve_r1_search_backend -- "consumes" --> n_verify_specification_set
+    n_resolve_r2_evidence_format -- "consumes" --> n_verify_specification_set
+    n_resolve_r3_report_format -- "consumes" --> n_verify_specification_set
+    n_resolve_r4_research_scope -- "consumes" --> n_verify_specification_set
+    n_resolve_r5_primary_provider -- "consumes" --> n_verify_specification_set
 ```
 
 ## Nodes
@@ -95,6 +103,7 @@ flowchart TD
 | `resolve-r2-evidence-format` | `decision` | `needs_human` | human: accountable decision owner | Resolve What makes a citation evidence: snippet, fetched page, or fetch-and-verified content, and what does the ledger record? from project evidence and accountable human judgment without inventing an answer. | decision:r2-evidence-format |
 | `resolve-r3-report-format` | `decision` | `needs_human` | human: accountable decision owner | Resolve What shape does the delivered report take and what is in the machine-readable settlement? from project evidence and accountable human judgment without inventing an answer. | decision:r3-report-format |
 | `resolve-r4-research-scope` | `decision` | `needs_human` | human: accountable decision owner | Resolve Is v0.1 web-only, or may it read operator-supplied local corpora? from project evidence and accountable human judgment without inventing an answer. | decision:r4-research-scope |
+| `resolve-r5-primary-provider` | `decision` | `needs_human` | human: accountable decision owner | Resolve Which provider is the recommended default primary, with which fallback? from project evidence and accountable human judgment without inventing an answer. | decision:r5-primary-provider |
 
 ## Edges
 
@@ -135,6 +144,13 @@ flowchart TD
 | `resolve-r3-report-format-to-verify-delivery` | `resolve-r3-report-format` | `consumes` | `verify-delivery` | Upstream acceptance evidence is current and verified. | decision:r3-report-format | — |
 | `inventory-open-decisions-to-resolve-r4-research-scope` | `inventory-open-decisions` | `consumes` | `resolve-r4-research-scope` | Upstream acceptance evidence is current and verified. | doc/open-questions.md | — |
 | `resolve-r4-research-scope-to-implement` | `resolve-r4-research-scope` | `consumes` | `implement` | Upstream acceptance evidence is current and verified. | decision:r4-research-scope | — |
+| `inventory-open-decisions-to-resolve-r5-primary-provider` | `inventory-open-decisions` | `consumes` | `resolve-r5-primary-provider` | Upstream acceptance evidence is current and verified. | doc/open-questions.md | — |
+| `resolve-r5-primary-provider-to-implement` | `resolve-r5-primary-provider` | `consumes` | `implement` | Upstream acceptance evidence is current and verified. | decision:r5-primary-provider | — |
+| `resolve-r1-search-backend-to-verify-specification-set` | `resolve-r1-search-backend` | `consumes` | `verify-specification-set` | Upstream acceptance evidence is current and verified. | decision:r1-search-backend | — |
+| `resolve-r2-evidence-format-to-verify-specification-set` | `resolve-r2-evidence-format` | `consumes` | `verify-specification-set` | Upstream acceptance evidence is current and verified. | decision:r2-evidence-format | — |
+| `resolve-r3-report-format-to-verify-specification-set` | `resolve-r3-report-format` | `consumes` | `verify-specification-set` | Upstream acceptance evidence is current and verified. | decision:r3-report-format | — |
+| `resolve-r4-research-scope-to-verify-specification-set` | `resolve-r4-research-scope` | `consumes` | `verify-specification-set` | Upstream acceptance evidence is current and verified. | decision:r4-research-scope | — |
+| `resolve-r5-primary-provider-to-verify-specification-set` | `resolve-r5-primary-provider` | `consumes` | `verify-specification-set` | Upstream acceptance evidence is current and verified. | decision:r5-primary-provider | — |
 
 ## Node contracts
 
@@ -226,7 +242,7 @@ flowchart TD
 
 - Goal: Produce accepted, reviewable evidence for verify specification set.
 - Executor instructions: Perform verify specification set within declared permissions and record acceptance evidence.
-- Inputs: doc/product-spec.md, doc/constraints-and-risks.md, doc/architecture-spec.md, doc/acceptance-spec.md, doc/open-questions.md
+- Inputs: doc/product-spec.md, doc/constraints-and-risks.md, doc/architecture-spec.md, doc/acceptance-spec.md, doc/open-questions.md, decision:r1-search-backend, decision:r2-evidence-format, decision:r3-report-format, decision:r4-research-scope, decision:r5-primary-provider
 - Resources: —
 - Permissions: read [project]; write [—]; external [—]; destructive `false`
 - Execution: max `2` attempt(s), `30` minute(s); Every acceptance criterion has durable evidence.
@@ -254,7 +270,7 @@ flowchart TD
 
 - Goal: Produce accepted, reviewable evidence for implement.
 - Executor instructions: Perform implement within declared permissions and record acceptance evidence.
-- Inputs: artifact:specification-approval, doc/product-spec.md, doc/constraints-and-risks.md, doc/architecture-spec.md, doc/acceptance-spec.md, doc/open-questions.md, decision:r1-search-backend, decision:r2-evidence-format, decision:r3-report-format, decision:r4-research-scope
+- Inputs: artifact:specification-approval, doc/product-spec.md, doc/constraints-and-risks.md, doc/architecture-spec.md, doc/acceptance-spec.md, doc/open-questions.md, decision:r1-search-backend, decision:r2-evidence-format, decision:r3-report-format, decision:r4-research-scope, decision:r5-primary-provider
 - Resources: project implementation
 - Permissions: read [project]; write [project implementation]; external [—]; destructive `false`
 - Execution: max `2` attempt(s), `30` minute(s); Every acceptance criterion has durable evidence.
@@ -347,6 +363,20 @@ flowchart TD
 - Approval required: `false`
 - Acceptance:
   - `decision-record-accepted` (review): The accountable owner recorded an evidence-backed choice, consequences, and revisit trigger. Evidence: `doc/decisions/r4-research-scope.md`
+
+### `resolve-r5-primary-provider` — R5 Primary search provider (recommended default)
+
+- Goal: Resolve Which provider is the recommended default primary, with which fallback? from project evidence and accountable human judgment without inventing an answer.
+- Executor instructions: Resolve r5-primary-provider, record alternatives, criteria, evidence, choice, consequences, and revisit trigger.
+- Inputs: doc/open-questions.md
+- Resources: doc/decisions/r5-primary-provider.md
+- Permissions: read [project, doc/open-questions.md]; write [doc/decisions/r5-primary-provider.md]; external [—]; destructive `false`
+- Execution: max `1` attempt(s), `30` minute(s); The decision record is complete and every acceptance criterion has durable evidence.
+- Side effects: `reversible` — Records the r5-primary-provider decision.
+- Rollback: Restore doc/decisions/r5-primary-provider.md from version control.
+- Approval required: `false`
+- Acceptance:
+  - `decision-record-accepted` (review): The accountable owner recorded an evidence-backed choice, consequences, and revisit trigger. Evidence: `doc/decisions/r5-primary-provider.md`
 
 ## Assumptions
 

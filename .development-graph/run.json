@@ -1,0 +1,191 @@
+{
+  "created_at": "2026-12-11T01:32:43.491713Z",
+  "feedback_traversals": {},
+  "graph_checksum": "0065404b382bb85afc5f25168fe0a9dc9d21cdc1fd18d4a7ec82ddfb4b9a893b",
+  "graph_id": "product-delivery",
+  "graph_version": 4,
+  "last_event_hash": "ca7c1661319d4caf7c2f7ef6aadf9d46615dda59c914a56f022c06d417e3f6e8",
+  "last_event_sequence": 3,
+  "nodes": {
+    "approve-specification": {
+      "approval": null,
+      "attempts": 0,
+      "completed_idempotency_keys": [],
+      "evidence": [],
+      "generation": 1,
+      "last_result": {
+        "invalidated_by_mutation": "resolve-r1-r5-wire-verifier-consumption"
+      },
+      "lease": null,
+      "state": "invalidated"
+    },
+    "capture-project-context": {
+      "approval": null,
+      "attempts": 1,
+      "completed_idempotency_keys": [],
+      "evidence": [],
+      "generation": 1,
+      "last_result": null,
+      "lease": {
+        "expires_at": "2026-12-11T01:40:18.904713Z",
+        "idempotency_key": "e8d61828-0377-4e01-bd9d-51813214bc77:capture-project-context:g1:a1",
+        "issued_at": "2026-12-11T01:35:18.904722Z",
+        "owner": "opencode-agent"
+      },
+      "state": "running"
+    },
+    "define-acceptance-contract": {
+      "approval": null,
+      "attempts": 0,
+      "completed_idempotency_keys": [],
+      "evidence": [],
+      "generation": 1,
+      "last_result": null,
+      "lease": null,
+      "state": "blocked"
+    },
+    "define-architecture-and-interfaces": {
+      "approval": null,
+      "attempts": 0,
+      "completed_idempotency_keys": [],
+      "evidence": [],
+      "generation": 1,
+      "last_result": null,
+      "lease": null,
+      "state": "blocked"
+    },
+    "define-constraints-and-risks": {
+      "approval": null,
+      "attempts": 0,
+      "completed_idempotency_keys": [],
+      "evidence": [],
+      "generation": 1,
+      "last_result": null,
+      "lease": null,
+      "state": "blocked"
+    },
+    "define-product-and-scope": {
+      "approval": null,
+      "attempts": 0,
+      "completed_idempotency_keys": [],
+      "evidence": [],
+      "generation": 1,
+      "last_result": null,
+      "lease": null,
+      "state": "blocked"
+    },
+    "finish": {
+      "approval": null,
+      "attempts": 0,
+      "completed_idempotency_keys": [],
+      "evidence": [],
+      "generation": 1,
+      "last_result": {
+        "invalidated_by_mutation": "resolve-r1-r5-wire-verifier-consumption"
+      },
+      "lease": null,
+      "state": "invalidated"
+    },
+    "implement": {
+      "approval": null,
+      "attempts": 0,
+      "completed_idempotency_keys": [],
+      "evidence": [],
+      "generation": 1,
+      "last_result": {
+        "invalidated_by_mutation": "resolve-r1-r5-wire-verifier-consumption"
+      },
+      "lease": null,
+      "state": "invalidated"
+    },
+    "inventory-open-decisions": {
+      "approval": null,
+      "attempts": 0,
+      "completed_idempotency_keys": [],
+      "evidence": [],
+      "generation": 1,
+      "last_result": null,
+      "lease": null,
+      "state": "blocked"
+    },
+    "resolve-r1-search-backend": {
+      "approval": null,
+      "attempts": 0,
+      "completed_idempotency_keys": [],
+      "evidence": [],
+      "generation": 1,
+      "last_result": null,
+      "lease": null,
+      "state": "blocked"
+    },
+    "resolve-r2-evidence-format": {
+      "approval": null,
+      "attempts": 0,
+      "completed_idempotency_keys": [],
+      "evidence": [],
+      "generation": 1,
+      "last_result": null,
+      "lease": null,
+      "state": "blocked"
+    },
+    "resolve-r3-report-format": {
+      "approval": null,
+      "attempts": 0,
+      "completed_idempotency_keys": [],
+      "evidence": [],
+      "generation": 1,
+      "last_result": null,
+      "lease": null,
+      "state": "blocked"
+    },
+    "resolve-r4-research-scope": {
+      "approval": null,
+      "attempts": 0,
+      "completed_idempotency_keys": [],
+      "evidence": [],
+      "generation": 1,
+      "last_result": null,
+      "lease": null,
+      "state": "blocked"
+    },
+    "resolve-r5-primary-provider": {
+      "approval": null,
+      "attempts": 0,
+      "completed_idempotency_keys": [],
+      "evidence": [],
+      "generation": 1,
+      "last_result": null,
+      "lease": null,
+      "state": "blocked"
+    },
+    "verify-delivery": {
+      "approval": null,
+      "attempts": 0,
+      "completed_idempotency_keys": [],
+      "evidence": [],
+      "generation": 1,
+      "last_result": {
+        "invalidated_by_mutation": "resolve-r1-r5-wire-verifier-consumption"
+      },
+      "lease": null,
+      "state": "invalidated"
+    },
+    "verify-specification-set": {
+      "approval": null,
+      "attempts": 0,
+      "completed_idempotency_keys": [],
+      "evidence": [],
+      "generation": 1,
+      "last_result": {
+        "invalidated_by_mutation": "resolve-r1-r5-wire-verifier-consumption"
+      },
+      "lease": null,
+      "state": "invalidated"
+    }
+  },
+  "run_id": "e8d61828-0377-4e01-bd9d-51813214bc77",
+  "run_version": 3,
+  "schema_version": 1,
+  "status": "running",
+  "updated_at": "2026-12-11T01:35:18.906839Z"
+}

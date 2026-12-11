@@ -1,0 +1,62 @@
+{
+  "actor": "dan-sasser",
+  "artifacts": [
+    {
+      "candidate_sha256": "1b7f5de85138e25a6f024693327a3ecca79f2a2ff1092d0e276e6eec988cfd6a",
+      "mode": 384,
+      "path": ".development-graph/events.jsonl",
+      "prior_exists": true,
+      "prior_sha256": "ede4a2f6e91564a2e5596106e0522027e290906a4dabc847735d10218f991bad"
+    },
+    {
+      "candidate_sha256": "84886345932c81e92a7ae9525afa9894661763530ca8464cc2ad62c47640f032",
+      "mode": 384,
+      "path": ".development-graph/run.json",
+      "prior_exists": true,
+      "prior_sha256": "a14c4d92081ad760e76abd01a1312f10125312a1fb5c3add06a8e9b4cc443760"
+    },
+    {
+      "candidate_sha256": "6fab393d48617c7ddf5d42ca09955542429cda3c1bf195a1aad699b36b2f82c9",
+      "mode": 384,
+      "path": ".development-graph/snapshots/graph-v3-resolve-r1-r5-wire-verifier-consumption.json",
+      "prior_exists": false,
+      "prior_sha256": null
+    },
+    {
+      "candidate_sha256": "91256439faf9ea939351c085a9571f83cbd5469373d507f856e65016b66d19c6",
+      "mode": 384,
+      "path": "development-graph.json",
+      "prior_exists": true,
+      "prior_sha256": "6fab393d48617c7ddf5d42ca09955542429cda3c1bf195a1aad699b36b2f82c9"
+    },
+    {
+      "candidate_sha256": "88003fe9e1193523799679998f8941db8afa2432149fd6ba61db9f495ab24d87",
+      "mode": 420,
+      "path": "development-graph.md",
+      "prior_exists": true,
+      "prior_sha256": "4d65a11c517a92e39501d50265220e54d68ec4c1bfbc84bd734919f99a8426a8"
+    }
+  ],
+  "authority": "local:owner-delegated-2026-12-11",
+  "base_digest": "1e61cc4089819bec8e9b9a1bd30e0de188a501c32cac14d072a5a8f28a9c5aae",
+  "candidate_digest": "9dfab9070d186f06a933b68d01aaa06bb38e30ff4d8c987f20d392d9e38b5457",
+  "error": null,
+  "managed_inventory": {
+    "candidate_sha256": "752ba404197603b10d37682d107342aed7a5873ea1efec86afada9e5e0e86c59",
+    "prior_exists": false,
+    "prior_mode": null,
+    "prior_sha256": null
+  },
+  "metadata": {
+    "authority": "local:owner-delegated-2026-12-11",
+    "entrypoint": "rewrite_graph",
+    "expected_graph_checksum": "98e3855bee8f4297e3ae657da4ed76b9a9c8ee1a814926e1feb4988855b7747b",
+    "expected_run_version": 1,
+    "mutation_id": "resolve-r1-r5-wire-verifier-consumption"
+  },
+  "operation": "graph-mutation",
+  "plan_digest": "57a53c7cde6030bafab7f272f6ecb51f778addc44ffd8cc8188875f68fb5aae8",
+  "schema_version": 1,
+  "state": "committed",
+  "transaction_id": "afb0a2ae-55dc-4cfa-8a2b-581a64a198a1"
+}
