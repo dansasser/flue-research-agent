@@ -35,6 +35,7 @@ import {
 	REPORT_FILENAME,
 } from '../tools/evidence-tools.ts';
 import { createMarkResearchCompleteTool } from '../tools/research-completion.ts';
+import { createRagSearchTool } from '../tools/rag/rag-search.ts';
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -121,6 +122,7 @@ export function ResearchAgent() {
 	const [taskGraph, setTaskGraph] = usePersistentState<TaskGraph>('taskGraph', EMPTY_GRAPH);
 	const [, setSearches] = usePersistentState<number>('searches', 0);
 	const [ledgerDoc, setLedger] = usePersistentState<LedgerDoc>('ledger', EMPTY_LEDGER);
+	const [, setRagQueries] = usePersistentState<number>('ragQueries', 0);
 
 	const ledgerOptions = {
 		getLedger: () => ledgerDoc ?? EMPTY_LEDGER,
@@ -145,6 +147,7 @@ export function ResearchAgent() {
 	useTool(createUpdatePlanTool({ setTaskGraph }));
 	useTool(createGitSnapshotTool());
 	useTool(createWebSearchTool({ setSearches, maxSearches: config.maxSearches }));
+	useTool(createRagSearchTool({ setRagQueries }));
 	useTool(createCiteTool(ledgerOptions));
 	useTool(createDeclareClaimTool(ledgerOptions));
 	useTool(createEvidenceGateTool(ledgerOptions));
@@ -275,6 +278,7 @@ export function ResearchAgent() {
 		'## Working agreement',
 		'1. **Plan first**: call update_plan with the task graph — nodes, dependencies, one node minimum (trivial tasks: one node).',
 		'2. **Research with leads**: web_search returns leads (title/url/snippet). Leads are NOT evidence. Fetch each candidate you might cite with web_fetch.',
+		'2b. **Scored retrieval**: rag_search queries the operator-configured RAG sources (Context7 library docs, GitHub repos, project memory) and returns leads RANKED by a transparent score (query match + authority + recency), with an honest report of any source that was unavailable. Prefer rag_search for library/framework docs and code; web_search for the open web. Same rule: leads are not evidence — fetch + verify before citing. If rag_search comes back empty or a source is down, say so in Limitations; never cite weak material to fill the gap.',
 		'3. **Cite verified passages**: web_cite binds a claim to a fetched url + the exact passage from the retrieved content. A passage that is not in the retrieved content is refused — correct it or flag the claim unsupported.',
 		'4. **Declare material claims**: declare_claim for every material claim the report makes — satisfied by verified citation ids or by unsupported: true (explicit honesty flag).',
 		'5. **Check the gate**: check_evidence_gate until it passes. Completion is refused otherwise.',
@@ -291,7 +295,7 @@ export function ResearchAgent() {
 		'- Git discipline (repo jobs): every commit lands on an agent/<task-slug> branch; never commit to, merge, or push the default branch — the operator merges.',
 		'- Never commit build churn: if a check or tool run regenerates tracked files your task did not intend to change, revert them before committing.',
 		'- web_search is for public facts only. Never put private file contents, credentials, or anything secret from this workspace into a query.',
-		`- Budgets: ${maxIterations} recheck cycles per session, ${config.nodeAttemptCap} attempts per node, ${config.maxSearches} web searches. The framework stops you if you loop; investigate deeply before editing and verify after every step so you spend them well.`,
+		`- Budgets: ${maxIterations} recheck cycles per session, ${config.nodeAttemptCap} attempts per node, ${config.maxSearches} web searches, plus the RAG query budget from rag-config.json. The framework stops you if you loop; investigate deeply before editing and verify after every step so you spend them well.`,
 		'- A clear blocked report beats an eternal loop. When stuck, report honestly and stop.',
 	].join('\n');
 }

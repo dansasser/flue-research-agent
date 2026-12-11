@@ -1,0 +1,36 @@
+{
+  "sources": [
+    {
+      "name": "context7",
+      "kind": "context7",
+      "enabled": true,
+      "api_key_env": "CONTEXT7_API_KEY",
+      "libraries": 3
+    },
+    {
+      "name": "github",
+      "kind": "github",
+      "enabled": true,
+      "api_key_env": "GITHUB_TOKEN",
+      "readme_fetches": 2
+    },
+    {
+      "name": "memory",
+      "kind": "memory",
+      "enabled": false,
+      "endpoint": "",
+      "note": "The local memory store arrives later via the orchestrator. Set enabled: true and point endpoint at the store's HTTP search endpoint; until then this source is skipped honestly."
+    }
+  ],
+  "scoring": {
+    "weights": { "queryMatch": 0.5, "authority": 0.3, "recency": 0.2 },
+    "minScore": 0.25,
+    "topK": 8,
+    "lambda": 0.75,
+    "recencyHalfLifeDays": 180
+  },
+  "budget": {
+    "maxCandidatesPerSource": 10,
+    "maxRagQueriesPerSession": 8
+  }
+}

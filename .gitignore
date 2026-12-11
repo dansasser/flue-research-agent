@@ -10,3 +10,5 @@ __pycache__/
 runtime.lock
 search-config.json
 !search-config.example.json
+rag-config.json
+!rag-config.example.json

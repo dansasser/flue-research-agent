@@ -42,20 +42,25 @@ as work lands; the lifecycle graph (`development-graph.json` +
 
 ## In progress
 
-- Lifecycle completion: `implement` node evidence assembly → graph-governed
-  completion → `verify-delivery` → `finish`.
+- RAG workflow (decision R6, `doc/decisions/r6-rag-workflow.md`): implemented
+  and unit-tested (38 new cases; suite now 99/99) — scored retrieval across
+  Context7 docs, GitHub repos, and the memory slot (orchestrator supplies the
+  store later; unconfigured = honestly skipped). Live retrieval-layer
+  verification and a live agent run exercising `rag_search` are pending.
+- Lifecycle for the R6 feature iteration: the initial-delivery graph is
+  closed (16/16 verified); this feature lands as an extension with its own
+  decision record + evidence. A governed graph iteration for R6 can be spun
+  up on request.
 
 ## Not live / not built (honest list)
 
-- Local corpora / non-web sources — later, behind the same tool interface (R4).
-- Multi-agent orchestration — the briefing contract (goal / workspace /
-  budget) exists for a future orchestrator; none is wired.
-- Tavily live path — implemented and unit-tested with a fake fetch, but no
-  live key has been used yet; the live run's search chain was unavailable
-  (config BOM, fixed) and the agent completed via direct fetches instead.
-- Search-chain live path — the DDG fallback has not yet served a live search
-  through the chain (the live run's config was invalid at run time; fixed
-  after). Next live run should exercise skip-with-reason + fallback for real.
+- RAG live path — Context7 keyless access probed live 2026-12-11 (search +
+  docs endpoints verified); the agent's `rag_search` tool has not yet been
+  exercised in a live run.
+- Memory store — the slot exists (HTTP adapter + honest skip); the actual
+  store arrives via the orchestrator later.
+- Semantic/embedding scoring and cross-encoder reranking — deliberately
+  absent in v0.1 (they bake in a provider); pluggable slots documented in R6.
 
 ## Boundaries that do not move
 

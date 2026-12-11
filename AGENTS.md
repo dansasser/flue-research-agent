@@ -18,12 +18,15 @@ were ported, not reinvented; when in doubt, compare with the sibling.
 ## Current state (verify, don't trust this paragraph)
 
 - Lifecycle: `development-graph.json` + `.development-graph/` are the source
-  of truth. Spec chain verified; decisions R1–R5 resolved with durable records
-  in `doc/decisions/`; the `implement` node is claimed and in progress.
+  of truth. The initial-delivery run is CLOSED (16/16 nodes verified, run
+  status completed). Decisions R1–R6 have durable records in `doc/decisions/`;
+  R6 (RAG workflow) is the current feature extension.
 - Code: provider config (R1/R5), provider-chain web_search, web_fetch with
   digests, evidence ledger + citation gate (R2), evidence tools, research
-  completion gate, report writer (R3), ResearchAgent with bounded loop,
-  CLI + HTTP (fail-closed bearer) surfaces. Tests: `npm run test:validation`.
+  completion gate, report writer (R3), **RAG workflow (R6): scored retrieval
+  across Context7 + GitHub + memory slot**, ResearchAgent with bounded loop,
+  CLI + HTTP (fail-closed bearer) surfaces. Tests: `npm run test:validation`
+  (99 cases).
 - Acceptance evidence: `doc/acceptance-evidence.md` records real runs. If it
   is thin, that is the honest state — do not overclaim.
 
@@ -73,6 +76,12 @@ launcher (see `scripts/` or the sibling repo's pattern).
 
 ## Not live / not built (honest list)
 
+- RAG live path — implemented + unit-tested (R6); `rag_search` not yet
+  exercised in a live agent run. Context7 endpoints probed live 2026-12-11.
+- Memory store — the slot exists (HTTP adapter, honest skip when
+  unconfigured); the store itself arrives via the orchestrator later.
+- Semantic/embedding scoring — pluggable slot only; v0.1 scoring is
+  deterministic lexical + authority + recency (no provider baked in).
 - Local corpora / non-web sources (later, behind the same tool interface).
 - Multi-agent orchestration (the briefing contract exists for a future
   orchestrator; none is wired).
