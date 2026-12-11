@@ -40,28 +40,61 @@ export interface Claim {
 	unsupported: boolean;
 }
 
-export interface GateIssue {
+export type GateIssue = {
 	claimId: string;
 	issue: string;
-}
+};
 
-export interface GateResult {
+export type GateResult = {
 	pass: boolean;
 	issues: GateIssue[];
 	citationCount: number;
 	claimCount: number;
 	unsupportedCount: number;
-}
+};
 
 function normalize(s: string): string {
 	return s.replace(/\s+/g, ' ').trim();
 }
+
+/**
+ * Serializable ledger document — what Flue persistent state holds. Kept
+ * JSON-shaped (maps become arrays) so the conversation store can persist it.
+ */
+export interface LedgerDoc {
+	nextId: number;
+	fetches: FetchRecord[];
+	citations: Citation[];
+	claims: Claim[];
+}
+
+export const EMPTY_LEDGER: LedgerDoc = { nextId: 1, fetches: [], citations: [], claims: [] };
 
 export class EvidenceLedger {
 	private fetches = new Map<string, FetchRecord>();
 	private citations: Citation[] = [];
 	private claims: Claim[] = [];
 	private nextId = 1;
+
+	/** Rebuild from a persisted doc (Flue state -> working ledger). */
+	static fromDoc(doc: LedgerDoc): EvidenceLedger {
+		const ledger = new EvidenceLedger();
+		ledger.nextId = doc.nextId ?? 1;
+		for (const fetch of doc.fetches ?? []) ledger.fetches.set(fetch.url, { ...fetch });
+		ledger.citations = (doc.citations ?? []).map((c) => ({ ...c }));
+		ledger.claims = (doc.claims ?? []).map((c) => ({ ...c }));
+		return ledger;
+	}
+
+	/** Working ledger -> persisted doc (state write-back). */
+	toDoc(): LedgerDoc {
+		return {
+			nextId: this.nextId,
+			fetches: [...this.fetches.values()].map((f) => ({ ...f })),
+			citations: this.citations.map((c) => ({ ...c })),
+			claims: this.claims.map((c) => ({ ...c })),
+		};
+	}
 
 	/** Record a successful fetch; returns the digest. */
 	recordFetch(url: string, content: string, retrievedAt = new Date().toISOString()): string {

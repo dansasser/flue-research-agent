@@ -10,7 +10,7 @@
     "build": "vite build",
     "start": "node dist/server.mjs",
     "check:types": "tsc --noEmit",
-    "test:validation": "node --test scripts/test-provider-config.ts scripts/test-evidence-ledger.ts scripts/test-web-search.ts scripts/test-web-fetch.ts",
+    "test:validation": "node --test scripts/test-provider-config.ts scripts/test-evidence-ledger.ts scripts/test-web-search.ts scripts/test-web-fetch.ts scripts/test-git-gate.ts scripts/test-guarded-sandbox.ts scripts/test-http-auth.ts scripts/test-load-env.ts",
     "agent": "flue run src/agents/research-agent.ts"
   },
   "dependencies": {
