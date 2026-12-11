@@ -40,16 +40,17 @@ its **endpoint**, and its **credential** (keyless providers carry none). The
 agent ships no chosen provider; choosing or swapping a provider is a config
 edit, not a code change.
 
-- **DuckDuckGo becomes one provider adapter** — the proven direct-call logic
-  from the sibling agent, wrapped to the same uniform interface (keyless).
-  Packaging fork (in-agent adapter code vs a local search-API service):
-  recommendation is **in-agent adapter** — a local service adds a running
-  component to every deployment, and this agent runs on any computer the
-  operator chooses. A local API is only worth building if a shared service is
-  ever wanted; that is an owner call, not assumed here.
-  (Terminology note: in Flue, *skills* are markdown instructions; provider
-  adapters are tool **code**. "Ship a DDG provider" means shipping the adapter
-  + a config entry, not a skill file.)
+- **DuckDuckGo becomes one provider** — the proven direct-call logic from the
+  sibling agent, wrapped to the same uniform interface (keyless).
+  Packaging options (owner call, at implementation time):
+  1. **Ship the DDG provider as a skill** (owner's packaging, 2026-12-10) — a
+     skill folder may carry code and resources, not just instructions; this
+     keeps the agent core provider-agnostic and lets providers be shipped or
+     swapped independently, enabled via the config file. Leads.
+  2. Bake provider adapters into agent code.
+  3. Run a local search-API service — only worth it if a shared service is
+     ever wanted; it adds a running component to every deployment.
+  Not decided here; the owner chooses at implementation.
 - **Primary provider: owner to choose later.** Selection criteria as stated by
   the owner: good for deep research, at least one free tier usable now, paid
   credits a possible later option. No candidate is pre-picked.
