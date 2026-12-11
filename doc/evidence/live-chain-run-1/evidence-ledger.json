@@ -1,0 +1,57 @@
+{
+  "fetches": [
+    {
+      "url": "https://github.com/honojs/hono/releases",
+      "retrievedAt": "2026-12-11T04:14:43.039Z",
+      "contentDigest": "81653fb4ad7adbdeb12c046f14a0da66507b28abcbd57c8ac4a9047ce9499902",
+      "contentLength": 200000
+    },
+    {
+      "url": "https://hono.dev/docs/api/routing",
+      "retrievedAt": "2026-12-11T04:15:21.371Z",
+      "contentDigest": "3c3ce6211a28b0612612c4e24c1381434e3c6c683d327b09b84cc8adb87b561e",
+      "contentLength": 200000
+    }
+  ],
+  "citations": [
+    {
+      "id": "c1",
+      "url": "https://github.com/honojs/hono/releases",
+      "claim": "v5.0.0 was a major release: the hono package became ESM-only and about half the size of v4.",
+      "passage": "Hono v5.0.0 is now available! Smaller, and the first agent-first Hono.",
+      "status": "verified",
+      "digestAtCite": "81653fb4ad7adbdeb12c046f14a0da66507b28abcbd57c8ac4a9047ce9499902"
+    },
+    {
+      "id": "c2",
+      "url": "https://github.com/honojs/hono/releases",
+      "claim": "The v5.0.1 entry on the official releases page carries the \"Latest\" label linking to /honojs/hono/releases/latest.",
+      "passage": "<a href=\"/honojs/hono/releases/latest\" data-view-component=\"true\" class=\"Link v-align-text-bottom d-none d-md-inline-block\"><span data-view-component=\"true\" class=\"Label Label--success Label--large\">Latest</span></a>",
+      "status": "verified",
+      "digestAtCite": "81653fb4ad7adbdeb12c046f14a0da66507b28abcbd57c8ac4a9047ce9499902"
+    },
+    {
+      "id": "c3",
+      "url": "https://hono.dev/docs/api/routing",
+      "claim": "The official Hono docs site (hono.dev) contains a \"Migrating to v5\" guide page, confirming v5 is the current major version.",
+      "passage": "Migrating to v5",
+      "status": "verified",
+      "digestAtCite": "3c3ce6211a28b0612612c4e24c1381434e3c6c683d327b09b84cc8adb87b561e"
+    }
+  ],
+  "claims": [
+    {
+      "id": "q4",
+      "text": "The official Hono documentation site hono.dev includes a \"Migrating to v5\" guide, corroborating that v5 is the current major version line.",
+      "citationIds": [
+        "c3"
+      ],
+      "unsupported": false
+    }
+  ],
+  "counts": {
+    "citations": 3,
+    "claims": 1,
+    "unsupported": 0
+  }
+}

@@ -64,8 +64,11 @@ as work lands; the lifecycle graph (`development-graph.json` +
 
 ## Not live / not built (honest list)
 
+- Search-chain live path — **CLOSED 2026-12-11**: live run exercised the
+  chain (Tavily skipped-with-reason, DuckDuckGo fallback served, verified
+  official sources, honest npm-403 limitation). `doc/evidence/live-chain-run-1/`.
 - Memory store — the slot exists (HTTP adapter + honest skip); the actual
-  store arrives via the orchestrator later.
+  store arrives via the orchestrator (sim-one-alpha integration).
 - Sustained RAG under keyless limits — Context7 429s under repeated queries
   without `CONTEXT7_API_KEY` (observed live 2026-12-11); the config slot for
   the key exists and is documented.

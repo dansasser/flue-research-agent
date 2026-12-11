@@ -111,6 +111,23 @@ research path without inventing anything. Operational note: keyless Context7
 rate-limits under repeated queries — operators should set `CONTEXT7_API_KEY`
 for sustained RAG use (the config slot already exists).
 
+## Search-chain live run 2026-12-11 — PASSED (last "should have been live" gap closed)
+
+Live agent run whose goal forces the web-search chain (Hono latest stable
+release): the agent searched via the chain — Tavily primary honestly skipped
+(no `TAVILY_API_KEY` set), **DuckDuckGo fallback served** — then fetched and
+verified the official sources (github.com/honojs/hono releases page: v5.0.1
+tagged "Latest", Dec 10 2026; hono.dev corroborating v5 as current major).
+Three verified citations, evidence gate passed, completion accepted. Honest
+Limitations recorded: npmjs.com returned HTTP 403 to the fetcher, so the
+registry listing was not directly verified — the report says so rather than
+papering over it. The agent even reasoned about source choice (fast-moving
+version number → web over RAG). Artifacts: `doc/evidence/live-chain-run-1/`.
+
+This was the final item on the "should have been live" list; what remains
+not-live is genuinely future (memory store, semantic scoring, orchestrator
+integration via sim-one-alpha).
+
 ## Governed R6 graph iteration 2026-12-11 — CLOSED
 
 Owner direction ("The word") approved spinning up a governed graph iteration
