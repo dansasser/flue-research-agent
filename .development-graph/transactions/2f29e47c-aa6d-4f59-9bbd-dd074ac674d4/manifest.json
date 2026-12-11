@@ -1,0 +1,62 @@
+{
+  "actor": "dan-sasser",
+  "artifacts": [
+    {
+      "candidate_sha256": "dfbfe364f296c708cf6afcdbfcf6fd62b0332ad15ec4ea841491039bb12a177d",
+      "mode": 384,
+      "path": ".development-graph/events.jsonl",
+      "prior_exists": true,
+      "prior_sha256": "effe98c61210a58cc8099b5e4994547c46ef14b2ec30a17d017d3cc5c19dd233"
+    },
+    {
+      "candidate_sha256": "fc94bd86f2083b27512cf15ee9d2ae4897a0b0871bb0fb5d1b5554e931528f4f",
+      "mode": 384,
+      "path": ".development-graph/run.json",
+      "prior_exists": true,
+      "prior_sha256": "db08a8b01661d09be9265d474bcff2e1c6ab66ac278ba2793f0c7e212a705703"
+    },
+    {
+      "candidate_sha256": "4dc38213b4bb28654d7f2644e1dea02916d349180f8bb9652bcd29a55826dcce",
+      "mode": 384,
+      "path": ".development-graph/snapshots/graph-v5-r6-consume-by-spec-verification.json",
+      "prior_exists": false,
+      "prior_sha256": null
+    },
+    {
+      "candidate_sha256": "a555f0647e2febd9a31acb351c1bf462b9b8d28b08f80ab2436b49e25b559f6e",
+      "mode": 384,
+      "path": "development-graph.json",
+      "prior_exists": true,
+      "prior_sha256": "4dc38213b4bb28654d7f2644e1dea02916d349180f8bb9652bcd29a55826dcce"
+    },
+    {
+      "candidate_sha256": "cbeb306c3ee22a4dfce0e6eef272f1735433c11fd6ef96e641847e2b4d6cab6e",
+      "mode": 420,
+      "path": "development-graph.md",
+      "prior_exists": true,
+      "prior_sha256": "9ec675c370dd63e0850d9b891d73cc1d51a50116d8b43575e2071dc721b34489"
+    }
+  ],
+  "authority": "local:owner-directed-2026-12-11-r6",
+  "base_digest": "3981a8390a0c1e1b88aced919d89637b41bbae2f03d3f556464f096a41aab4a5",
+  "candidate_digest": "9288d9e40497227d01007f3f7f0d867ca862918d459d838f37da168e42533b42",
+  "error": null,
+  "managed_inventory": {
+    "candidate_sha256": "015dc5da0d1d38d93b7f3964a37dc5712db4769a31c10208f8123605ac811428",
+    "prior_exists": true,
+    "prior_mode": 511,
+    "prior_sha256": "409709ece07ab9f5213ead8fb7349bf67c3f821c3bad8c12c6c921c445f2b69f"
+  },
+  "metadata": {
+    "authority": "local:owner-directed-2026-12-11-r6",
+    "entrypoint": "rewrite_graph",
+    "expected_graph_checksum": "208f2610269fca450df1acc5f0713952017f34a086cb6a3ed0bc63118ee52828",
+    "expected_run_version": 39,
+    "mutation_id": "r6-consume-by-spec-verification"
+  },
+  "operation": "graph-mutation",
+  "plan_digest": "70e35be4b050f7afc6eb884a2332404116d5f6aa2be663d220a0216ea6e9da81",
+  "schema_version": 1,
+  "state": "committed",
+  "transaction_id": "2f29e47c-aa6d-4f59-9bbd-dd074ac674d4"
+}

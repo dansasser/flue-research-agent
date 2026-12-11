@@ -1,0 +1,20 @@
+{
+  "actor": "dan-sasser",
+  "applied": true,
+  "authority": "local:owner-directed-2026-12-11-r6",
+  "base_digest": "3981a8390a0c1e1b88aced919d89637b41bbae2f03d3f556464f096a41aab4a5",
+  "candidate_digest": "9288d9e40497227d01007f3f7f0d867ca862918d459d838f37da168e42533b42",
+  "changed": [
+    ".development-graph/events.jsonl",
+    ".development-graph/run.json",
+    ".development-graph/snapshots/graph-v5-r6-consume-by-spec-verification.json",
+    "development-graph.json",
+    "development-graph.md"
+  ],
+  "error": null,
+  "operation": "graph-mutation",
+  "plan_digest": "70e35be4b050f7afc6eb884a2332404116d5f6aa2be663d220a0216ea6e9da81",
+  "schema_version": 1,
+  "state": "committed",
+  "transaction_id": "2f29e47c-aa6d-4f59-9bbd-dd074ac674d4"
+}

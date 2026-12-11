@@ -1,0 +1,20 @@
+{
+  "actor": "dan-sasser",
+  "applied": true,
+  "authority": "local:owner-directed-2026-12-11-r6",
+  "base_digest": "be6b0e16095cf41823420f76b790d8baab5103f7d4e1d1feb17ef7499789188f",
+  "candidate_digest": "48919ae9b6e26cc60b4fa6bb3d3022f0c0fee9db70d45da60a9f658e7c015b09",
+  "changed": [
+    ".development-graph/events.jsonl",
+    ".development-graph/run.json",
+    ".development-graph/snapshots/graph-v4-add-r6-rag-workflow-iteration.json",
+    "development-graph.json",
+    "development-graph.md"
+  ],
+  "error": null,
+  "operation": "graph-mutation",
+  "plan_digest": "bba3d12f177331a566c88b89bf30192c3b4ecba792e8567c9ebe2280bb73debd",
+  "schema_version": 1,
+  "state": "committed",
+  "transaction_id": "eb06c69e-9ea1-4fb5-a300-4695e3938080"
+}

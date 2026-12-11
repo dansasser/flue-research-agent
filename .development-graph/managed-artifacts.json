@@ -2,23 +2,31 @@
   "artifacts": [
     {
       "path": ".development-graph/events.jsonl",
-      "sha256": "1b7f5de85138e25a6f024693327a3ecca79f2a2ff1092d0e276e6eec988cfd6a"
+      "sha256": "dfbfe364f296c708cf6afcdbfcf6fd62b0332ad15ec4ea841491039bb12a177d"
     },
     {
       "path": ".development-graph/run.json",
-      "sha256": "84886345932c81e92a7ae9525afa9894661763530ca8464cc2ad62c47640f032"
+      "sha256": "fc94bd86f2083b27512cf15ee9d2ae4897a0b0871bb0fb5d1b5554e931528f4f"
     },
     {
       "path": ".development-graph/snapshots/graph-v3-resolve-r1-r5-wire-verifier-consumption.json",
       "sha256": "6fab393d48617c7ddf5d42ca09955542429cda3c1bf195a1aad699b36b2f82c9"
     },
     {
-      "path": "development-graph.json",
+      "path": ".development-graph/snapshots/graph-v4-add-r6-rag-workflow-iteration.json",
       "sha256": "91256439faf9ea939351c085a9571f83cbd5469373d507f856e65016b66d19c6"
     },
     {
+      "path": ".development-graph/snapshots/graph-v5-r6-consume-by-spec-verification.json",
+      "sha256": "4dc38213b4bb28654d7f2644e1dea02916d349180f8bb9652bcd29a55826dcce"
+    },
+    {
+      "path": "development-graph.json",
+      "sha256": "a555f0647e2febd9a31acb351c1bf462b9b8d28b08f80ab2436b49e25b559f6e"
+    },
+    {
       "path": "development-graph.md",
-      "sha256": "88003fe9e1193523799679998f8941db8afa2432149fd6ba61db9f495ab24d87"
+      "sha256": "cbeb306c3ee22a4dfce0e6eef272f1735433c11fd6ef96e641847e2b4d6cab6e"
     }
   ],
   "schema_version": 1

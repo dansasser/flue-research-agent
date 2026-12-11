@@ -18,9 +18,10 @@ were ported, not reinvented; when in doubt, compare with the sibling.
 ## Current state (verify, don't trust this paragraph)
 
 - Lifecycle: `development-graph.json` + `.development-graph/` are the source
-  of truth. The initial-delivery run is CLOSED (16/16 nodes verified, run
-  status completed). Decisions R1–R6 have durable records in `doc/decisions/`;
-  R6 (RAG workflow) is the current feature extension.
+  of truth. **Graph v6: 19/19 nodes verified, run completed (version 56),
+  specctl verify PASS.** The R6 feature iteration ran through the governed
+  lifecycle (two actor-bound mutations + the v1 invalidate→resume→re-complete
+  recovery). Decisions R1–R6 have durable records in `doc/decisions/`.
 - Code: provider config (R1/R5), provider-chain web_search, web_fetch with
   digests, evidence ledger + citation gate (R2), evidence tools, research
   completion gate, report writer (R3), **RAG workflow (R6): scored retrieval

@@ -506,13 +506,109 @@
       "max_traversals": null,
       "to": "verify-specification-set",
       "type": "consumes"
+    },
+    {
+      "artifacts": [
+        "doc/product-spec.md"
+      ],
+      "condition": "Upstream acceptance evidence is current and verified.",
+      "exit_condition": null,
+      "from": "define-product-and-scope",
+      "id": "define-product-and-scope-to-resolve-r6-rag-workflow",
+      "max_traversals": null,
+      "to": "resolve-r6-rag-workflow",
+      "type": "consumes"
+    },
+    {
+      "artifacts": [
+        "doc/architecture-spec.md"
+      ],
+      "condition": "Upstream acceptance evidence is current and verified.",
+      "exit_condition": null,
+      "from": "define-architecture-and-interfaces",
+      "id": "define-architecture-and-interfaces-to-resolve-r6-rag-workflow",
+      "max_traversals": null,
+      "to": "resolve-r6-rag-workflow",
+      "type": "consumes"
+    },
+    {
+      "artifacts": [
+        "decision:r6-rag-workflow"
+      ],
+      "condition": "Upstream acceptance evidence is current and verified.",
+      "exit_condition": null,
+      "from": "resolve-r6-rag-workflow",
+      "id": "resolve-r6-rag-workflow-to-verify-rag-delivery",
+      "max_traversals": null,
+      "to": "verify-rag-delivery",
+      "type": "consumes"
+    },
+    {
+      "artifacts": [
+        "artifact:project-context"
+      ],
+      "condition": "Upstream acceptance evidence is current and verified.",
+      "exit_condition": null,
+      "from": "capture-project-context",
+      "id": "capture-project-context-to-resolve-r6-rag-workflow",
+      "max_traversals": null,
+      "to": "resolve-r6-rag-workflow",
+      "type": "consumes"
+    },
+    {
+      "artifacts": [
+        "decision:r6-rag-workflow"
+      ],
+      "condition": "Upstream acceptance evidence is current and verified.",
+      "exit_condition": null,
+      "from": "resolve-r6-rag-workflow",
+      "id": "resolve-r6-rag-workflow-to-implement-rag-workflow",
+      "max_traversals": null,
+      "to": "implement-rag-workflow",
+      "type": "consumes"
+    },
+    {
+      "artifacts": [
+        "artifact:implementation"
+      ],
+      "condition": "Upstream acceptance evidence is current and verified.",
+      "exit_condition": null,
+      "from": "implement",
+      "id": "implement-to-implement-rag-workflow",
+      "max_traversals": null,
+      "to": "implement-rag-workflow",
+      "type": "consumes"
+    },
+    {
+      "artifacts": [
+        "artifact:rag-implementation"
+      ],
+      "condition": "Upstream acceptance evidence is current and verified.",
+      "exit_condition": null,
+      "from": "implement-rag-workflow",
+      "id": "implement-rag-workflow-to-verify-rag-delivery",
+      "max_traversals": null,
+      "to": "verify-rag-delivery",
+      "type": "consumes"
+    },
+    {
+      "artifacts": [
+        "decision:r6-rag-workflow"
+      ],
+      "condition": "Upstream acceptance evidence is current and verified.",
+      "exit_condition": null,
+      "from": "resolve-r6-rag-workflow",
+      "id": "resolve-r6-rag-workflow-to-verify-specification-set",
+      "max_traversals": null,
+      "to": "verify-specification-set",
+      "type": "consumes"
     }
   ],
   "entry_nodes": [
     "capture-project-context"
   ],
   "graph_id": "product-delivery",
-  "graph_version": 4,
+  "graph_version": 6,
   "nodes": [
     {
       "acceptance": [
@@ -961,6 +1057,11 @@
         {
           "artifact": "decision:r5-primary-provider",
           "name": "r5-primary-provider decision",
+          "required": true
+        },
+        {
+          "artifact": "decision:r6-rag-workflow",
+          "name": "r6-rag-workflow decision",
           "required": true
         }
       ],
@@ -1613,10 +1714,214 @@
       ],
       "title": "R5 Primary search provider (recommended default)",
       "type": "decision"
+    },
+    {
+      "acceptance": [
+        {
+          "criterion": "The accountable owner recorded an evidence-backed choice, consequences, and revisit trigger.",
+          "evidence": "doc/decisions/r6-rag-workflow.md",
+          "id": "decision-record-accepted",
+          "kind": "review"
+        }
+      ],
+      "execution": {
+        "completion_condition": "The decision record is complete and every acceptance criterion has durable evidence.",
+        "max_attempts": 1,
+        "timeout_minutes": 30
+      },
+      "executor": {
+        "instructions": "Resolve r6-rag-workflow, record alternatives, criteria, evidence, choice, consequences, and revisit trigger.",
+        "kind": "human",
+        "name": "accountable decision owner"
+      },
+      "goal": "Resolve which retrieval sources feed the research agent and how retrieval candidates are scored, as an evidence-backed decision.",
+      "id": "resolve-r6-rag-workflow",
+      "inputs": [
+        {
+          "artifact": "artifact:project-context",
+          "name": "project context",
+          "required": true
+        },
+        {
+          "artifact": "doc/product-spec.md",
+          "name": "doc/product spec.md",
+          "required": true
+        },
+        {
+          "artifact": "doc/architecture-spec.md",
+          "name": "doc/architecture spec.md",
+          "required": true
+        }
+      ],
+      "outputs": [
+        {
+          "artifact": "decision:r6-rag-workflow",
+          "format": "decision-record",
+          "name": "R6 RAG workflow (sources + scoring model)"
+        }
+      ],
+      "permissions": {
+        "destructive": false,
+        "external": [],
+        "read": [
+          "project",
+          "doc/product-spec.md",
+          "doc/architecture-spec.md"
+        ],
+        "write": [
+          "doc/decisions/r6-rag-workflow.md"
+        ]
+      },
+      "resources": [
+        "doc/decisions/r6-rag-workflow.md"
+      ],
+      "side_effects": {
+        "approval_required": false,
+        "description": "Records the r6-rag-workflow decision.",
+        "level": "reversible",
+        "rollback": "Restore doc/decisions/r6-rag-workflow.md from version control."
+      },
+      "state": "needs_human",
+      "tags": [
+        "specification",
+        "decision"
+      ],
+      "title": "R6 RAG workflow (sources + scoring model)",
+      "type": "decision"
+    },
+    {
+      "acceptance": [
+        {
+          "criterion": "The implement-rag-workflow result satisfies its declared goal and is independently inspectable.",
+          "evidence": "evidence:implement-rag-workflow",
+          "id": "evidence-accepted",
+          "kind": "artifact"
+        }
+      ],
+      "execution": {
+        "completion_condition": "Every acceptance criterion has durable evidence.",
+        "max_attempts": 2,
+        "timeout_minutes": 30
+      },
+      "executor": {
+        "instructions": "Implement the R6 RAG workflow within declared permissions and record acceptance evidence.",
+        "kind": "agent",
+        "name": "agent adapter"
+      },
+      "goal": "Implement the R6 RAG workflow — scored retrieval across operator-configured sources (Context7, GitHub, memory slot) — with durable acceptance evidence.",
+      "id": "implement-rag-workflow",
+      "inputs": [
+        {
+          "artifact": "decision:r6-rag-workflow",
+          "name": "r6-rag-workflow decision",
+          "required": true
+        },
+        {
+          "artifact": "artifact:implementation",
+          "name": "existing implementation",
+          "required": true
+        }
+      ],
+      "outputs": [
+        {
+          "artifact": "artifact:rag-implementation",
+          "format": "project-change",
+          "name": "RAG implementation"
+        }
+      ],
+      "permissions": {
+        "destructive": false,
+        "external": [],
+        "read": [
+          "project"
+        ],
+        "write": [
+          "project implementation"
+        ]
+      },
+      "resources": [
+        "project implementation"
+      ],
+      "side_effects": {
+        "approval_required": false,
+        "description": "Implement writes bounded project artifacts.",
+        "level": "reversible",
+        "rollback": "Restore files changed by implement-rag-workflow from version control."
+      },
+      "state": "planned",
+      "tags": [
+        "scaffold",
+        "work"
+      ],
+      "title": "Implement RAG workflow",
+      "type": "work"
+    },
+    {
+      "acceptance": [
+        {
+          "criterion": "The verify-rag-delivery result satisfies its declared goal and is independently inspectable.",
+          "evidence": "evidence:verify-rag-delivery",
+          "id": "evidence-accepted",
+          "kind": "artifact"
+        }
+      ],
+      "execution": {
+        "completion_condition": "Every acceptance criterion has durable evidence.",
+        "max_attempts": 2,
+        "timeout_minutes": 30
+      },
+      "executor": {
+        "instructions": "Perform verify-rag-delivery within declared permissions and record acceptance evidence.",
+        "kind": "agent",
+        "name": "agent adapter"
+      },
+      "goal": "Produce accepted, reviewable evidence that the R6 RAG delivery satisfies its acceptance contract: scored retrieval works live, honesty paths hold, and nothing is overclaimed.",
+      "id": "verify-rag-delivery",
+      "inputs": [
+        {
+          "artifact": "decision:r6-rag-workflow",
+          "name": "r6-rag-workflow decision",
+          "required": true
+        },
+        {
+          "artifact": "artifact:rag-implementation",
+          "name": "rag implementation",
+          "required": true
+        }
+      ],
+      "outputs": [
+        {
+          "artifact": "artifact:rag-delivery-verification",
+          "format": "validation-report",
+          "name": "Verify RAG Delivery"
+        }
+      ],
+      "permissions": {
+        "destructive": false,
+        "external": [],
+        "read": [
+          "project"
+        ],
+        "write": []
+      },
+      "resources": [],
+      "side_effects": {
+        "approval_required": false,
+        "description": "Produces evidence without mutating project state.",
+        "level": "none",
+        "rollback": "none"
+      },
+      "state": "planned",
+      "tags": [
+        "scaffold",
+        "verification"
+      ],
+      "title": "Verify RAG delivery",
+      "type": "verification"
     }
   ],
   "project": {
-    "context_version": "local:product-conversation-2026-12-10",
+    "context_version": "local:owner-direction-rag-2026-12-11",
     "instructions": [],
     "name": "flue-research-agent",
     "root": "."

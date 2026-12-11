@@ -1,22 +1,22 @@
 {
   "created_at": "2026-12-11T01:32:43.491713Z",
   "feedback_traversals": {},
-  "graph_checksum": "0065404b382bb85afc5f25168fe0a9dc9d21cdc1fd18d4a7ec82ddfb4b9a893b",
+  "graph_checksum": "923955a40e57af7b0d0c65c3cb7f24aa32eb190e62f65d548095a52965420a9d",
   "graph_id": "product-delivery",
-  "graph_version": 4,
-  "last_event_hash": "573bcaef104ba1c7d3d6f90509a6ed64184c39aa8728119d0a484ac1b56220d7",
-  "last_event_sequence": 38,
+  "graph_version": 6,
+  "last_event_hash": "908a6e2ac7a1e35b0aa9164b22747c31a525a1725180197229f5861bb112e003",
+  "last_event_sequence": 56,
   "nodes": {
     "approve-specification": {
       "approval": null,
       "attempts": 0,
       "completed_idempotency_keys": [],
       "evidence": [],
-      "generation": 2,
+      "generation": 3,
       "last_result": {
         "approver": "dan-sasser",
         "decision": "approved",
-        "evidence_digest": "2b051139a69dbe8e900856c6c98c8d8b28110cd72aee01086a4f7bce1708cc83"
+        "evidence_digest": "4f2a46ea4c5118bd7f1a62602692903e7e1ac8fb184a42d7c5ab82e297c769b8"
       },
       "lease": null,
       "state": "verified"
@@ -147,36 +147,38 @@
       "approval": null,
       "attempts": 1,
       "completed_idempotency_keys": [
-        "e8d61828-0377-4e01-bd9d-51813214bc77:finish:g2:a1"
+        "e8d61828-0377-4e01-bd9d-51813214bc77:finish:g2:a1",
+        "e8d61828-0377-4e01-bd9d-51813214bc77:finish:g3:a1"
       ],
       "evidence": [
         {
           "artifact": "reports/delivery-record.md",
-          "summary": "Delivery recorded. Handoff record written to reports/delivery-record.md (the bounded write this node is permitted): what was delivered, decisions R1-R5 honored, verification summary, boundaries carrying forward, lifecycle closure. Repo public at github.com/dansasser/flue-research-agent, main through the delivery commit."
+          "summary": "Delivery re-recorded after R6 spec-wiring change (generation 2). Handoff record: reports/delivery-record.md (updated with the R6 iteration). Repo public at github.com/dansasser/flue-research-agent."
         }
       ],
-      "generation": 2,
+      "generation": 3,
       "last_result": {
         "artifact": "reports/delivery-record.md",
-        "summary": "Delivery recorded. Handoff record written to reports/delivery-record.md (the bounded write this node is permitted): what was delivered, decisions R1-R5 honored, verification summary, boundaries carrying forward, lifecycle closure. Repo public at github.com/dansasser/flue-research-agent, main through the delivery commit."
+        "summary": "Delivery re-recorded after R6 spec-wiring change (generation 2). Handoff record: reports/delivery-record.md (updated with the R6 iteration). Repo public at github.com/dansasser/flue-research-agent."
       },
       "lease": null,
       "state": "verified"
     },
     "implement": {
       "approval": {
-        "approved_at": "2026-12-11T01:43:10.766492Z",
+        "approved_at": "2026-12-11T04:01:28.767655Z",
         "approver": "dan-sasser",
         "decision": "approved",
-        "evidence_digest": "2b051139a69dbe8e900856c6c98c8d8b28110cd72aee01086a4f7bce1708cc83",
+        "evidence_digest": "4f2a46ea4c5118bd7f1a62602692903e7e1ac8fb184a42d7c5ab82e297c769b8",
         "gate_node_id": "approve-specification",
-        "graph_checksum": "0065404b382bb85afc5f25168fe0a9dc9d21cdc1fd18d4a7ec82ddfb4b9a893b",
+        "graph_checksum": "923955a40e57af7b0d0c65c3cb7f24aa32eb190e62f65d548095a52965420a9d",
         "node_id": "implement",
         "run_id": "e8d61828-0377-4e01-bd9d-51813214bc77"
       },
       "attempts": 1,
       "completed_idempotency_keys": [
-        "e8d61828-0377-4e01-bd9d-51813214bc77:implement:g2:a1"
+        "e8d61828-0377-4e01-bd9d-51813214bc77:implement:g2:a1",
+        "e8d61828-0377-4e01-bd9d-51813214bc77:implement:g3:a1"
       ],
       "evidence": [
         {
@@ -190,9 +192,7 @@
             "src/agents/research-agent.ts",
             "src/app.ts",
             "doc/acceptance-evidence.md",
-            "doc/evidence/live-run-1/report.md",
-            "doc/evidence/live-run-1/evidence-ledger.json",
-            "doc/STATUS.md"
+            "doc/evidence/live-run-1/report.md"
           ],
           "commits": [
             "cb8877d",
@@ -202,10 +202,10 @@
             "01675f6",
             "b7b4631"
           ],
-          "summary": "Implementation complete and validated live. Built: provider-config (R1/R5: operator config, primary+fallback chain, env-name credentials only), provider-chain web_search (tavily+duckduckgo+http adapters, ported proven DDG logic), web_fetch (digest+timestamp), evidence ledger + citation gate (R2: passages verified against retrieved content, claims verified-or-flagged-unsupported, completion gate), evidence tools + report writer (R3: fixed-section markdown + JSON sidecar), ResearchAgent on the proven skeleton (bounded loop: iteration cap, no-progress detector, per-node caps; R12 briefing contract), CLI + HTTP (fail-closed bearer) surfaces. Quality: 61/61 validation tests, typecheck clean, CI matrix ubuntu+windows, secret-scan-clean pushes. Live proof: CLI end-to-end research run PASSED (Node.js LTS goal, fetch-verified citations, gate pass, completion accepted; artifacts doc/evidence/live-run-1/), HTTP smoke PASSED (401 fail-closed x2, 202 async, round-trip to done+settlement). Three bring-up defects found and fixed (early workspace validation, .env BOM vs util.parseEnv, search-config BOM) - recorded in doc/acceptance-evidence.md."
+          "summary": "Re-verified after R6 spec-wiring change (generation 2); the original implementation is unchanged and still valid. Built: provider-config (R1/R5), provider-chain web_search, web_fetch (digest+timestamp), evidence ledger + citation gate (R2), evidence tools + report writer (R3), ResearchAgent bounded loop, CLI + HTTP fail-closed surfaces. Quality: 100/100 validation tests (61 pre-R6 + 39 RAG), typecheck clean, CI matrix ubuntu+windows, secret-scan-clean pushes. Live proof: CLI end-to-end research run PASSED (doc/evidence/live-run-1/), HTTP smoke PASSED. Three bring-up defects found, fixed, recorded (doc/acceptance-evidence.md)."
         }
       ],
-      "generation": 2,
+      "generation": 3,
       "last_result": {
         "artifacts": [
           "src/tools/provider-config.ts",
@@ -217,9 +217,7 @@
           "src/agents/research-agent.ts",
           "src/app.ts",
           "doc/acceptance-evidence.md",
-          "doc/evidence/live-run-1/report.md",
-          "doc/evidence/live-run-1/evidence-ledger.json",
-          "doc/STATUS.md"
+          "doc/evidence/live-run-1/report.md"
         ],
         "commits": [
           "cb8877d",
@@ -229,7 +227,55 @@
           "01675f6",
           "b7b4631"
         ],
-        "summary": "Implementation complete and validated live. Built: provider-config (R1/R5: operator config, primary+fallback chain, env-name credentials only), provider-chain web_search (tavily+duckduckgo+http adapters, ported proven DDG logic), web_fetch (digest+timestamp), evidence ledger + citation gate (R2: passages verified against retrieved content, claims verified-or-flagged-unsupported, completion gate), evidence tools + report writer (R3: fixed-section markdown + JSON sidecar), ResearchAgent on the proven skeleton (bounded loop: iteration cap, no-progress detector, per-node caps; R12 briefing contract), CLI + HTTP (fail-closed bearer) surfaces. Quality: 61/61 validation tests, typecheck clean, CI matrix ubuntu+windows, secret-scan-clean pushes. Live proof: CLI end-to-end research run PASSED (Node.js LTS goal, fetch-verified citations, gate pass, completion accepted; artifacts doc/evidence/live-run-1/), HTTP smoke PASSED (401 fail-closed x2, 202 async, round-trip to done+settlement). Three bring-up defects found and fixed (early workspace validation, .env BOM vs util.parseEnv, search-config BOM) - recorded in doc/acceptance-evidence.md."
+        "summary": "Re-verified after R6 spec-wiring change (generation 2); the original implementation is unchanged and still valid. Built: provider-config (R1/R5), provider-chain web_search, web_fetch (digest+timestamp), evidence ledger + citation gate (R2), evidence tools + report writer (R3), ResearchAgent bounded loop, CLI + HTTP fail-closed surfaces. Quality: 100/100 validation tests (61 pre-R6 + 39 RAG), typecheck clean, CI matrix ubuntu+windows, secret-scan-clean pushes. Live proof: CLI end-to-end research run PASSED (doc/evidence/live-run-1/), HTTP smoke PASSED. Three bring-up defects found, fixed, recorded (doc/acceptance-evidence.md)."
+      },
+      "lease": null,
+      "state": "verified"
+    },
+    "implement-rag-workflow": {
+      "approval": null,
+      "attempts": 1,
+      "completed_idempotency_keys": [
+        "e8d61828-0377-4e01-bd9d-51813214bc77:implement-rag-workflow:g2:a1"
+      ],
+      "evidence": [
+        {
+          "artifacts": [
+            "src/tools/rag/types.ts",
+            "src/tools/rag/scoring.ts",
+            "src/tools/rag/config.ts",
+            "src/tools/rag/retrievers.ts",
+            "src/tools/rag/rag-search.ts",
+            "rag-config.example.json",
+            "scripts/test-rag-scoring.ts",
+            "scripts/test-rag-config.ts",
+            "scripts/test-rag-retrievers.ts"
+          ],
+          "commits": [
+            "50b6863",
+            "e1a06c8"
+          ],
+          "summary": "R6 RAG workflow implemented per the decision record: src/tools/rag/ (types, scoring, config, retrievers, rag-search tool). Scoring: query match + authority (source-supplied trust signals) + recency, weighted fusion, greedy MMR selection, threshold honesty. Sources: Context7 (two-step API), GitHub (search + bounded README fetches), memory slot (HTTP adapter, honest skip), generic http. Operator-configured rag-config.json (env-name credentials, BOM-tolerant, loud invalid). rag_search wired into ResearchAgent with budget + leads-not-evidence reminder. 39 new unit tests (100/100 total); typecheck clean; secret-scan-clean pushes. Live defect found+fixed: Context7 library ids must stay raw (encoded %2F 404s); all-expansions-failed now fails loudly."
+        }
+      ],
+      "generation": 2,
+      "last_result": {
+        "artifacts": [
+          "src/tools/rag/types.ts",
+          "src/tools/rag/scoring.ts",
+          "src/tools/rag/config.ts",
+          "src/tools/rag/retrievers.ts",
+          "src/tools/rag/rag-search.ts",
+          "rag-config.example.json",
+          "scripts/test-rag-scoring.ts",
+          "scripts/test-rag-config.ts",
+          "scripts/test-rag-retrievers.ts"
+        ],
+        "commits": [
+          "50b6863",
+          "e1a06c8"
+        ],
+        "summary": "R6 RAG workflow implemented per the decision record: src/tools/rag/ (types, scoring, config, retrievers, rag-search tool). Scoring: query match + authority (source-supplied trust signals) + recency, weighted fusion, greedy MMR selection, threshold honesty. Sources: Context7 (two-step API), GitHub (search + bounded README fetches), memory slot (HTTP adapter, honest skip), generic http. Operator-configured rag-config.json (env-name credentials, BOM-tolerant, loud invalid). rag_search wired into ResearchAgent with budget + leads-not-evidence reminder. 39 new unit tests (100/100 total); typecheck clean; secret-scan-clean pushes. Live defect found+fixed: Context7 library ids must stay raw (encoded %2F 404s); all-expansions-failed now fails loudly."
       },
       "lease": null,
       "state": "verified"
@@ -368,11 +414,32 @@
       "lease": null,
       "state": "verified"
     },
+    "resolve-r6-rag-workflow": {
+      "approval": null,
+      "attempts": 1,
+      "completed_idempotency_keys": [
+        "e8d61828-0377-4e01-bd9d-51813214bc77:resolve-r6-rag-workflow:g1:a1"
+      ],
+      "evidence": [
+        {
+          "record": "doc/decisions/r6-rag-workflow.md",
+          "summary": "Resolved: R6 RAG workflow, owner-directed 2026-12-11 (Dan Sasser: add a rag workflow including GitHub, context7, a local memory store with a slot for extra RAG, and understand how a rag scoring system works). Choice: scored retrieval - per-candidate query match + source authority (source-supplied trust signals consumed) + recency, weighted fusion, greedy MMR selection with near-duplicate veto, score-threshold honesty. Sources: Context7 (two-step API), GitHub (search + bounded README fetches), memory slot (HTTP adapter; orchestrator supplies the store later; unconfigured = honestly skipped), generic http escape hatch. Operator-configured rag-config.json (env-name credentials only). Consequences: RAG output is ranked leads, never evidence (R2 unchanged); keyless Context7 rate-limits under repetition (CONTEXT7_API_KEY slot documented). Revisit trigger: semantic/embedding scoring or cross-encoder reranking when a pluggable provider seam is acceptable."
+        }
+      ],
+      "generation": 1,
+      "last_result": {
+        "record": "doc/decisions/r6-rag-workflow.md",
+        "summary": "Resolved: R6 RAG workflow, owner-directed 2026-12-11 (Dan Sasser: add a rag workflow including GitHub, context7, a local memory store with a slot for extra RAG, and understand how a rag scoring system works). Choice: scored retrieval - per-candidate query match + source authority (source-supplied trust signals consumed) + recency, weighted fusion, greedy MMR selection with near-duplicate veto, score-threshold honesty. Sources: Context7 (two-step API), GitHub (search + bounded README fetches), memory slot (HTTP adapter; orchestrator supplies the store later; unconfigured = honestly skipped), generic http escape hatch. Operator-configured rag-config.json (env-name credentials only). Consequences: RAG output is ranked leads, never evidence (R2 unchanged); keyless Context7 rate-limits under repetition (CONTEXT7_API_KEY slot documented). Revisit trigger: semantic/embedding scoring or cross-encoder reranking when a pluggable provider seam is acceptable."
+      },
+      "lease": null,
+      "state": "verified"
+    },
     "verify-delivery": {
       "approval": null,
       "attempts": 1,
       "completed_idempotency_keys": [
-        "e8d61828-0377-4e01-bd9d-51813214bc77:verify-delivery:g2:a1"
+        "e8d61828-0377-4e01-bd9d-51813214bc77:verify-delivery:g2:a1",
+        "e8d61828-0377-4e01-bd9d-51813214bc77:verify-delivery:g3:a1"
       ],
       "evidence": [
         {
@@ -380,24 +447,54 @@
             "doc/acceptance-evidence.md",
             "doc/STATUS.md",
             "doc/evidence/live-run-1/report.md",
-            "doc/evidence/live-run-1/evidence-ledger.json",
+            "doc/evidence/live-rag-run-1/report.md",
             "doc/decisions/r2-evidence-format.md",
-            "doc/decisions/r3-report-format.md"
+            "doc/decisions/r3-report-format.md",
+            "doc/decisions/r6-rag-workflow.md"
           ],
-          "summary": "Delivery verified against the acceptance contract. Inputs consumed: implementation (commits cb8877d..b7b4631, 61/61 tests, typecheck clean, CI matrix) and the R2/R3 decision records. Verification results: live CLI end-to-end run PASSED (fetch-verified citations, gate pass, completion accepted, artifacts doc/evidence/live-run-1/), HTTP surface smoke PASSED (fail-closed 401s, 202 async, round-trip to done+settlement). Three bring-up defects found, fixed, and recorded. Validation report: doc/acceptance-evidence.md + doc/STATUS.md (honest not-live list included)."
+          "summary": "Delivery re-verified after R6 spec-wiring change (generation 2). Inputs: implementation (commits cb8877d..b7b4631 + RAG commits 50b6863, e1a06c8, dfc2339), R2/R3 decision records, and now the R6 decision record. Verification: live CLI end-to-end run PASSED (fetch-verified citations, gate pass, completion accepted, doc/evidence/live-run-1/), HTTP smoke PASSED (fail-closed 401s, 202 async, round-trip to done+settlement), RAG retrieval layer + full agent run PASSED (doc/evidence/live-rag-run-1/). Validation report: doc/acceptance-evidence.md + doc/STATUS.md."
+        }
+      ],
+      "generation": 3,
+      "last_result": {
+        "artifacts": [
+          "doc/acceptance-evidence.md",
+          "doc/STATUS.md",
+          "doc/evidence/live-run-1/report.md",
+          "doc/evidence/live-rag-run-1/report.md",
+          "doc/decisions/r2-evidence-format.md",
+          "doc/decisions/r3-report-format.md",
+          "doc/decisions/r6-rag-workflow.md"
+        ],
+        "summary": "Delivery re-verified after R6 spec-wiring change (generation 2). Inputs: implementation (commits cb8877d..b7b4631 + RAG commits 50b6863, e1a06c8, dfc2339), R2/R3 decision records, and now the R6 decision record. Verification: live CLI end-to-end run PASSED (fetch-verified citations, gate pass, completion accepted, doc/evidence/live-run-1/), HTTP smoke PASSED (fail-closed 401s, 202 async, round-trip to done+settlement), RAG retrieval layer + full agent run PASSED (doc/evidence/live-rag-run-1/). Validation report: doc/acceptance-evidence.md + doc/STATUS.md."
+      },
+      "lease": null,
+      "state": "verified"
+    },
+    "verify-rag-delivery": {
+      "approval": null,
+      "attempts": 1,
+      "completed_idempotency_keys": [
+        "e8d61828-0377-4e01-bd9d-51813214bc77:verify-rag-delivery:g2:a1"
+      ],
+      "evidence": [
+        {
+          "artifacts": [
+            "doc/acceptance-evidence.md",
+            "doc/evidence/live-rag-run-1/report.md",
+            "doc/evidence/live-rag-run-1/evidence-ledger.json"
+          ],
+          "summary": "R6 delivery verified live. Retrieval layer: real Context7 + GitHub through runRagQuery - curated docs outrank repos (composite 0.867 vs 0.574), stale results sink on recency, memory slot skips honestly. Full live agent run (Hono middleware goal): agent used rag_search, judged one lead off-topic (not cited), disclosed keyless Context7 429 + partial coverage in report Limitations, fell back to web_search, verified official docs (9 claims, gate pass), completed with evidence. Artifacts: doc/evidence/live-rag-run-1/ + doc/acceptance-evidence.md. Suite 100/100; typecheck clean."
         }
       ],
       "generation": 2,
       "last_result": {
         "artifacts": [
           "doc/acceptance-evidence.md",
-          "doc/STATUS.md",
-          "doc/evidence/live-run-1/report.md",
-          "doc/evidence/live-run-1/evidence-ledger.json",
-          "doc/decisions/r2-evidence-format.md",
-          "doc/decisions/r3-report-format.md"
+          "doc/evidence/live-rag-run-1/report.md",
+          "doc/evidence/live-rag-run-1/evidence-ledger.json"
         ],
-        "summary": "Delivery verified against the acceptance contract. Inputs consumed: implementation (commits cb8877d..b7b4631, 61/61 tests, typecheck clean, CI matrix) and the R2/R3 decision records. Verification results: live CLI end-to-end run PASSED (fetch-verified citations, gate pass, completion accepted, artifacts doc/evidence/live-run-1/), HTTP surface smoke PASSED (fail-closed 401s, 202 async, round-trip to done+settlement). Three bring-up defects found, fixed, and recorded. Validation report: doc/acceptance-evidence.md + doc/STATUS.md (honest not-live list included)."
+        "summary": "R6 delivery verified live. Retrieval layer: real Context7 + GitHub through runRagQuery - curated docs outrank repos (composite 0.867 vs 0.574), stale results sink on recency, memory slot skips honestly. Full live agent run (Hono middleware goal): agent used rag_search, judged one lead off-topic (not cited), disclosed keyless Context7 429 + partial coverage in report Limitations, fell back to web_search, verified official docs (9 claims, gate pass), completed with evidence. Artifacts: doc/evidence/live-rag-run-1/ + doc/acceptance-evidence.md. Suite 100/100; typecheck clean."
       },
       "lease": null,
       "state": "verified"
@@ -406,34 +503,39 @@
       "approval": null,
       "attempts": 1,
       "completed_idempotency_keys": [
-        "e8d61828-0377-4e01-bd9d-51813214bc77:verify-specification-set:g2:a1"
+        "e8d61828-0377-4e01-bd9d-51813214bc77:verify-specification-set:g2:a1",
+        "e8d61828-0377-4e01-bd9d-51813214bc77:verify-specification-set:g3:a1"
       ],
       "evidence": [
         {
           "artifacts": [
             "development-graph.json",
             "specification-manifest.json",
-            "doc/open-questions.md"
+            "decisions.json",
+            "doc/open-questions.md",
+            "doc/decisions/r6-rag-workflow.md"
           ],
-          "summary": "Composite spec verify PASS at graph v4 (5 resolved decisions consumed by the verification node, 0 warnings); validate_graph markdown parity; all 5 decision nodes completed with durable records."
+          "summary": "Composite spec verify PASS at graph v6 (re-verified after R6 spec-wiring change; 6 resolved decisions now consumed by the verification node including r6-rag-workflow, 0 warnings); validate_graph markdown parity; all decision nodes completed with durable records."
         }
       ],
-      "generation": 2,
+      "generation": 3,
       "last_result": {
         "artifacts": [
           "development-graph.json",
           "specification-manifest.json",
-          "doc/open-questions.md"
+          "decisions.json",
+          "doc/open-questions.md",
+          "doc/decisions/r6-rag-workflow.md"
         ],
-        "summary": "Composite spec verify PASS at graph v4 (5 resolved decisions consumed by the verification node, 0 warnings); validate_graph markdown parity; all 5 decision nodes completed with durable records."
+        "summary": "Composite spec verify PASS at graph v6 (re-verified after R6 spec-wiring change; 6 resolved decisions now consumed by the verification node including r6-rag-workflow, 0 warnings); validate_graph markdown parity; all decision nodes completed with durable records."
       },
       "lease": null,
       "state": "verified"
     }
   },
   "run_id": "e8d61828-0377-4e01-bd9d-51813214bc77",
-  "run_version": 38,
+  "run_version": 56,
   "schema_version": 1,
   "status": "completed",
-  "updated_at": "2026-12-11T02:32:13.941423Z"
+  "updated_at": "2026-12-11T04:01:30.800009Z"
 }

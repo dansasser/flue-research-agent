@@ -111,6 +111,33 @@ research path without inventing anything. Operational note: keyless Context7
 rate-limits under repeated queries — operators should set `CONTEXT7_API_KEY`
 for sustained RAG use (the config slot already exists).
 
+## Governed R6 graph iteration 2026-12-11 — CLOSED
+
+Owner direction ("The word") approved spinning up a governed graph iteration
+for the R6 feature. Executed:
+
+- **Mutation 1** (`mutation-add-r6.json`): added `resolve-r6-rag-workflow`,
+  `implement-rag-workflow`, `verify-rag-delivery` with full artifact lineage
+  off the entry node. Previewed (the validator caught missing artifact-lineage
+  edges — fixed), applied actor-bound with exact-base digests; graph v4→v5,
+  all verified work preserved.
+- **specctl verify** then required the verification node to consume every
+  resolved decision (the R1–R5 rule). **Mutation 2**
+  (`mutation-r6-consume.json`): `verify-specification-set` now consumes
+  `decision:r6-rag-workflow`; graph v5→v6. This legitimately invalidated the
+  original chain (the spec-verification contract changed), so the governed
+  v1 recovery ran: resume → re-verify → re-approve (dan-sasser, delegation +
+  R6 direction) → re-complete with generation-2 evidence.
+- **R6 chain executed live through the runtime**: resolve-r6 (decision
+  record), implement-rag-workflow (code + 39 tests), verify-rag-delivery
+  (live evidence above) — each claimed, completed with durable evidence.
+- Final: **19/19 nodes verified, run completed (version 56), specctl verify
+  PASS** (6 decisions, 0 errors, 0 warnings).
+
+Tooling lesson recorded in `doc/STATUS.md`: a completed v1 run cannot
+schedule added nodes until a successful mutation triggers the readiness
+refresh; the invalidate→resume→re-complete flow is the v1 path.
+
 ## HTTP surface live smoke test 2026-12-11 — PASSED
 
 - `npm run dev` (vite + flue plugin) on :5173.

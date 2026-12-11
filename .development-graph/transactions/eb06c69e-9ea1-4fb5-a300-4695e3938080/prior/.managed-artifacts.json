@@ -1,0 +1,25 @@
+{
+  "artifacts": [
+    {
+      "path": ".development-graph/events.jsonl",
+      "sha256": "1b7f5de85138e25a6f024693327a3ecca79f2a2ff1092d0e276e6eec988cfd6a"
+    },
+    {
+      "path": ".development-graph/run.json",
+      "sha256": "84886345932c81e92a7ae9525afa9894661763530ca8464cc2ad62c47640f032"
+    },
+    {
+      "path": ".development-graph/snapshots/graph-v3-resolve-r1-r5-wire-verifier-consumption.json",
+      "sha256": "6fab393d48617c7ddf5d42ca09955542429cda3c1bf195a1aad699b36b2f82c9"
+    },
+    {
+      "path": "development-graph.json",
+      "sha256": "91256439faf9ea939351c085a9571f83cbd5469373d507f856e65016b66d19c6"
+    },
+    {
+      "path": "development-graph.md",
+      "sha256": "88003fe9e1193523799679998f8941db8afa2432149fd6ba61db9f495ab24d87"
+    }
+  ],
+  "schema_version": 1
+}

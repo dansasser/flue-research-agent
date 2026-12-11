@@ -1,0 +1,29 @@
+{
+  "artifacts": [
+    {
+      "path": ".development-graph/events.jsonl",
+      "sha256": "effe98c61210a58cc8099b5e4994547c46ef14b2ec30a17d017d3cc5c19dd233"
+    },
+    {
+      "path": ".development-graph/run.json",
+      "sha256": "db08a8b01661d09be9265d474bcff2e1c6ab66ac278ba2793f0c7e212a705703"
+    },
+    {
+      "path": ".development-graph/snapshots/graph-v3-resolve-r1-r5-wire-verifier-consumption.json",
+      "sha256": "6fab393d48617c7ddf5d42ca09955542429cda3c1bf195a1aad699b36b2f82c9"
+    },
+    {
+      "path": ".development-graph/snapshots/graph-v4-add-r6-rag-workflow-iteration.json",
+      "sha256": "91256439faf9ea939351c085a9571f83cbd5469373d507f856e65016b66d19c6"
+    },
+    {
+      "path": "development-graph.json",
+      "sha256": "4dc38213b4bb28654d7f2644e1dea02916d349180f8bb9652bcd29a55826dcce"
+    },
+    {
+      "path": "development-graph.md",
+      "sha256": "9ec675c370dd63e0850d9b891d73cc1d51a50116d8b43575e2071dc721b34489"
+    }
+  ],
+  "schema_version": 1
+}

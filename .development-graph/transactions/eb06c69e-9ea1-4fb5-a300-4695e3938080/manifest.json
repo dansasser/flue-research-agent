@@ -1,0 +1,62 @@
+{
+  "actor": "dan-sasser",
+  "artifacts": [
+    {
+      "candidate_sha256": "effe98c61210a58cc8099b5e4994547c46ef14b2ec30a17d017d3cc5c19dd233",
+      "mode": 384,
+      "path": ".development-graph/events.jsonl",
+      "prior_exists": true,
+      "prior_sha256": "74564b7018090d268a0d37cc0c5268417b69ec50d938d4fe0583839bb9793a86"
+    },
+    {
+      "candidate_sha256": "db08a8b01661d09be9265d474bcff2e1c6ab66ac278ba2793f0c7e212a705703",
+      "mode": 384,
+      "path": ".development-graph/run.json",
+      "prior_exists": true,
+      "prior_sha256": "410385af42935f3e17052dce29706bba4689b51e31189ff1d1c174489f8f2f0f"
+    },
+    {
+      "candidate_sha256": "91256439faf9ea939351c085a9571f83cbd5469373d507f856e65016b66d19c6",
+      "mode": 384,
+      "path": ".development-graph/snapshots/graph-v4-add-r6-rag-workflow-iteration.json",
+      "prior_exists": false,
+      "prior_sha256": null
+    },
+    {
+      "candidate_sha256": "4dc38213b4bb28654d7f2644e1dea02916d349180f8bb9652bcd29a55826dcce",
+      "mode": 384,
+      "path": "development-graph.json",
+      "prior_exists": true,
+      "prior_sha256": "91256439faf9ea939351c085a9571f83cbd5469373d507f856e65016b66d19c6"
+    },
+    {
+      "candidate_sha256": "9ec675c370dd63e0850d9b891d73cc1d51a50116d8b43575e2071dc721b34489",
+      "mode": 420,
+      "path": "development-graph.md",
+      "prior_exists": true,
+      "prior_sha256": "88003fe9e1193523799679998f8941db8afa2432149fd6ba61db9f495ab24d87"
+    }
+  ],
+  "authority": "local:owner-directed-2026-12-11-r6",
+  "base_digest": "be6b0e16095cf41823420f76b790d8baab5103f7d4e1d1feb17ef7499789188f",
+  "candidate_digest": "48919ae9b6e26cc60b4fa6bb3d3022f0c0fee9db70d45da60a9f658e7c015b09",
+  "error": null,
+  "managed_inventory": {
+    "candidate_sha256": "409709ece07ab9f5213ead8fb7349bf67c3f821c3bad8c12c6c921c445f2b69f",
+    "prior_exists": true,
+    "prior_mode": 511,
+    "prior_sha256": "752ba404197603b10d37682d107342aed7a5873ea1efec86afada9e5e0e86c59"
+  },
+  "metadata": {
+    "authority": "local:owner-directed-2026-12-11-r6",
+    "entrypoint": "rewrite_graph",
+    "expected_graph_checksum": "0065404b382bb85afc5f25168fe0a9dc9d21cdc1fd18d4a7ec82ddfb4b9a893b",
+    "expected_run_version": 38,
+    "mutation_id": "add-r6-rag-workflow-iteration"
+  },
+  "operation": "graph-mutation",
+  "plan_digest": "bba3d12f177331a566c88b89bf30192c3b4ecba792e8567c9ebe2280bb73debd",
+  "schema_version": 1,
+  "state": "committed",
+  "transaction_id": "eb06c69e-9ea1-4fb5-a300-4695e3938080"
+}

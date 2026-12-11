@@ -1,4 +1,4 @@
-<!-- development-graph-sha256: 0065404b382bb85afc5f25168fe0a9dc9d21cdc1fd18d4a7ec82ddfb4b9a893b -->
+<!-- development-graph-sha256: 923955a40e57af7b0d0c65c3cb7f24aa32eb190e62f65d548095a52965420a9d -->
 <!-- Generated from canonical JSON. Do not edit by hand. -->
 # Research agent: product delivery
 
@@ -9,16 +9,16 @@ Coordinate and verify research agent: product delivery for the flue-research-age
 | Field | Value |
 |---|---|
 | Graph ID | `product-delivery` |
-| Graph version | `4` |
+| Graph version | `6` |
 | Schema version | `1` |
 | Status | `draft` |
 | Project | flue-research-agent |
 | Project root | `.` |
-| Context version | `local:product-conversation-2026-12-10` |
+| Context version | `local:owner-direction-rag-2026-12-11` |
 | Templates | specification-to-delivery |
 | Entry nodes | capture-project-context |
 | Terminal nodes | finish |
-| Canonical checksum | `0065404b382bb85afc5f25168fe0a9dc9d21cdc1fd18d4a7ec82ddfb4b9a893b` |
+| Canonical checksum | `923955a40e57af7b0d0c65c3cb7f24aa32eb190e62f65d548095a52965420a9d` |
 
 ## Flow
 
@@ -40,6 +40,9 @@ flowchart TD
     n_resolve_r3_report_format{"R3 Report format and settlement payload\\n(decision / needs_human)"}
     n_resolve_r4_research_scope{"R4 Research scope: web-only vs local corpus\\n(decision / needs_human)"}
     n_resolve_r5_primary_provider{"R5 Primary search provider (recommended default)\\n(decision / needs_human)"}
+    n_resolve_r6_rag_workflow{"R6 RAG workflow (sources + scoring model)\\n(decision / needs_human)"}
+    n_implement_rag_workflow["Implement RAG workflow\\n(work / planned)"]
+    n_verify_rag_delivery(["Verify RAG delivery\\n(verification / planned)"])
     n_capture_project_context -- "consumes" --> n_define_product_and_scope
     n_capture_project_context -- "consumes" --> n_define_constraints_and_risks
     n_define_product_and_scope -- "consumes" --> n_define_architecture_and_interfaces
@@ -82,6 +85,14 @@ flowchart TD
     n_resolve_r3_report_format -- "consumes" --> n_verify_specification_set
     n_resolve_r4_research_scope -- "consumes" --> n_verify_specification_set
     n_resolve_r5_primary_provider -- "consumes" --> n_verify_specification_set
+    n_define_product_and_scope -- "consumes" --> n_resolve_r6_rag_workflow
+    n_define_architecture_and_interfaces -- "consumes" --> n_resolve_r6_rag_workflow
+    n_resolve_r6_rag_workflow -- "consumes" --> n_verify_rag_delivery
+    n_capture_project_context -- "consumes" --> n_resolve_r6_rag_workflow
+    n_resolve_r6_rag_workflow -- "consumes" --> n_implement_rag_workflow
+    n_implement -- "consumes" --> n_implement_rag_workflow
+    n_implement_rag_workflow -- "consumes" --> n_verify_rag_delivery
+    n_resolve_r6_rag_workflow -- "consumes" --> n_verify_specification_set
 ```
 
 ## Nodes
@@ -104,6 +115,9 @@ flowchart TD
 | `resolve-r3-report-format` | `decision` | `needs_human` | human: accountable decision owner | Resolve What shape does the delivered report take and what is in the machine-readable settlement? from project evidence and accountable human judgment without inventing an answer. | decision:r3-report-format |
 | `resolve-r4-research-scope` | `decision` | `needs_human` | human: accountable decision owner | Resolve Is v0.1 web-only, or may it read operator-supplied local corpora? from project evidence and accountable human judgment without inventing an answer. | decision:r4-research-scope |
 | `resolve-r5-primary-provider` | `decision` | `needs_human` | human: accountable decision owner | Resolve Which provider is the recommended default primary, with which fallback? from project evidence and accountable human judgment without inventing an answer. | decision:r5-primary-provider |
+| `resolve-r6-rag-workflow` | `decision` | `needs_human` | human: accountable decision owner | Resolve which retrieval sources feed the research agent and how retrieval candidates are scored, as an evidence-backed decision. | decision:r6-rag-workflow |
+| `implement-rag-workflow` | `work` | `planned` | agent: agent adapter | Implement the R6 RAG workflow — scored retrieval across operator-configured sources (Context7, GitHub, memory slot) — with durable acceptance evidence. | artifact:rag-implementation |
+| `verify-rag-delivery` | `verification` | `planned` | agent: agent adapter | Produce accepted, reviewable evidence that the R6 RAG delivery satisfies its acceptance contract: scored retrieval works live, honesty paths hold, and nothing is overclaimed. | artifact:rag-delivery-verification |
 
 ## Edges
 
@@ -151,6 +165,14 @@ flowchart TD
 | `resolve-r3-report-format-to-verify-specification-set` | `resolve-r3-report-format` | `consumes` | `verify-specification-set` | Upstream acceptance evidence is current and verified. | decision:r3-report-format | — |
 | `resolve-r4-research-scope-to-verify-specification-set` | `resolve-r4-research-scope` | `consumes` | `verify-specification-set` | Upstream acceptance evidence is current and verified. | decision:r4-research-scope | — |
 | `resolve-r5-primary-provider-to-verify-specification-set` | `resolve-r5-primary-provider` | `consumes` | `verify-specification-set` | Upstream acceptance evidence is current and verified. | decision:r5-primary-provider | — |
+| `define-product-and-scope-to-resolve-r6-rag-workflow` | `define-product-and-scope` | `consumes` | `resolve-r6-rag-workflow` | Upstream acceptance evidence is current and verified. | doc/product-spec.md | — |
+| `define-architecture-and-interfaces-to-resolve-r6-rag-workflow` | `define-architecture-and-interfaces` | `consumes` | `resolve-r6-rag-workflow` | Upstream acceptance evidence is current and verified. | doc/architecture-spec.md | — |
+| `resolve-r6-rag-workflow-to-verify-rag-delivery` | `resolve-r6-rag-workflow` | `consumes` | `verify-rag-delivery` | Upstream acceptance evidence is current and verified. | decision:r6-rag-workflow | — |
+| `capture-project-context-to-resolve-r6-rag-workflow` | `capture-project-context` | `consumes` | `resolve-r6-rag-workflow` | Upstream acceptance evidence is current and verified. | artifact:project-context | — |
+| `resolve-r6-rag-workflow-to-implement-rag-workflow` | `resolve-r6-rag-workflow` | `consumes` | `implement-rag-workflow` | Upstream acceptance evidence is current and verified. | decision:r6-rag-workflow | — |
+| `implement-to-implement-rag-workflow` | `implement` | `consumes` | `implement-rag-workflow` | Upstream acceptance evidence is current and verified. | artifact:implementation | — |
+| `implement-rag-workflow-to-verify-rag-delivery` | `implement-rag-workflow` | `consumes` | `verify-rag-delivery` | Upstream acceptance evidence is current and verified. | artifact:rag-implementation | — |
+| `resolve-r6-rag-workflow-to-verify-specification-set` | `resolve-r6-rag-workflow` | `consumes` | `verify-specification-set` | Upstream acceptance evidence is current and verified. | decision:r6-rag-workflow | — |
 
 ## Node contracts
 
@@ -242,7 +264,7 @@ flowchart TD
 
 - Goal: Produce accepted, reviewable evidence for verify specification set.
 - Executor instructions: Perform verify specification set within declared permissions and record acceptance evidence.
-- Inputs: doc/product-spec.md, doc/constraints-and-risks.md, doc/architecture-spec.md, doc/acceptance-spec.md, doc/open-questions.md, decision:r1-search-backend, decision:r2-evidence-format, decision:r3-report-format, decision:r4-research-scope, decision:r5-primary-provider
+- Inputs: doc/product-spec.md, doc/constraints-and-risks.md, doc/architecture-spec.md, doc/acceptance-spec.md, doc/open-questions.md, decision:r1-search-backend, decision:r2-evidence-format, decision:r3-report-format, decision:r4-research-scope, decision:r5-primary-provider, decision:r6-rag-workflow
 - Resources: —
 - Permissions: read [project]; write [—]; external [—]; destructive `false`
 - Execution: max `2` attempt(s), `30` minute(s); Every acceptance criterion has durable evidence.
@@ -377,6 +399,48 @@ flowchart TD
 - Approval required: `false`
 - Acceptance:
   - `decision-record-accepted` (review): The accountable owner recorded an evidence-backed choice, consequences, and revisit trigger. Evidence: `doc/decisions/r5-primary-provider.md`
+
+### `resolve-r6-rag-workflow` — R6 RAG workflow (sources + scoring model)
+
+- Goal: Resolve which retrieval sources feed the research agent and how retrieval candidates are scored, as an evidence-backed decision.
+- Executor instructions: Resolve r6-rag-workflow, record alternatives, criteria, evidence, choice, consequences, and revisit trigger.
+- Inputs: artifact:project-context, doc/product-spec.md, doc/architecture-spec.md
+- Resources: doc/decisions/r6-rag-workflow.md
+- Permissions: read [project, doc/product-spec.md, doc/architecture-spec.md]; write [doc/decisions/r6-rag-workflow.md]; external [—]; destructive `false`
+- Execution: max `1` attempt(s), `30` minute(s); The decision record is complete and every acceptance criterion has durable evidence.
+- Side effects: `reversible` — Records the r6-rag-workflow decision.
+- Rollback: Restore doc/decisions/r6-rag-workflow.md from version control.
+- Approval required: `false`
+- Acceptance:
+  - `decision-record-accepted` (review): The accountable owner recorded an evidence-backed choice, consequences, and revisit trigger. Evidence: `doc/decisions/r6-rag-workflow.md`
+
+### `implement-rag-workflow` — Implement RAG workflow
+
+- Goal: Implement the R6 RAG workflow — scored retrieval across operator-configured sources (Context7, GitHub, memory slot) — with durable acceptance evidence.
+- Executor instructions: Implement the R6 RAG workflow within declared permissions and record acceptance evidence.
+- Inputs: decision:r6-rag-workflow, artifact:implementation
+- Resources: project implementation
+- Permissions: read [project]; write [project implementation]; external [—]; destructive `false`
+- Execution: max `2` attempt(s), `30` minute(s); Every acceptance criterion has durable evidence.
+- Side effects: `reversible` — Implement writes bounded project artifacts.
+- Rollback: Restore files changed by implement-rag-workflow from version control.
+- Approval required: `false`
+- Acceptance:
+  - `evidence-accepted` (artifact): The implement-rag-workflow result satisfies its declared goal and is independently inspectable. Evidence: `evidence:implement-rag-workflow`
+
+### `verify-rag-delivery` — Verify RAG delivery
+
+- Goal: Produce accepted, reviewable evidence that the R6 RAG delivery satisfies its acceptance contract: scored retrieval works live, honesty paths hold, and nothing is overclaimed.
+- Executor instructions: Perform verify-rag-delivery within declared permissions and record acceptance evidence.
+- Inputs: decision:r6-rag-workflow, artifact:rag-implementation
+- Resources: —
+- Permissions: read [project]; write [—]; external [—]; destructive `false`
+- Execution: max `2` attempt(s), `30` minute(s); Every acceptance criterion has durable evidence.
+- Side effects: `none` — Produces evidence without mutating project state.
+- Rollback: none
+- Approval required: `false`
+- Acceptance:
+  - `evidence-accepted` (artifact): The verify-rag-delivery result satisfies its declared goal and is independently inspectable. Evidence: `evidence:verify-rag-delivery`
 
 ## Assumptions
 

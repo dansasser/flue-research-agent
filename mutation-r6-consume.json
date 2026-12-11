@@ -1,0 +1,149 @@
+{
+  "schema_version": 1,
+  "mutation_id": "r6-consume-by-spec-verification",
+  "rationale": "specctl verify requires the verification node to consume every resolved decision in the manifest (the same rule that produced mutation-resolve-r1-r5). Decision r6-rag-workflow is now resolved (owner direction 2026-12-11, durable record doc/decisions/r6-rag-workflow.md, registered in the manifest and decisions.json), so verify-specification-set must declare it as an input and the resolve-r6-rag-workflow node must consume-edge into it. This replace-node changes the specification-verification contract, so the governed v1 invalidation of the downstream chain (verify-specification-set -> approve-specification -> implement -> verify-delivery -> finish) is semantically correct: the spec set genuinely changed, and each affected node will be resumed and re-completed with its unchanged durable evidence (the underlying work and records are unaffected; only the verification wiring grew).",
+  "evidence": [
+    "specctl verify output 2026-12-11: \"verification node 'verify-specification-set' does not consume decision 'r6-rag-workflow'\"",
+    "doc/decisions/r6-rag-workflow.md",
+    "specification-manifest.json (r6-rag-workflow resolved, graph_version 5)",
+    "mutation-add-r6.json (applied 2026-12-11, transaction eb06c69e-9ea1-4fb5-a300-4695e3938080)"
+  ],
+  "expected_graph_version": 5,
+  "expected_graph_checksum": "208f2610269fca450df1acc5f0713952017f34a086cb6a3ed0bc63118ee52828",
+  "new_context_version": "local:owner-direction-rag-2026-12-11",
+  "operations": [
+    {
+      "op": "add-edge",
+      "id": "resolve-r6-rag-workflow-to-verify-specification-set",
+      "value": {
+        "id": "resolve-r6-rag-workflow-to-verify-specification-set",
+        "from": "resolve-r6-rag-workflow",
+        "to": "verify-specification-set",
+        "type": "consumes",
+        "condition": "Upstream acceptance evidence is current and verified.",
+        "artifacts": [
+          "decision:r6-rag-workflow"
+        ],
+        "max_traversals": null,
+        "exit_condition": null
+      }
+    },
+    {
+      "op": "replace-node",
+      "id": "verify-specification-set",
+      "value": {
+        "acceptance": [
+          {
+            "criterion": "The verify specification set result satisfies its declared goal and is independently inspectable.",
+            "evidence": "evidence:verify-specification-set",
+            "id": "evidence-accepted",
+            "kind": "artifact"
+          }
+        ],
+        "execution": {
+          "completion_condition": "Every acceptance criterion has durable evidence.",
+          "max_attempts": 2,
+          "timeout_minutes": 30
+        },
+        "executor": {
+          "instructions": "Perform verify specification set within declared permissions and record acceptance evidence.",
+          "kind": "agent",
+          "name": "agent adapter"
+        },
+        "goal": "Produce accepted, reviewable evidence for verify specification set.",
+        "id": "verify-specification-set",
+        "inputs": [
+          {
+            "artifact": "doc/product-spec.md",
+            "name": "doc/product spec.md",
+            "required": true
+          },
+          {
+            "artifact": "doc/constraints-and-risks.md",
+            "name": "doc/constraints and risks.md",
+            "required": true
+          },
+          {
+            "artifact": "doc/architecture-spec.md",
+            "name": "doc/architecture spec.md",
+            "required": true
+          },
+          {
+            "artifact": "doc/acceptance-spec.md",
+            "name": "doc/acceptance spec.md",
+            "required": true
+          },
+          {
+            "artifact": "doc/open-questions.md",
+            "name": "doc/open questions.md",
+            "required": true
+          },
+          {
+            "name": "r1-search-backend decision",
+            "artifact": "decision:r1-search-backend",
+            "required": true
+          },
+          {
+            "name": "r2-evidence-format decision",
+            "artifact": "decision:r2-evidence-format",
+            "required": true
+          },
+          {
+            "name": "r3-report-format decision",
+            "artifact": "decision:r3-report-format",
+            "required": true
+          },
+          {
+            "name": "r4-research-scope decision",
+            "artifact": "decision:r4-research-scope",
+            "required": true
+          },
+          {
+            "name": "r5-primary-provider decision",
+            "artifact": "decision:r5-primary-provider",
+            "required": true
+          },
+          {
+            "name": "r6-rag-workflow decision",
+            "artifact": "decision:r6-rag-workflow",
+            "required": true
+          }
+        ],
+        "outputs": [
+          {
+            "artifact": "artifact:specification-verification",
+            "format": "validation-report",
+            "name": "Verify Specification Set"
+          }
+        ],
+        "permissions": {
+          "destructive": false,
+          "external": [],
+          "read": [
+            "project"
+          ],
+          "write": []
+        },
+        "resources": [],
+        "side_effects": {
+          "approval_required": false,
+          "description": "Produces evidence without mutating project state.",
+          "level": "none",
+          "rollback": "none"
+        },
+        "state": "planned",
+        "tags": [
+          "scaffold",
+          "verification"
+        ],
+        "title": "Verify Specification Set",
+        "type": "verification"
+      }
+    }
+  ],
+  "invalidate": {
+    "nodes": [],
+    "artifacts": []
+  },
+  "approval": null
+}

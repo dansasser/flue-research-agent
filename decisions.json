@@ -52,6 +52,17 @@
       "affected_nodes": [
         "implement"
       ]
+    },
+    {
+      "id": "r6-rag-workflow",
+      "title": "R6 RAG workflow (sources + scoring model)",
+      "question": "Which retrieval sources feed the research agent and how are retrieval candidates scored?",
+      "status": "resolved",
+      "source_path": "doc/decisions/r6-rag-workflow.md",
+      "affected_nodes": [
+        "implement-rag-workflow",
+        "verify-rag-delivery"
+      ]
     }
   ]
 }

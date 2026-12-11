@@ -42,17 +42,25 @@ as work lands; the lifecycle graph (`development-graph.json` +
 
 ## In progress
 
-- RAG workflow (decision R6, `doc/decisions/r6-rag-workflow.md`): implemented,
-  unit-tested (39 new cases; suite 100/100), retrieval layer verified live
-  against real Context7 + GitHub, AND exercised in a full live agent run
-  (`doc/evidence/live-rag-run-1/`): the agent used rag_search, disclosed a
-  keyless 429 rate-limit and partial coverage in Limitations, and completed
-  via honest fallback. One defect found and fixed by the live check (encoded
-  vs raw Context7 library id; all-expansions-failed now fails loudly).
-- Lifecycle for the R6 feature iteration: the initial-delivery graph is
-  closed (16/16 verified); this feature lands as an extension with its own
-  decision record + evidence. A governed graph iteration for R6 can be spun
-  up on request.
+- (nothing — R6 iteration closed; see Lifecycle below)
+
+## Lifecycle
+
+- **Graph v6, 19/19 nodes verified, run completed (version 56).** The R6
+  feature iteration ran through the governed lifecycle: two actor-bound
+  mutations (`mutation-add-r6.json`, `mutation-r6-consume.json`), the
+  invalidated original chain resumed and re-verified with generation-2
+  evidence (the spec-verification contract genuinely changed — it now
+  consumes six decisions), and the R6 chain (`resolve-r6-rag-workflow` →
+  `implement-rag-workflow` → `verify-rag-delivery`) executed and completed
+  with durable evidence. `specctl verify`: PASS (0 errors, 0 warnings).
+- v1-runtime note (learned the hard way, recorded for the future): a
+  completed v1 run cannot *schedule* newly added nodes until some successful
+  mutation triggers the readiness refresh — `claim`/`resume`/`feedback`/
+  `promote` all refuse first (promote requires a schema-v2 projected run and
+  a nonterminal run). The invalidate→resume→re-complete flow is the v1
+  recovery path, and it works; plan future feature iterations with that in
+  mind (or a v2 runtime with promotion semantics).
 
 ## Not live / not built (honest list)
 

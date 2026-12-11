@@ -6,7 +6,7 @@
       "implement"
     ]
   },
-  "context_version": "local:product-conversation-2026-12-10",
+  "context_version": "local:owner-direction-rag-2026-12-11",
   "decisions": [
     {
       "affected_nodes": [
@@ -58,6 +58,17 @@
       "decision_node": "resolve-r5-primary-provider",
       "id": "r5-primary-provider",
       "source_path": "doc/decisions/r5-primary-provider.md",
+      "status": "resolved"
+    },
+    {
+      "affected_nodes": [
+        "implement-rag-workflow",
+        "verify-rag-delivery"
+      ],
+      "artifact": "decision:r6-rag-workflow",
+      "decision_node": "resolve-r6-rag-workflow",
+      "id": "r6-rag-workflow",
+      "source_path": "doc/decisions/r6-rag-workflow.md",
       "status": "resolved"
     }
   ],
@@ -135,7 +146,7 @@
     }
   ],
   "graph_id": "product-delivery",
-  "graph_version": 4,
+  "graph_version": 6,
   "implementation_nodes": [
     "implement"
   ],
