@@ -9,7 +9,7 @@ Give it a research goal; it searches, fetches, and builds a cited report where
 every material claim is bound to a **retrieved** source — or it reports
 blocked honestly. Search results are leads; evidence is fetch-verified.
 
-![status](https://img.shields.io/badge/status-specification%20approved%20%C2%B7%20implementation%20in%20progress-yellow)
+![status](https://img.shields.io/badge/status-initial%20delivery%20verified%20%C2%B7%20RAG%20retrieval%20live-brightgreen)
 
 ## What makes it different
 
@@ -17,9 +17,18 @@ blocked honestly. Search results are leads; evidence is fetch-verified.
   a passage that provably appears in content fetched for that URL. Passages
   that aren't in the retrieved content are refused; unsupported claims must be
   explicitly flagged. Padding citations is a defect; honesty is not.
+- **Scored RAG retrieval, not "look here, look there"** — a retrieval
+  workflow over Context7 library docs, GitHub repos, and a memory-store slot
+  (the orchestrator plugs its local store in later). Every candidate is
+  scored on **query match + source authority + recency**, fused, then
+  selected under a threshold with MMR diversity — so five near-duplicates
+  can't crowd out the answer, curated docs outrank random repos, and stale
+  results sink. The score breakdown travels with every lead, and anything
+  below threshold is dropped honestly instead of padded.
 - **Operator-configured search** — the agent ships no provider. A config file
   defines a primary + fallback chain (any provider you want); the chain is
-  walked honestly, with every failure and skip named.
+  walked honestly, with every failure and skip named. RAG sources are
+  configured the same way (`rag-config.json`).
 - **Bounded by construction** — iteration caps, per-node attempt caps, and a
   no-progress detector. A clear blocked report beats an eternal loop.
 - **Same skeleton as [flue-coding-agent](https://github.com/dansasser/flue-coding-agent)** —
@@ -37,6 +46,7 @@ git clone https://github.com/dansasser/flue-research-agent && cd flue-research-a
 npm install
 cp .env.example .env        # fill in your keys (never commit .env)
 cp search-config.example.json search-config.json   # then edit the provider chain
+cp rag-config.example.json rag-config.json         # then edit the RAG sources
 ```
 
 Run a research goal:
@@ -61,9 +71,10 @@ curl -X POST http://localhost:5173/agents/research/my-task-1 \
 The HTTP surface **fails closed**: no `CODE_AGENT_HTTP_TOKEN` configured → 503
 before routing; wrong or missing bearer token → 401.
 
-## Search provider config
+## Search & RAG provider config
 
-`search-config.json` (gitignored; example shipped) defines the chain:
+`search-config.json` (gitignored; example shipped) defines the web-search
+chain:
 
 ```json
 {
@@ -78,6 +89,14 @@ Kinds: `tavily`, `duckduckgo` (keyless), `http` (generic JSON endpoint,
 `base_url` required). Credentials are referenced **by env-var name** — keys
 never live in the config file or the repo. Unconfigured chain → the search
 tool says so honestly; the agent reports blocked rather than inventing results.
+
+`rag-config.json` (gitignored; example shipped) defines the scored RAG
+sources: `context7` (library docs), `github` (repos + README fetches),
+`memory` (the slot for the orchestrator's future local store — unconfigured =
+honestly skipped), and a generic `http` escape hatch. Scoring weights,
+threshold, top-k, MMR lambda, recency half-life, and per-session query budget
+are all configurable there. See `doc/decisions/r6-rag-workflow.md` for the
+scoring model.
 
 ## Security posture
 
@@ -103,7 +122,7 @@ boundaries: [`doc/STATUS.md`](doc/STATUS.md) and the lifecycle graph
 
 - `doc/product-spec.md`, `doc/architecture-spec.md`, `doc/acceptance-spec.md`,
   `doc/constraints-and-risks.md`, `doc/open-questions.md`
-- `doc/decisions/` — R1–R5 durable decision records
+- `doc/decisions/` — R1–R6 durable decision records
 - `AGENTS.md` — operator/agent handoff brief
 
 ## License
