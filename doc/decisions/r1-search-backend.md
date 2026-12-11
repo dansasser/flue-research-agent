@@ -32,6 +32,28 @@ name in code, config samples, or documentation.
   the owner wants a different unconfigured behavior, that is a new direction,
   not assumed here.)
 
+## Provider interface (owner direction, 2026-12-10)
+
+The search tool reads a **config file with slots: a primary and fallback(s)**.
+Each slot names a provider the way any API would be named: a provider **kind**,
+its **endpoint**, and its **credential** (keyless providers carry none). The
+agent ships no chosen provider; choosing or swapping a provider is a config
+edit, not a code change.
+
+- **DuckDuckGo becomes one provider adapter** — the proven direct-call logic
+  from the sibling agent, wrapped to the same uniform interface (keyless).
+  Packaging fork (in-agent adapter code vs a local search-API service):
+  recommendation is **in-agent adapter** — a local service adds a running
+  component to every deployment, and this agent runs on any computer the
+  operator chooses. A local API is only worth building if a shared service is
+  ever wanted; that is an owner call, not assumed here.
+  (Terminology note: in Flue, *skills* are markdown instructions; provider
+  adapters are tool **code**. "Ship a DDG provider" means shipping the adapter
+  + a config entry, not a skill file.)
+- **Primary provider: owner to choose later.** Selection criteria as stated by
+  the owner: good for deep research, at least one free tier usable now, paid
+  credits a possible later option. No candidate is pre-picked.
+
 ## Evidence
 
 Owner direction in conversation, 2026-12-10 ("we set up a configuration file
