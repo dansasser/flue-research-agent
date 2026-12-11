@@ -4,188 +4,350 @@
   "graph_checksum": "0065404b382bb85afc5f25168fe0a9dc9d21cdc1fd18d4a7ec82ddfb4b9a893b",
   "graph_id": "product-delivery",
   "graph_version": 4,
-  "last_event_hash": "ca7c1661319d4caf7c2f7ef6aadf9d46615dda59c914a56f022c06d417e3f6e8",
-  "last_event_sequence": 3,
+  "last_event_hash": "2745515d15d0bcadea01a1e15d36927a9c6899400906884b863b967ac1edbe42",
+  "last_event_sequence": 32,
   "nodes": {
     "approve-specification": {
       "approval": null,
       "attempts": 0,
       "completed_idempotency_keys": [],
       "evidence": [],
-      "generation": 1,
+      "generation": 2,
       "last_result": {
-        "invalidated_by_mutation": "resolve-r1-r5-wire-verifier-consumption"
+        "approver": "dan-sasser",
+        "decision": "approved",
+        "evidence_digest": "2b051139a69dbe8e900856c6c98c8d8b28110cd72aee01086a4f7bce1708cc83"
       },
       "lease": null,
-      "state": "invalidated"
+      "state": "verified"
     },
     "capture-project-context": {
       "approval": null,
       "attempts": 1,
-      "completed_idempotency_keys": [],
-      "evidence": [],
+      "completed_idempotency_keys": [
+        "e8d61828-0377-4e01-bd9d-51813214bc77:capture-project-context:g1:a1"
+      ],
+      "evidence": [
+        {
+          "artifacts": [
+            "doc/product-spec.md",
+            "doc/architecture-spec.md"
+          ],
+          "summary": "Product conversation (Dan Sasser 2026-12-10/11) plus proven flue-coding-agent sibling skeleton captured as project context."
+        }
+      ],
       "generation": 1,
-      "last_result": null,
-      "lease": {
-        "expires_at": "2026-12-11T01:40:18.904713Z",
-        "idempotency_key": "e8d61828-0377-4e01-bd9d-51813214bc77:capture-project-context:g1:a1",
-        "issued_at": "2026-12-11T01:35:18.904722Z",
-        "owner": "opencode-agent"
+      "last_result": {
+        "artifacts": [
+          "doc/product-spec.md",
+          "doc/architecture-spec.md"
+        ],
+        "summary": "Product conversation (Dan Sasser 2026-12-10/11) plus proven flue-coding-agent sibling skeleton captured as project context."
       },
-      "state": "running"
+      "lease": null,
+      "state": "verified"
     },
     "define-acceptance-contract": {
       "approval": null,
-      "attempts": 0,
-      "completed_idempotency_keys": [],
-      "evidence": [],
+      "attempts": 1,
+      "completed_idempotency_keys": [
+        "e8d61828-0377-4e01-bd9d-51813214bc77:define-acceptance-contract:g1:a1"
+      ],
+      "evidence": [
+        {
+          "artifacts": [
+            "doc/acceptance-spec.md"
+          ],
+          "summary": "doc/acceptance-spec.md authored: A1-A7 with required evidence."
+        }
+      ],
       "generation": 1,
-      "last_result": null,
+      "last_result": {
+        "artifacts": [
+          "doc/acceptance-spec.md"
+        ],
+        "summary": "doc/acceptance-spec.md authored: A1-A7 with required evidence."
+      },
       "lease": null,
-      "state": "blocked"
+      "state": "verified"
     },
     "define-architecture-and-interfaces": {
       "approval": null,
-      "attempts": 0,
-      "completed_idempotency_keys": [],
-      "evidence": [],
+      "attempts": 1,
+      "completed_idempotency_keys": [
+        "e8d61828-0377-4e01-bd9d-51813214bc77:define-architecture-and-interfaces:g1:a1"
+      ],
+      "evidence": [
+        {
+          "artifacts": [
+            "doc/architecture-spec.md"
+          ],
+          "summary": "doc/architecture-spec.md authored: shared skeleton, research pieces, stable dispatch interfaces."
+        }
+      ],
       "generation": 1,
-      "last_result": null,
+      "last_result": {
+        "artifacts": [
+          "doc/architecture-spec.md"
+        ],
+        "summary": "doc/architecture-spec.md authored: shared skeleton, research pieces, stable dispatch interfaces."
+      },
       "lease": null,
-      "state": "blocked"
+      "state": "verified"
     },
     "define-constraints-and-risks": {
       "approval": null,
-      "attempts": 0,
-      "completed_idempotency_keys": [],
-      "evidence": [],
+      "attempts": 1,
+      "completed_idempotency_keys": [
+        "e8d61828-0377-4e01-bd9d-51813214bc77:define-constraints-and-risks:g1:a1"
+      ],
+      "evidence": [
+        {
+          "artifacts": [
+            "doc/constraints-and-risks.md"
+          ],
+          "summary": "doc/constraints-and-risks.md authored: hard constraints and risk table."
+        }
+      ],
       "generation": 1,
-      "last_result": null,
+      "last_result": {
+        "artifacts": [
+          "doc/constraints-and-risks.md"
+        ],
+        "summary": "doc/constraints-and-risks.md authored: hard constraints and risk table."
+      },
       "lease": null,
-      "state": "blocked"
+      "state": "verified"
     },
     "define-product-and-scope": {
       "approval": null,
-      "attempts": 0,
-      "completed_idempotency_keys": [],
-      "evidence": [],
+      "attempts": 1,
+      "completed_idempotency_keys": [
+        "e8d61828-0377-4e01-bd9d-51813214bc77:define-product-and-scope:g1:a1"
+      ],
+      "evidence": [
+        {
+          "artifacts": [
+            "doc/product-spec.md"
+          ],
+          "summary": "doc/product-spec.md authored: problem, actors, outcomes, scope, non-goals, requirements R-1..R-7."
+        }
+      ],
       "generation": 1,
-      "last_result": null,
+      "last_result": {
+        "artifacts": [
+          "doc/product-spec.md"
+        ],
+        "summary": "doc/product-spec.md authored: problem, actors, outcomes, scope, non-goals, requirements R-1..R-7."
+      },
       "lease": null,
-      "state": "blocked"
+      "state": "verified"
     },
     "finish": {
       "approval": null,
       "attempts": 0,
       "completed_idempotency_keys": [],
       "evidence": [],
-      "generation": 1,
-      "last_result": {
-        "invalidated_by_mutation": "resolve-r1-r5-wire-verifier-consumption"
-      },
+      "generation": 2,
+      "last_result": null,
       "lease": null,
-      "state": "invalidated"
+      "state": "blocked"
     },
     "implement": {
-      "approval": null,
+      "approval": {
+        "approved_at": "2026-12-11T01:43:10.766492Z",
+        "approver": "dan-sasser",
+        "decision": "approved",
+        "evidence_digest": "2b051139a69dbe8e900856c6c98c8d8b28110cd72aee01086a4f7bce1708cc83",
+        "gate_node_id": "approve-specification",
+        "graph_checksum": "0065404b382bb85afc5f25168fe0a9dc9d21cdc1fd18d4a7ec82ddfb4b9a893b",
+        "node_id": "implement",
+        "run_id": "e8d61828-0377-4e01-bd9d-51813214bc77"
+      },
       "attempts": 0,
       "completed_idempotency_keys": [],
       "evidence": [],
-      "generation": 1,
-      "last_result": {
-        "invalidated_by_mutation": "resolve-r1-r5-wire-verifier-consumption"
-      },
+      "generation": 2,
+      "last_result": null,
       "lease": null,
-      "state": "invalidated"
+      "state": "ready"
     },
     "inventory-open-decisions": {
       "approval": null,
-      "attempts": 0,
-      "completed_idempotency_keys": [],
-      "evidence": [],
+      "attempts": 1,
+      "completed_idempotency_keys": [
+        "e8d61828-0377-4e01-bd9d-51813214bc77:inventory-open-decisions:g1:a1"
+      ],
+      "evidence": [
+        {
+          "artifacts": [
+            "doc/open-questions.md",
+            "doc/decisions/r1-search-backend.md",
+            "doc/decisions/r2-evidence-format.md",
+            "doc/decisions/r3-report-format.md",
+            "doc/decisions/r4-research-scope.md",
+            "doc/decisions/r5-primary-provider.md"
+          ],
+          "summary": "doc/open-questions.md + R1-R5 resolved with durable records."
+        }
+      ],
       "generation": 1,
-      "last_result": null,
+      "last_result": {
+        "artifacts": [
+          "doc/open-questions.md",
+          "doc/decisions/r1-search-backend.md",
+          "doc/decisions/r2-evidence-format.md",
+          "doc/decisions/r3-report-format.md",
+          "doc/decisions/r4-research-scope.md",
+          "doc/decisions/r5-primary-provider.md"
+        ],
+        "summary": "doc/open-questions.md + R1-R5 resolved with durable records."
+      },
       "lease": null,
-      "state": "blocked"
+      "state": "verified"
     },
     "resolve-r1-search-backend": {
       "approval": null,
-      "attempts": 0,
-      "completed_idempotency_keys": [],
-      "evidence": [],
+      "attempts": 1,
+      "completed_idempotency_keys": [
+        "e8d61828-0377-4e01-bd9d-51813214bc77:resolve-r1-search-backend:g1:a1"
+      ],
+      "evidence": [
+        {
+          "record": "doc/decisions/r1-search-backend.md",
+          "summary": "Resolved: operator config file with primary+fallback provider chain; no provider baked in; packaging = Flue tool. Owner direction 2026-12-10/11."
+        }
+      ],
       "generation": 1,
-      "last_result": null,
+      "last_result": {
+        "record": "doc/decisions/r1-search-backend.md",
+        "summary": "Resolved: operator config file with primary+fallback provider chain; no provider baked in; packaging = Flue tool. Owner direction 2026-12-10/11."
+      },
       "lease": null,
-      "state": "blocked"
+      "state": "verified"
     },
     "resolve-r2-evidence-format": {
       "approval": null,
-      "attempts": 0,
-      "completed_idempotency_keys": [],
-      "evidence": [],
+      "attempts": 1,
+      "completed_idempotency_keys": [
+        "e8d61828-0377-4e01-bd9d-51813214bc77:resolve-r2-evidence-format:g1:a1"
+      ],
+      "evidence": [
+        {
+          "record": "doc/decisions/r2-evidence-format.md",
+          "summary": "Resolved: fetch-and-verify per material claim; ledger records URL+timestamp+content digest+supporting passage; unsupported claims flagged."
+        }
+      ],
       "generation": 1,
-      "last_result": null,
+      "last_result": {
+        "record": "doc/decisions/r2-evidence-format.md",
+        "summary": "Resolved: fetch-and-verify per material claim; ledger records URL+timestamp+content digest+supporting passage; unsupported claims flagged."
+      },
       "lease": null,
-      "state": "blocked"
+      "state": "verified"
     },
     "resolve-r3-report-format": {
       "approval": null,
-      "attempts": 0,
-      "completed_idempotency_keys": [],
-      "evidence": [],
+      "attempts": 1,
+      "completed_idempotency_keys": [
+        "e8d61828-0377-4e01-bd9d-51813214bc77:resolve-r3-report-format:g1:a1"
+      ],
+      "evidence": [
+        {
+          "record": "doc/decisions/r3-report-format.md",
+          "summary": "Resolved: fixed-section markdown report + JSON ledger sidecar; settlement carries status, report path, ledger path, citation count, iteration usage."
+        }
+      ],
       "generation": 1,
-      "last_result": null,
+      "last_result": {
+        "record": "doc/decisions/r3-report-format.md",
+        "summary": "Resolved: fixed-section markdown report + JSON ledger sidecar; settlement carries status, report path, ledger path, citation count, iteration usage."
+      },
       "lease": null,
-      "state": "blocked"
+      "state": "verified"
     },
     "resolve-r4-research-scope": {
       "approval": null,
-      "attempts": 0,
-      "completed_idempotency_keys": [],
-      "evidence": [],
+      "attempts": 1,
+      "completed_idempotency_keys": [
+        "e8d61828-0377-4e01-bd9d-51813214bc77:resolve-r4-research-scope:g1:a1"
+      ],
+      "evidence": [
+        {
+          "record": "doc/decisions/r4-research-scope.md",
+          "summary": "Resolved: web-only v0.1; local corpora later behind the same tool interface."
+        }
+      ],
       "generation": 1,
-      "last_result": null,
+      "last_result": {
+        "record": "doc/decisions/r4-research-scope.md",
+        "summary": "Resolved: web-only v0.1; local corpora later behind the same tool interface."
+      },
       "lease": null,
-      "state": "blocked"
+      "state": "verified"
     },
     "resolve-r5-primary-provider": {
       "approval": null,
-      "attempts": 0,
-      "completed_idempotency_keys": [],
-      "evidence": [],
+      "attempts": 1,
+      "completed_idempotency_keys": [
+        "e8d61828-0377-4e01-bd9d-51813214bc77:resolve-r5-primary-provider:g1:a1"
+      ],
+      "evidence": [
+        {
+          "record": "doc/decisions/r5-primary-provider.md",
+          "summary": "Resolved: recommended default primary Tavily (free tier, no card, extraction feeds evidence), keyless DuckDuckGo fallback; config-swappable."
+        }
+      ],
       "generation": 1,
-      "last_result": null,
+      "last_result": {
+        "record": "doc/decisions/r5-primary-provider.md",
+        "summary": "Resolved: recommended default primary Tavily (free tier, no card, extraction feeds evidence), keyless DuckDuckGo fallback; config-swappable."
+      },
       "lease": null,
-      "state": "blocked"
+      "state": "verified"
     },
     "verify-delivery": {
       "approval": null,
       "attempts": 0,
       "completed_idempotency_keys": [],
       "evidence": [],
-      "generation": 1,
-      "last_result": {
-        "invalidated_by_mutation": "resolve-r1-r5-wire-verifier-consumption"
-      },
+      "generation": 2,
+      "last_result": null,
       "lease": null,
-      "state": "invalidated"
+      "state": "blocked"
     },
     "verify-specification-set": {
       "approval": null,
-      "attempts": 0,
-      "completed_idempotency_keys": [],
-      "evidence": [],
-      "generation": 1,
+      "attempts": 1,
+      "completed_idempotency_keys": [
+        "e8d61828-0377-4e01-bd9d-51813214bc77:verify-specification-set:g2:a1"
+      ],
+      "evidence": [
+        {
+          "artifacts": [
+            "development-graph.json",
+            "specification-manifest.json",
+            "doc/open-questions.md"
+          ],
+          "summary": "Composite spec verify PASS at graph v4 (5 resolved decisions consumed by the verification node, 0 warnings); validate_graph markdown parity; all 5 decision nodes completed with durable records."
+        }
+      ],
+      "generation": 2,
       "last_result": {
-        "invalidated_by_mutation": "resolve-r1-r5-wire-verifier-consumption"
+        "artifacts": [
+          "development-graph.json",
+          "specification-manifest.json",
+          "doc/open-questions.md"
+        ],
+        "summary": "Composite spec verify PASS at graph v4 (5 resolved decisions consumed by the verification node, 0 warnings); validate_graph markdown parity; all 5 decision nodes completed with durable records."
       },
       "lease": null,
-      "state": "invalidated"
+      "state": "verified"
     }
   },
   "run_id": "e8d61828-0377-4e01-bd9d-51813214bc77",
-  "run_version": 3,
+  "run_version": 32,
   "schema_version": 1,
-  "status": "running",
-  "updated_at": "2026-12-11T01:35:18.906839Z"
+  "status": "active",
+  "updated_at": "2026-12-11T01:43:10.768650Z"
 }
