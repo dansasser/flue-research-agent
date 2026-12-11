@@ -1,0 +1,45 @@
+{
+  "actor": "dan-sasser",
+  "artifacts": [
+    {
+      "candidate_sha256": "8f22e8298408fde9fe2e58c9928230a14b6ed5f0d6af85980c506cc081573d75",
+      "mode": 384,
+      "path": "development-graph.json",
+      "prior_exists": true,
+      "prior_sha256": "0a2ff28e58f79e3b112a18d41cdcf6c8a6fedeb8a4bc6f17bf1d5c7fb869aefd"
+    },
+    {
+      "candidate_sha256": "eda17f45747f30be7b0193281119905d7bd2dcbba4ef77b4461ff469a727cd55",
+      "mode": 420,
+      "path": "development-graph.md",
+      "prior_exists": true,
+      "prior_sha256": "7160e5190def780129f25551da0cbd8a7b54effada5261dee2029b0b1688badf"
+    },
+    {
+      "candidate_sha256": "3bccf9817d6866b5116f52fe63194e7c5da82c410993bfb18abb27c143777b2b",
+      "mode": 384,
+      "path": "specification-manifest.json",
+      "prior_exists": true,
+      "prior_sha256": "3cbd97f24a4035930e540751c305d79f09ee639e49e9ab8a0346f52c8dc1f413"
+    }
+  ],
+  "authority": "local:owner-directed-2026-12-10",
+  "base_digest": "e6c325c9c77dbc633720fb4a2820bbf1350b67b583fc18ae2d37c265413a301b",
+  "candidate_digest": "89d9c53bd162974ee48f1bed262beea4a5989ad620b95a3f3fe8a1da6a7f0fa0",
+  "error": null,
+  "managed_inventory": {
+    "candidate_sha256": "4434586f35f5d86f9c88429be82d21caf79327fe25f4aacc7bacb3738882e93b",
+    "prior_exists": true,
+    "prior_mode": 511,
+    "prior_sha256": "16085680d6c65ce5c38fc6ff670afa12e448c7b1094db67ec62cbd230a9154b2"
+  },
+  "metadata": {
+    "entrypoint": "specctl sync",
+    "profile": "standard"
+  },
+  "operation": "update",
+  "plan_digest": "952a4043a94022f27835a95549e140162a73aad838239bf6a17c3d1fec73fceb",
+  "schema_version": 1,
+  "state": "committed",
+  "transaction_id": "595d1a21-6b77-4260-b19c-d9ea278ff8bb"
+}

@@ -1,0 +1,134 @@
+{
+  "approval": {
+    "artifact": "artifact:specification-approval",
+    "node": "approve-specification",
+    "targets": [
+      "implement"
+    ]
+  },
+  "context_version": "local:product-conversation-2026-12-10",
+  "decisions": [
+    {
+      "affected_nodes": [
+        "implement"
+      ],
+      "artifact": "decision:r1-search-backend",
+      "decision_node": "resolve-r1-search-backend",
+      "id": "r1-search-backend",
+      "source_path": "doc/decisions/r1-search-backend.md",
+      "status": "open"
+    },
+    {
+      "affected_nodes": [
+        "implement",
+        "verify-delivery"
+      ],
+      "artifact": "decision:r2-evidence-format",
+      "decision_node": "resolve-r2-evidence-format",
+      "id": "r2-evidence-format",
+      "source_path": "doc/decisions/r2-evidence-format.md",
+      "status": "open"
+    },
+    {
+      "affected_nodes": [
+        "implement",
+        "verify-delivery"
+      ],
+      "artifact": "decision:r3-report-format",
+      "decision_node": "resolve-r3-report-format",
+      "id": "r3-report-format",
+      "source_path": "doc/decisions/r3-report-format.md",
+      "status": "open"
+    },
+    {
+      "affected_nodes": [
+        "implement"
+      ],
+      "artifact": "decision:r4-research-scope",
+      "decision_node": "resolve-r4-research-scope",
+      "id": "r4-research-scope",
+      "source_path": "doc/decisions/r4-research-scope.md",
+      "status": "open"
+    }
+  ],
+  "documents": [
+    {
+      "artifact": "doc/product-spec.md",
+      "consumer_nodes": [
+        "define-architecture-and-interfaces",
+        "define-acceptance-contract",
+        "verify-specification-set",
+        "implement"
+      ],
+      "id": "product-and-scope",
+      "kind": "product",
+      "path": "doc/product-spec.md",
+      "producer_node": "define-product-and-scope",
+      "required": true
+    },
+    {
+      "artifact": "doc/constraints-and-risks.md",
+      "consumer_nodes": [
+        "define-architecture-and-interfaces",
+        "define-acceptance-contract",
+        "verify-specification-set",
+        "implement"
+      ],
+      "id": "constraints-and-risks",
+      "kind": "constraints",
+      "path": "doc/constraints-and-risks.md",
+      "producer_node": "define-constraints-and-risks",
+      "required": true
+    },
+    {
+      "artifact": "doc/architecture-spec.md",
+      "consumer_nodes": [
+        "inventory-open-decisions",
+        "verify-specification-set",
+        "implement"
+      ],
+      "id": "architecture-and-interfaces",
+      "kind": "architecture",
+      "path": "doc/architecture-spec.md",
+      "producer_node": "define-architecture-and-interfaces",
+      "required": true
+    },
+    {
+      "artifact": "doc/acceptance-spec.md",
+      "consumer_nodes": [
+        "inventory-open-decisions",
+        "verify-specification-set",
+        "implement"
+      ],
+      "id": "acceptance-contract",
+      "kind": "acceptance",
+      "path": "doc/acceptance-spec.md",
+      "producer_node": "define-acceptance-contract",
+      "required": true
+    },
+    {
+      "artifact": "doc/open-questions.md",
+      "consumer_nodes": [
+        "verify-specification-set",
+        "implement",
+        "resolve-r1-search-backend",
+        "resolve-r2-evidence-format",
+        "resolve-r3-report-format",
+        "resolve-r4-research-scope"
+      ],
+      "id": "open-decisions",
+      "kind": "open-questions",
+      "path": "doc/open-questions.md",
+      "producer_node": "inventory-open-decisions",
+      "required": true
+    }
+  ],
+  "graph_id": "product-delivery",
+  "graph_version": 2,
+  "implementation_nodes": [
+    "implement"
+  ],
+  "schema_version": 1,
+  "specification_root": "doc",
+  "verification_node": "verify-specification-set"
+}

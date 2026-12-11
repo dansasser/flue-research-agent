@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "decisions": [
+    {
+      "id": "r1-search-backend",
+      "title": "R1 Search backend",
+      "question": "Which search backend does the research agent use in v0.1, and is an optional search-API backend in scope now or later?",
+      "status": "open",
+      "source_path": "doc/decisions/r1-search-backend.md",
+      "affected_nodes": ["implement"]
+    },
+    {
+      "id": "r2-evidence-format",
+      "title": "R2 Evidence format for citations",
+      "question": "What makes a citation evidence: snippet, fetched page, or fetch-and-verified content, and what does the ledger record?",
+      "status": "open",
+      "source_path": "doc/decisions/r2-evidence-format.md",
+      "affected_nodes": ["implement", "verify-delivery"]
+    },
+    {
+      "id": "r3-report-format",
+      "title": "R3 Report format and settlement payload",
+      "question": "What shape does the delivered report take and what is in the machine-readable settlement?",
+      "status": "open",
+      "source_path": "doc/decisions/r3-report-format.md",
+      "affected_nodes": ["implement", "verify-delivery"]
+    },
+    {
+      "id": "r4-research-scope",
+      "title": "R4 Research scope: web-only vs local corpus",
+      "question": "Is v0.1 web-only, or may it read operator-supplied local corpora?",
+      "status": "open",
+      "source_path": "doc/decisions/r4-research-scope.md",
+      "affected_nodes": ["implement"]
+    }
+  ]
+}
